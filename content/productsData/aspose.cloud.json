@@ -187,7 +187,7 @@
   "APIReferenceURL": "https://reference.aspose.cloud/pdf/",
   "FreeAppsURL": "https://products.aspose.app/pdf/family/",
   "ForumsURL": "https://forum.aspose.cloud/c/pdf/13",
-  "InstallCommand": "<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-pdf-cloud</artifactId>\n<version>26.9.0</version>\n</dependency>",
+  "InstallCommand": "<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-pdf-cloud</artifactId>\n<version>26.10.0</version>\n</dependency>",
   "urlPrefix": "pdf",
   "license": "https://purchase.aspose.com/temporary-license/"
 },
@@ -346,7 +346,7 @@
   "APIReferenceURL": "https://reference.aspose.cloud/cells/",
   "FreeAppsURL": "https://products.aspose.app/cells/family/",
   "ForumsURL": "https://forum.aspose.cloud/c/cells/7",
-  "InstallCommand": "<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-cells-cloud</artifactId>\n<version>26.9</version>\n</dependency>",
+  "InstallCommand": "<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-cells-cloud</artifactId>\n<version>26.11</version>\n</dependency>",
   "urlPrefix": "cells",
   "license": "https://purchase.aspose.com/temporary-license/"
 },
@@ -874,7 +874,7 @@
   "APIReferenceURL": "https://reference.aspose.cloud/barcode/",
   "FreeAppsURL": "https://products.aspose.app/barcode/family/",
   "ForumsURL": "https://forum.aspose.cloud/c/barcode/6",
-  "InstallCommand": "<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-barcode-cloud</artifactId>\n<version>26.10.0</version>\n</dependency>",
+  "InstallCommand": "<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-barcode-cloud</artifactId>\n<version>26.11.0</version>\n</dependency>",
   "urlPrefix": "barcode",
   "license": "https://purchase.aspose.com/temporary-license/"
 },
