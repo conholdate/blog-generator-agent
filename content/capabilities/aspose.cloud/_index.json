@@ -150,32 +150,69 @@
    "displayName": "Aspose.CAD Cloud SDK",
    "alias": "Aspose.CAD",
    "sourceKind": "spec",
-   "source": "https://api.aspose.cloud/v2.0/cad/swagger/spec",
+   "source": "https://api.aspose.cloud/v3.0/cad/swagger/spec",
    "referenceUrl": "https://reference.aspose.cloud/cad/",
-   "version": "v2.0",
-   "hash": "afbc7aea1757929c",
-   "featureCount": 7,
+   "version": "v3.0",
+   "hash": "315d9d6cfc9435cc",
+   "featureCount": 62,
    "formats": [
+    "1",
+    "3ds",
     "bmp",
+    "cf2",
+    "cgm",
+    "dcm",
     "dgn",
+    "dib",
+    "dicom",
+    "djvu",
+    "drc",
     "dwf",
+    "dwfx",
     "dwg",
+    "dwt",
     "dxf",
+    "fbx",
     "gif",
+    "glb",
+    "gltf",
+    "hpgl",
     "ifc",
+    "iges",
+    "igs",
+    "j2c",
+    "j2k",
+    "jfif",
+    "jp2",
+    "jpc",
     "jpeg",
+    "jpf",
     "jpg",
+    "jpm",
+    "jpx",
+    "json",
+    "md5",
     "obj",
+    "pcl",
     "pdf",
+    "plt",
     "png",
     "psd",
+    "raw",
+    "step",
     "stl",
+    "stp",
+    "sub",
     "svg",
     "tif",
     "tiff",
-    "wmf"
+    "txt",
+    "u3d",
+    "webp",
+    "wmf",
+    "xml"
    ],
-   "updatedAt": "2026-11-04"
+   "updatedAt": "2026-11-28"
   },
   "cells": {
    "displayName": "Aspose.Cells Cloud SDK",
@@ -184,7 +221,7 @@
    "source": "https://api.aspose.cloud/v4.0/cells/swagger/spec",
    "referenceUrl": "https://reference.aspose.cloud/cells/",
    "version": "v4.0",
-   "hash": "2504bc1ed9b12e5e",
+   "hash": "5130157b4aba3c06",
    "featureCount": 120,
    "formats": [
     "ai",
@@ -206,7 +243,7 @@
     "xml",
     "zip"
    ],
-   "updatedAt": "2026-11-21"
+   "updatedAt": "2026-11-28"
   },
   "diagram": {
    "displayName": "Aspose.Diagram Cloud SDK",
@@ -550,8 +587,8 @@
    "source": "https://raw.githubusercontent.com/aspose-words-cloud/aspose-words-cloud-python/master/asposewordscloud/apis/words_api.py",
    "referenceUrl": "https://reference.aspose.cloud/words/",
    "version": "sdk-master",
-   "hash": "b37c2e336d89e521",
-   "featureCount": 173,
+   "hash": "e396ffffa2da2e9d",
+   "featureCount": 174,
    "formats": [
     "doc",
     "docx",
@@ -561,15 +598,17 @@
     "rtf",
     "word"
    ],
-   "updatedAt": "2026-11-04"
+   "updatedAt": "2026-11-28"
   }
  },
  "formatOwners": {
   "1": [
-   "3d"
+   "3d",
+   "cad"
   ],
   "3ds": [
-   "3d"
+   "3d",
+   "cad"
   ],
   "ai": [
    "cells",
@@ -606,6 +645,12 @@
   "cc": [
    "email"
   ],
+  "cf2": [
+   "cad"
+  ],
+  "cgm": [
+   "cad"
+  ],
   "code128": [
    "barcode"
   ],
@@ -633,11 +678,21 @@
   "datamatrix": [
    "barcode"
   ],
+  "dcm": [
+   "cad"
+  ],
   "dgn": [
    "cad"
   ],
+  "dib": [
+   "cad"
+  ],
   "dicom": [
+   "cad",
    "imaging"
+  ],
+  "djvu": [
+   "cad"
   ],
   "doc": [
    "html",
@@ -657,10 +712,19 @@
    "pdf",
    "slides"
   ],
+  "drc": [
+   "cad"
+  ],
   "dwf": [
    "cad"
   ],
+  "dwfx": [
+   "cad"
+  ],
   "dwg": [
+   "cad"
+  ],
+  "dwt": [
    "cad"
   ],
   "dxf": [
@@ -693,7 +757,8 @@
    "cells"
   ],
   "fbx": [
-   "3d"
+   "3d",
+   "cad"
   ],
   "fdf": [
    "pdf"
@@ -711,16 +776,21 @@
    "video"
   ],
   "glb": [
-   "3d"
+   "3d",
+   "cad"
   ],
   "gltf": [
-   "3d"
+   "3d",
+   "cad"
   ],
   "gz": [
    "barcode"
   ],
   "hh": [
    "pdf"
+  ],
+  "hpgl": [
+   "cad"
   ],
   "html": [
    "cells",
@@ -738,6 +808,12 @@
   "ifc": [
    "cad"
   ],
+  "iges": [
+   "cad"
+  ],
+  "igs": [
+   "cad"
+  ],
   "ink": [
    "pdf"
   ],
@@ -746,6 +822,21 @@
   ],
   "iso": [
    "email"
+  ],
+  "j2c": [
+   "cad"
+  ],
+  "j2k": [
+   "cad"
+  ],
+  "jfif": [
+   "cad"
+  ],
+  "jp2": [
+   "cad"
+  ],
+  "jpc": [
+   "cad"
   ],
   "jpeg": [
    "barcode",
@@ -758,6 +849,9 @@
    "slides",
    "tasks"
   ],
+  "jpf": [
+   "cad"
+  ],
   "jpg": [
    "barcode",
    "cad",
@@ -769,11 +863,16 @@
    "pdf",
    "slides"
   ],
+  "jpm": [
+   "cad"
+  ],
   "jpx": [
+   "cad",
    "pdf"
   ],
   "json": [
    "barcode",
+   "cad",
    "cells",
    "ocr",
    "omr",
@@ -806,6 +905,7 @@
    "slides"
   ],
   "md5": [
+   "cad",
    "pdf"
   ],
   "mht": [
@@ -890,6 +990,7 @@
    "pdf"
   ],
   "pcl": [
+   "cad",
    "pdf"
   ],
   "pdf": [
@@ -913,6 +1014,9 @@
   ],
   "pdf417": [
    "barcode"
+  ],
+  "plt": [
+   "cad"
   ],
   "ply": [
    "3d"
@@ -981,6 +1085,7 @@
    "barcode"
   ],
   "raw": [
+   "cad",
    "pdf"
   ],
   "rtf": [
@@ -992,8 +1097,17 @@
    "ocr",
    "omr"
   ],
+  "step": [
+   "cad"
+  ],
   "stl": [
    "3d",
+   "cad"
+  ],
+  "stp": [
+   "cad"
+  ],
+  "sub": [
    "cad"
   ],
   "svg": [
@@ -1043,12 +1157,14 @@
    "pdf"
   ],
   "txt": [
+   "cad",
    "cells",
    "omr",
    "tasks"
   ],
   "u3d": [
-   "3d"
+   "3d",
+   "cad"
   ],
   "upc": [
    "barcode"
@@ -1103,6 +1219,7 @@
    "video"
   ],
   "webp": [
+   "cad",
    "html",
    "imaging"
   ],
@@ -1146,6 +1263,7 @@
   ],
   "xml": [
    "barcode",
+   "cad",
    "cells",
    "pdf",
    "slides",
