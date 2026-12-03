@@ -113,8 +113,19 @@ def collect_brand_insights(brand: str, property_id: str, previous_entry: dict | 
             f"{len(signals['risingQueries'])} rising queries)"
         )
 
+        # Separate and non-fatal: a failure here keeps yesterday's social
+        # numbers rather than failing the whole brand.
+        try:
+            social_traffic = ga4_client.fetch_campaign_traffic(
+                property_id, settings.SOCIAL_CAMPAIGN, settings.SOCIAL_TRAFFIC_SINCE, settings.SOCIAL_TOP_PAGES_N
+            )
+        except Exception as exc:  # noqa: BLE001
+            _log(f"{brand}: social traffic failed ({exc!r}), keeping previous")
+            social_traffic = (previous_entry or {}).get("socialTraffic")
+
         return {
             "status": "ok",
+            "socialTraffic": social_traffic,
             "refreshedAt": datetime.now(timezone.utc).isoformat(),
             "buckets": buckets,
             "channels": channels,

@@ -74,6 +74,12 @@ class Settings(BaseSettings):
     GA4_PROPERTY_ID_ASPOSE_COM: str = ""
     GA4_PROPERTY_ID_CONHOLDATE_CLOUD: str = ""
     GA4_PROPERTY_ID_CONHOLDATE_COM: str = ""
+    # BlogCaster's social shares carry utm_campaign=blogcaster; their GA4
+    # sessions are collected from this date (the month the tag went live)
+    # for the Analytics page's "Social shares" charts.
+    SOCIAL_CAMPAIGN: str = "blogcaster"
+    SOCIAL_TRAFFIC_SINCE: str = "2026-07-01"
+    SOCIAL_TOP_PAGES_N: int = 15
     GA4_DECLINE_TOP_N: int = 50                    # individual posts shown per brand on the Analytics page
     GSC_TOP_OPPORTUNITIES_DISPLAY_N: int = 50      # flat, brand-wide opportunity list shown on the Analytics page
 

@@ -198,3 +198,72 @@ def fetch_page_sessions(brand: str, property_id: str) -> dict[str, dict]:
                 trend = "flat"
         result[url] = {"sessions": sessions, "priorSessions": prior_sessions or 0, "trend": trend}
     return result
+
+
+def fetch_campaign_traffic(property_id: str, campaign: str, since: str, top_n: int) -> dict:
+    """Sessions from one UTM campaign (BlogCaster's social shares), from
+    `since` to today: per month per platform (sessionSource), plus the top
+    landing pages. Filtered on the campaign only, no hostName filter, so the
+    numbers match a GA4 exploration with "Session campaign exactly matches
+    <campaign>" 1:1. Months before the brand's first tagged visit are
+    dropped, so a brand BlogCaster started sharing later doesn't show
+    empty leading months."""
+    client = BetaAnalyticsDataClient(credentials=_credentials())
+    campaign_filter = FilterExpression(
+        filter=Filter(
+            field_name="sessionCampaignName",
+            string_filter=Filter.StringFilter(
+                value=campaign, match_type=Filter.StringFilter.MatchType.EXACT, case_sensitive=False
+            ),
+        )
+    )
+    window = [DateRange(start_date=since, end_date="today")]
+    metrics = [Metric(name="sessions"), Metric(name="engagedSessions")]
+
+    def run(dims: list[str]):
+        return client.run_report(
+            RunReportRequest(
+                property=f"properties/{property_id}",
+                dimensions=[Dimension(name=d) for d in dims],
+                metrics=metrics,
+                date_ranges=window,
+                dimension_filter=campaign_filter,
+                limit=ROW_LIMIT,
+            )
+        ).rows
+
+    months: dict[str, dict[str, dict[str, int]]] = {}
+    for row in run(["yearMonth", "sessionSource"]):
+        ym, source = row.dimension_values[0].value, (row.dimension_values[1].value or "(not set)").lower()
+        month = f"{ym[:4]}-{ym[4:]}"
+        cell = months.setdefault(month, {}).setdefault(source, {"sessions": 0, "engagedSessions": 0})
+        cell["sessions"] += int(row.metric_values[0].value)
+        cell["engagedSessions"] += int(row.metric_values[1].value)
+
+    pages: dict[str, dict] = {}
+    for row in run(["landingPage", "sessionSource"]):
+        path, source = row.dimension_values[0].value, (row.dimension_values[1].value or "(not set)").lower()
+        # GA4's landingPage breakdown double-counts: "(not set)" rows are
+        # mostly sessions already counted under a real page (row sum 220 vs
+        # a true total of 177 for aspose.cloud, Jul-Dec 2026), so skip them.
+        if not path or path == "(not set)":
+            continue
+        p = pages.setdefault(path, {"path": path, "sessions": 0, "engagedSessions": 0, "platforms": {}})
+        s, e = int(row.metric_values[0].value), int(row.metric_values[1].value)
+        p["sessions"] += s
+        p["engagedSessions"] += e
+        p["platforms"][source] = p["platforms"].get(source, 0) + s
+    top_pages = sorted(pages.values(), key=lambda p: (-p["sessions"], p["path"]))[:top_n]
+
+    # Every month from the first tagged one to the current one, zero-filled.
+    series = []
+    if months:
+        y, m = map(int, min(months).split("-"))
+        today = date.today()
+        while (y, m) <= (today.year, today.month):
+            key = f"{y:04d}-{m:02d}"
+            series.append({"month": key, "platforms": months.get(key, {})})
+            y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+
+    _log(f"campaign {campaign}: {sum(1 for _ in series)} months, {len(pages)} landing pages")
+    return {"campaign": campaign, "since": since, "months": series, "topPages": top_pages}
