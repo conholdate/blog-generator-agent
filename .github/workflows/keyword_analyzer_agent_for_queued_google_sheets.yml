@@ -67,13 +67,18 @@ on:
         default: false
 
       send_metrics:
-        description: "Send metrics payloads to configured metrics API."
+        description: "Send metrics payloads to configured metrics webhooks."
         type: boolean
         required: false
         default: true
 
 permissions:
   contents: write
+
+# Serialize runs per brand so overlapping runs never process the same Queued rows.
+concurrency:
+  group: kra-queued-google-sheets-${{ inputs.brand }}
+  cancel-in-progress: false
 
 jobs:
   run-kra-queue:
@@ -84,11 +89,12 @@ jobs:
       PROFESSIONALIZE_BASE_URL: "https://llm.professionalize.com/v1"
       PROFESSIONALIZE_API_KEY: ${{ secrets.PROFESSIONALIZE_API_KEY_1 }}
       OPENAI_API_KEY: ${{ secrets.PROFESSIONALIZE_API_KEY_1 }}
+      METRICS_WEBHOOK_URL_PROD: ${{ vars.METRICS_WEBHOOK_URL_PROD || vars.GOOGLE_SCRIPT_URL_FOR_PROD }}
+      METRICS_WEBHOOK_URL_TEAM: ${{ vars.METRICS_WEBHOOK_URL_TEAM || vars.GOOGLE_SCRIPT_URL_FOR_TEAM }}
+      TOKEN_FOR_PROD: ${{ secrets.TOKEN_FOR_PROD }}
+      TOKEN_FOR_TEAM: ${{ secrets.TOKEN_FOR_TEAM }}
       METRICS_ENABLED: ${{ inputs.send_metrics }}
-      METRICS_API_URL: ${{ secrets.METRICS_API_URL || vars.METRICS_API_URL }}
-      MUZAMMIL_KHAN_METRICS_API_KEY: ${{ secrets.MUZAMMIL_KHAN_METRICS_API_KEY }}
-      METRICS_API_TIMEOUT_SECONDS: "30"
-      METRICS_JOB_TYPE: ${{ vars.METRICS_JOB_TYPE }}
+      METRICS_TIMEOUT_S: "30"
       GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
       ASPOSE_COM_SPREADSHEET_ID_FOR_KEYWORDS: ${{ secrets.ASPOSE_COM_SPREADSHEET_ID_FOR_KEYWORDS }}
       CONHOLDATE_COM_SPREADSHEET_ID_FOR_KEYWORDS: ${{ secrets.CONHOLDATE_COM_SPREADSHEET_ID_FOR_KEYWORDS }}
@@ -464,12 +470,42 @@ jobs:
           worksheet_name = os.environ["GOOGLE_SHEET_INPUT_WORKSHEET"]
           service = _build_sheets_service(os.environ["GOOGLE_SERVICE_ACCOUNT_FILE"])
 
+          def current_status(row_index: int, status_col: str) -> str:
+              # Re-read the live Status cell so rows marked Done after discovery
+              # (by another run or a manual edit) are skipped before any LLM call.
+              response = execute_google_sheets_request(
+                  lambda: service.spreadsheets()
+                  .values()
+                  .get(
+                      spreadsheetId=spreadsheet_id,
+                      range=f"'{worksheet_name}'!{status_col}{row_index}",
+                      majorDimension="ROWS",
+                      valueRenderOption="FORMATTED_VALUE",
+                  ),
+                  operation=f"read row {row_index} status",
+              )
+              values = response.get("values") or [[]]
+              return str(values[0][0]).strip() if values and values[0] else ""
+
+          skipped_done: list[int] = []
           for item in queue:
               row_index = int(item["row_index"])
               platforms = list(item.get("platforms") or [])
+              status_col = column_letter(int(item["status_col_index"]))
+
+              if current_status(row_index, status_col).casefold() == "done":
+                  print(f"Skipping row {row_index}: Status is already Done (no LLM call, no metrics).")
+                  skipped_done.append(row_index)
+                  continue
+
               print(f"Processing row {row_index} with {len(platforms)} platform(s): {platforms}")
 
+              row_marked_done = False
               for platform in platforms:
+                  if current_status(row_index, status_col).casefold() == "done":
+                      print(f"Row {row_index} was marked Done during processing; skipping remaining platforms.")
+                      row_marked_done = True
+                      break
                   safe_platform = platform.lower().replace(" ", "-").replace(".", "dot").replace("+", "plus")
                   cfg_path = Path(os.environ["RUNNER_TEMP"]) / f"kra_row_{row_index}_{safe_platform}.yaml"
                   cfg_path.write_text(
@@ -482,7 +518,10 @@ jobs:
                       check=True,
                   )
 
-              status_col = column_letter(int(item["status_col_index"]))
+              if row_marked_done:
+                  skipped_done.append(row_index)
+                  continue
+
               status_range = f"'{worksheet_name}'!{status_col}{row_index}"
               print(f"Marking row {row_index} Status as Done")
               execute_google_sheets_request(
@@ -496,6 +535,9 @@ jobs:
                   ),
                   operation=f"mark row {row_index} done",
               )
+
+          if skipped_done:
+              print(f"Rows skipped because Status was Done: {skipped_done}")
           PY
         env:
           INPUT_KEYWORD_SOURCE: ${{ inputs.keyword_source }}

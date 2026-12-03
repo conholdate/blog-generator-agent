@@ -72,7 +72,10 @@
     "groupdocs.cloud|groupdocs.annotation|nodejs": 1,
     "aspose.cloud|aspose.ocr|net": 1,
     "aspose.cloud|aspose.ocr|java": 0,
-    "aspose.cloud|aspose.ocr|nodejs": 0
+    "aspose.cloud|aspose.ocr|nodejs": 0,
+    "aspose|aspose.3d|net": 1,
+    "aspose|aspose.3d|java": 1,
+    "aspose|aspose.3d|python": 2
   },
   "aspose|aspose.html|python": [
     "How to Convert Code to Change HTML Border Color in Python",
@@ -688,5 +691,36 @@
     "PSD to JPG Conversion in Node.JS: Step-by-Step Tutorial",
     "Reverse Image Search and Image Deskewing in Node.JS",
     "Convert XLSX to PDF in Node.JS: Code Samples Tips"
+  ],
+  "aspose|aspose.3d|net": [
+    "How to Convert JPG to 3DS Using C#: a Complete Tutorial",
+    "MAKE 3D Sphere Seamlessly with C#: a Step-by-Step Tutorial",
+    "How to Convert OBJ 3D Object to FBX or STL in C#",
+    "OBJ to AMF Conversion in C#: a Complete Tutorial",
+    "Render Animation Frames from GLB GLTF in C#"
+  ],
+  "aspose|aspose.3d|java": [
+    "JPG to 3DS Conversion Tutorial in Java",
+    "Step-by-Step OBJ to AMF Conversion Tutorial in Java",
+    "OBJ to PDF Conversion in Java: Complete Tutorial",
+    "OBJ to PLY Conversion Guide in Java: a Complete Tutorial",
+    "Complete Guide to OBJ to U3D Export in Java",
+    "Render Animation Frames from GLB GLTF in Java",
+    "Code to Repair 3D Models in Java",
+    "Complete Guide to STL to OBJ Conversion Step-by-Step in Java"
+  ],
+  "aspose|aspose.3d|python": [
+    "JPG to 3DS Conversion in Python",
+    "MA to USDZ Conversion in Python",
+    "MAKE 3D Sphere Seamlessly with Python: a Complete Tutorial",
+    "How to Convert OBJ 3D Object to FBX or STL in Python",
+    "PLY to OBJ Conversion Performance in Python",
+    "How to Convert PLY to USDZ Command Line in Python",
+    "Lithophane Creation from PNG Image in Python",
+    "STL to FBX Conversion Example in Python",
+    "Step-by-Step STL to USDZ Conversion Tutorial in Python",
+    "USDZ to GLB in Python: a Complete Tutorial for Developers",
+    "USDZ to HTML Conversion Best Practices in Python",
+    "Convert USDZ to OBJ in Python"
   ]
 }
