@@ -143,7 +143,7 @@
         "ga4": {
           "postCount": 68,
           "priorSessions": 257,
-          "sessions": 305
+          "sessions": 307
         },
         "gscOpportunities": [
           {
@@ -1040,7 +1040,7 @@
         "ga4": {
           "postCount": 22,
           "priorSessions": 72,
-          "sessions": 61
+          "sessions": 62
         },
         "gscOpportunities": []
       },
@@ -1133,7 +1133,7 @@
       },
       "Direct": {
         "priorSessions": 2226,
-        "sessions": 1561
+        "sessions": 1579
       },
       "Organic Search": {
         "priorSessions": 131,
@@ -1149,7 +1149,7 @@
       },
       "Unassigned": {
         "priorSessions": 126,
-        "sessions": 93
+        "sessions": 96
       }
     },
     "ctrAnomalies": [
@@ -1962,7 +1962,7 @@
     "gscRawPriorImpressions": 188060,
     "organicPriorSessions": 1574,
     "organicSessions": 1390,
-    "refreshedAt": "2026-12-03T04:39:53.121761+00:00",
+    "refreshedAt": "2026-12-03T06:58:10.568848+00:00",
     "risingQueries": [
       {
         "growthPercent": 11400.0,
@@ -2245,6 +2245,223 @@
         "priorImpressions": 15
       }
     ],
+    "socialTraffic": {
+      "campaign": "blogcaster",
+      "months": [
+        {
+          "month": "2026-07",
+          "platforms": {
+            "facebook": {
+              "engagedSessions": 28,
+              "sessions": 34
+            },
+            "linkedin": {
+              "engagedSessions": 5,
+              "sessions": 7
+            }
+          }
+        },
+        {
+          "month": "2026-08",
+          "platforms": {
+            "devto": {
+              "engagedSessions": 1,
+              "sessions": 1
+            },
+            "facebook": {
+              "engagedSessions": 28,
+              "sessions": 33
+            },
+            "linkedin": {
+              "engagedSessions": 3,
+              "sessions": 6
+            }
+          }
+        },
+        {
+          "month": "2026-09",
+          "platforms": {
+            "facebook": {
+              "engagedSessions": 11,
+              "sessions": 11
+            },
+            "linkedin": {
+              "engagedSessions": 17,
+              "sessions": 22
+            }
+          }
+        },
+        {
+          "month": "2026-10",
+          "platforms": {
+            "bluesky": {
+              "engagedSessions": 0,
+              "sessions": 1
+            },
+            "facebook": {
+              "engagedSessions": 26,
+              "sessions": 29
+            },
+            "linkedin": {
+              "engagedSessions": 4,
+              "sessions": 6
+            },
+            "mastodon": {
+              "engagedSessions": 0,
+              "sessions": 1
+            }
+          }
+        },
+        {
+          "month": "2026-11",
+          "platforms": {
+            "bluesky": {
+              "engagedSessions": 3,
+              "sessions": 3
+            },
+            "facebook": {
+              "engagedSessions": 24,
+              "sessions": 24
+            }
+          }
+        },
+        {
+          "month": "2026-12",
+          "platforms": {}
+        }
+      ],
+      "since": "2026-07-01",
+      "topPages": [
+        {
+          "engagedSessions": 27,
+          "path": "/",
+          "platforms": {
+            "bluesky": 3,
+            "facebook": 11,
+            "linkedin": 18
+          },
+          "sessions": 32
+        },
+        {
+          "engagedSessions": 10,
+          "path": "/html/step-by-step-csv-to-xlsx-conversion-example-in-java",
+          "platforms": {
+            "facebook": 10
+          },
+          "sessions": 10
+        },
+        {
+          "engagedSessions": 7,
+          "path": "/html/csv-to-excel-xlsx-conversion-in-nodejs",
+          "platforms": {
+            "facebook": 7
+          },
+          "sessions": 7
+        },
+        {
+          "engagedSessions": 5,
+          "path": "/3d/glb-to-fbx-in-java",
+          "platforms": {
+            "facebook": 6
+          },
+          "sessions": 6
+        },
+        {
+          "engagedSessions": 5,
+          "path": "/html/docx-to-html-conversion-in-php-high-fidelity-tutorial",
+          "platforms": {
+            "facebook": 6
+          },
+          "sessions": 6
+        },
+        {
+          "engagedSessions": 5,
+          "path": "/imaging/combine-tiff-images-in-java",
+          "platforms": {
+            "facebook": 5
+          },
+          "sessions": 5
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/imaging/convert-jpg-to-webp-in-java",
+          "platforms": {
+            "facebook": 4,
+            "mastodon": 1
+          },
+          "sessions": 5
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/pdf/annotate-pdf-documents-in-csharp",
+          "platforms": {
+            "facebook": 4,
+            "linkedin": 1
+          },
+          "sessions": 5
+        },
+        {
+          "engagedSessions": 5,
+          "path": "/words/export-wordpress-posts-to-msword-documents",
+          "platforms": {
+            "devto": 1,
+            "facebook": 4
+          },
+          "sessions": 5
+        },
+        {
+          "engagedSessions": 2,
+          "path": "/html/doc-to-pdf-conversion-in-java",
+          "platforms": {
+            "facebook": 1,
+            "linkedin": 3
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/pdf/redact-pdf-using-python",
+          "platforms": {
+            "facebook": 3,
+            "linkedin": 1
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/slides/convert-powerpoint-to-pdf-document-with-aspose-slides-cloud-sdk-for-net",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 3,
+          "path": "/barcode/decode-barcodes-from-pdf-documents-with-asposebarcode-cloud-sdk-in-python",
+          "platforms": {
+            "facebook": 3
+          },
+          "sessions": 3
+        },
+        {
+          "engagedSessions": 3,
+          "path": "/barcode/step-by-step-xls-to-csv-conversion-in-nodejs",
+          "platforms": {
+            "facebook": 2,
+            "linkedin": 1
+          },
+          "sessions": 3
+        },
+        {
+          "engagedSessions": 3,
+          "path": "/barcode/swift",
+          "platforms": {
+            "facebook": 3
+          },
+          "sessions": 3
+        }
+      ]
+    },
     "status": "ok",
     "topOpportunities": [
       {
@@ -2656,7 +2873,7 @@
         "ga4": {
           "postCount": 24,
           "priorSessions": 378,
-          "sessions": 463
+          "sessions": 457
         },
         "gscOpportunities": [
           {
@@ -2858,7 +3075,7 @@
         "ga4": {
           "postCount": 35,
           "priorSessions": 101,
-          "sessions": 327
+          "sessions": 328
         },
         "gscOpportunities": []
       },
@@ -3034,9 +3251,9 @@
       },
       "aspose.com|Aspose.CAD|.NET": {
         "ga4": {
-          "postCount": 35,
-          "priorSessions": 166,
-          "sessions": 399
+          "postCount": 36,
+          "priorSessions": 175,
+          "sessions": 405
         },
         "gscOpportunities": [
           {
@@ -3061,7 +3278,7 @@
         "ga4": {
           "postCount": 28,
           "priorSessions": 104,
-          "sessions": 398
+          "sessions": 404
         },
         "gscOpportunities": []
       },
@@ -3118,7 +3335,7 @@
         "ga4": {
           "postCount": 163,
           "priorSessions": 504,
-          "sessions": 1571
+          "sessions": 1572
         },
         "gscOpportunities": [
           {
@@ -3151,7 +3368,7 @@
         "ga4": {
           "postCount": 19,
           "priorSessions": 151,
-          "sessions": 256
+          "sessions": 257
         },
         "gscOpportunities": [
           {
@@ -3200,7 +3417,7 @@
         "ga4": {
           "postCount": 103,
           "priorSessions": 328,
-          "sessions": 879
+          "sessions": 874
         },
         "gscOpportunities": []
       },
@@ -3313,9 +3530,9 @@
       },
       "aspose.com|Aspose.Diagram|.NET": {
         "ga4": {
-          "postCount": 44,
+          "postCount": 45,
           "priorSessions": 159,
-          "sessions": 433
+          "sessions": 439
         },
         "gscOpportunities": [
           {
@@ -3380,7 +3597,7 @@
         "ga4": {
           "postCount": 30,
           "priorSessions": 772,
-          "sessions": 858
+          "sessions": 857
         },
         "gscOpportunities": [
           {
@@ -4546,7 +4763,7 @@
         "ga4": {
           "postCount": 26,
           "priorSessions": 147,
-          "sessions": 339
+          "sessions": 340
         },
         "gscOpportunities": []
       },
@@ -4554,7 +4771,7 @@
         "ga4": {
           "postCount": 13,
           "priorSessions": 1331,
-          "sessions": 1189
+          "sessions": 1190
         },
         "gscOpportunities": [
           {
@@ -4838,7 +5055,7 @@
         "ga4": {
           "postCount": 54,
           "priorSessions": 194,
-          "sessions": 565
+          "sessions": 559
         },
         "gscOpportunities": [
           {
@@ -4871,7 +5088,7 @@
         "ga4": {
           "postCount": 32,
           "priorSessions": 160,
-          "sessions": 297
+          "sessions": 303
         },
         "gscOpportunities": [
           {
@@ -5314,7 +5531,7 @@
         "ga4": {
           "postCount": 24,
           "priorSessions": 77,
-          "sessions": 294
+          "sessions": 277
         },
         "gscOpportunities": [
           {
@@ -5494,7 +5711,7 @@
         "ga4": {
           "postCount": 125,
           "priorSessions": 532,
-          "sessions": 1255
+          "sessions": 1249
         },
         "gscOpportunities": [
           {
@@ -5860,7 +6077,7 @@
         "ga4": {
           "postCount": 17,
           "priorSessions": 38,
-          "sessions": 248
+          "sessions": 243
         },
         "gscOpportunities": []
       },
@@ -6558,7 +6775,7 @@
         "ga4": {
           "postCount": 65,
           "priorSessions": 176,
-          "sessions": 576
+          "sessions": 571
         },
         "gscOpportunities": [
           {
@@ -6599,7 +6816,7 @@
         "ga4": {
           "postCount": 78,
           "priorSessions": 202,
-          "sessions": 760
+          "sessions": 749
         },
         "gscOpportunities": []
       },
@@ -6655,7 +6872,7 @@
         "ga4": {
           "postCount": 28,
           "priorSessions": 151,
-          "sessions": 368
+          "sessions": 369
         },
         "gscOpportunities": [
           {
@@ -6794,7 +7011,7 @@
         "ga4": {
           "postCount": 15,
           "priorSessions": 117,
-          "sessions": 307
+          "sessions": 301
         },
         "gscOpportunities": [
           {
@@ -6811,7 +7028,7 @@
         "ga4": {
           "postCount": 13,
           "priorSessions": 235,
-          "sessions": 258
+          "sessions": 264
         },
         "gscOpportunities": [
           {
@@ -7056,7 +7273,7 @@
         "ga4": {
           "postCount": 87,
           "priorSessions": 408,
-          "sessions": 797
+          "sessions": 803
         },
         "gscOpportunities": [
           {
@@ -7151,9 +7368,9 @@
       },
       "aspose.com|Aspose.Words|Java": {
         "ga4": {
-          "postCount": 80,
-          "priorSessions": 444,
-          "sessions": 826
+          "postCount": 81,
+          "priorSessions": 449,
+          "sessions": 832
         },
         "gscOpportunities": []
       },
@@ -7177,7 +7394,7 @@
         "ga4": {
           "postCount": 50,
           "priorSessions": 356,
-          "sessions": 844
+          "sessions": 839
         },
         "gscOpportunities": [
           {
@@ -7250,7 +7467,7 @@
         "ga4": {
           "postCount": 96,
           "priorSessions": 583,
-          "sessions": 1153
+          "sessions": 1164
         },
         "gscOpportunities": [
           {
@@ -7381,7 +7598,7 @@
         "ga4": {
           "postCount": 25,
           "priorSessions": 528,
-          "sessions": 741
+          "sessions": 735
         },
         "gscOpportunities": [
           {
@@ -7710,7 +7927,7 @@
     "channels": {
       "AI Assistant": {
         "priorSessions": 17,
-        "sessions": 12
+        "sessions": 13
       },
       "Cross-network": {
         "priorSessions": 10,
@@ -7718,7 +7935,7 @@
       },
       "Direct": {
         "priorSessions": 14686,
-        "sessions": 17039
+        "sessions": 17210
       },
       "Display": {
         "priorSessions": 0,
@@ -7730,7 +7947,7 @@
       },
       "Organic Search": {
         "priorSessions": 3992,
-        "sessions": 3128
+        "sessions": 3166
       },
       "Organic Social": {
         "priorSessions": 12,
@@ -7742,11 +7959,11 @@
       },
       "Referral": {
         "priorSessions": 301,
-        "sessions": 191
+        "sessions": 192
       },
       "Unassigned": {
         "priorSessions": 2198,
-        "sessions": 1755
+        "sessions": 1777
       }
     },
     "ctrAnomalies": [
@@ -8245,9 +8462,9 @@
         "url": "https://blog.aspose.com/gis/convert-shapefile-to-csv-in-python/"
       },
       {
-        "changePercent": -68.9,
+        "changePercent": -68.4,
         "priorSessions": 177,
-        "sessions": 55,
+        "sessions": 56,
         "title": "Convert RAR to PDF Online",
         "url": "https://blog.aspose.com/total/convert-rar-to-pdf-online/"
       },
@@ -8558,8 +8775,8 @@
     "gscRawPriorClicks": 82238,
     "gscRawPriorImpressions": 4357632,
     "organicPriorSessions": 64414,
-    "organicSessions": 49133,
-    "refreshedAt": "2026-12-03T04:40:22.767753+00:00",
+    "organicSessions": 49152,
+    "refreshedAt": "2026-12-03T06:58:46.103309+00:00",
     "risingQueries": [
       {
         "growthPercent": 1042200.0,
@@ -8962,6 +9179,168 @@
         "priorImpressions": 3
       }
     ],
+    "socialTraffic": {
+      "campaign": "blogcaster",
+      "months": [
+        {
+          "month": "2026-10",
+          "platforms": {
+            "facebook": {
+              "engagedSessions": 13,
+              "sessions": 13
+            },
+            "linkedin": {
+              "engagedSessions": 3,
+              "sessions": 4
+            }
+          }
+        },
+        {
+          "month": "2026-11",
+          "platforms": {
+            "facebook": {
+              "engagedSessions": 35,
+              "sessions": 35
+            },
+            "linkedin": {
+              "engagedSessions": 2,
+              "sessions": 2
+            }
+          }
+        },
+        {
+          "month": "2026-12",
+          "platforms": {}
+        }
+      ],
+      "since": "2026-07-01",
+      "topPages": [
+        {
+          "engagedSessions": 7,
+          "path": "/cells/online-excel-password-remover",
+          "platforms": {
+            "facebook": 6,
+            "linkedin": 1
+          },
+          "sessions": 7
+        },
+        {
+          "engagedSessions": 5,
+          "path": "/cad/add-text-to-dwg-python",
+          "platforms": {
+            "facebook": 5
+          },
+          "sessions": 5
+        },
+        {
+          "engagedSessions": 5,
+          "path": "/pdf/convert-jpg-to-pdf-online",
+          "platforms": {
+            "facebook": 5
+          },
+          "sessions": 5
+        },
+        {
+          "engagedSessions": 5,
+          "path": "/total/convert-rar-to-pdf-online",
+          "platforms": {
+            "facebook": 4,
+            "linkedin": 1
+          },
+          "sessions": 5
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/page/convert-xps-to-pdf-online",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/slides/aspose-slides-features-on-one-page",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/svg/convert-svg-to-png-in-python",
+          "platforms": {
+            "facebook": 3,
+            "linkedin": 1
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 3,
+          "path": "/font/fancy-text-generator",
+          "platforms": {
+            "facebook": 3
+          },
+          "sessions": 3
+        },
+        {
+          "engagedSessions": 3,
+          "path": "/medical/generate-dicomweb-content-in-csharp",
+          "platforms": {
+            "facebook": 2,
+            "linkedin": 1
+          },
+          "sessions": 3
+        },
+        {
+          "engagedSessions": 3,
+          "path": "/pub/convert-pub-to-epub-in-java",
+          "platforms": {
+            "facebook": 3
+          },
+          "sessions": 3
+        },
+        {
+          "engagedSessions": 3,
+          "path": "/svg/convert-png-to-svg-online",
+          "platforms": {
+            "facebook": 3
+          },
+          "sessions": 3
+        },
+        {
+          "engagedSessions": 2,
+          "path": "/cad/convert-dgn-to-psd-in-csharp",
+          "platforms": {
+            "facebook": 2
+          },
+          "sessions": 2
+        },
+        {
+          "engagedSessions": 2,
+          "path": "/pub/convert-publisher-to-powerpoint",
+          "platforms": {
+            "facebook": 2
+          },
+          "sessions": 2
+        },
+        {
+          "engagedSessions": 1,
+          "path": "/email/async-item-counting-tgz-archives-csharp",
+          "platforms": {
+            "linkedin": 1
+          },
+          "sessions": 1
+        },
+        {
+          "engagedSessions": 1,
+          "path": "/gis/convert-kml-to-shp-online",
+          "platforms": {
+            "facebook": 1
+          },
+          "sessions": 1
+        }
+      ]
+    },
     "status": "ok",
     "topOpportunities": [
       {
@@ -9415,8 +9794,14 @@
     "gscRawPriorImpressions": 290,
     "organicPriorSessions": 3,
     "organicSessions": 6,
-    "refreshedAt": "2026-12-03T04:40:28.032955+00:00",
+    "refreshedAt": "2026-12-03T06:58:52.448556+00:00",
     "risingQueries": [],
+    "socialTraffic": {
+      "campaign": "blogcaster",
+      "months": [],
+      "since": "2026-07-01",
+      "topPages": []
+    },
     "status": "ok",
     "topOpportunities": []
   },
@@ -10545,7 +10930,7 @@
       },
       "Direct": {
         "priorSessions": 749,
-        "sessions": 804
+        "sessions": 812
       },
       "Display": {
         "priorSessions": 6,
@@ -10553,7 +10938,7 @@
       },
       "Organic Search": {
         "priorSessions": 616,
-        "sessions": 491
+        "sessions": 498
       },
       "Organic Social": {
         "priorSessions": 13,
@@ -11381,8 +11766,8 @@
     "gscRawPriorClicks": 6645,
     "gscRawPriorImpressions": 385243,
     "organicPriorSessions": 8699,
-    "organicSessions": 7217,
-    "refreshedAt": "2026-12-03T04:40:35.776049+00:00",
+    "organicSessions": 7231,
+    "refreshedAt": "2026-12-03T06:59:01.521848+00:00",
     "risingQueries": [
       {
         "growthPercent": 4800.0,
@@ -11785,6 +12170,181 @@
         "priorImpressions": 12
       }
     ],
+    "socialTraffic": {
+      "campaign": "blogcaster",
+      "months": [
+        {
+          "month": "2026-09",
+          "platforms": {
+            "facebook": {
+              "engagedSessions": 14,
+              "sessions": 14
+            },
+            "linkedin": {
+              "engagedSessions": 1,
+              "sessions": 2
+            }
+          }
+        },
+        {
+          "month": "2026-10",
+          "platforms": {
+            "facebook": {
+              "engagedSessions": 29,
+              "sessions": 29
+            },
+            "linkedin": {
+              "engagedSessions": 4,
+              "sessions": 8
+            }
+          }
+        },
+        {
+          "month": "2026-11",
+          "platforms": {
+            "facebook": {
+              "engagedSessions": 31,
+              "sessions": 33
+            },
+            "mastodon": {
+              "engagedSessions": 1,
+              "sessions": 2
+            }
+          }
+        },
+        {
+          "month": "2026-12",
+          "platforms": {}
+        }
+      ],
+      "since": "2026-07-01",
+      "topPages": [
+        {
+          "engagedSessions": 5,
+          "path": "/total/unlock-word-documents-online",
+          "platforms": {
+            "facebook": 7
+          },
+          "sessions": 7
+        },
+        {
+          "engagedSessions": 5,
+          "path": "/total/convert-webp-to-jpg-or-png-in-java",
+          "platforms": {
+            "facebook": 4,
+            "mastodon": 2
+          },
+          "sessions": 6
+        },
+        {
+          "engagedSessions": 5,
+          "path": "/total/excel-to-json-conversion-in-java",
+          "platforms": {
+            "facebook": 5,
+            "linkedin": 1
+          },
+          "sessions": 6
+        },
+        {
+          "engagedSessions": 5,
+          "path": "/total/online-latex-viewer",
+          "platforms": {
+            "facebook": 4,
+            "linkedin": 1
+          },
+          "sessions": 5
+        },
+        {
+          "engagedSessions": 5,
+          "path": "/total/visio-to-word-conversion-in-java",
+          "platforms": {
+            "facebook": 5
+          },
+          "sessions": 5
+        },
+        {
+          "engagedSessions": 3,
+          "path": "/",
+          "platforms": {
+            "linkedin": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/total/convert-glb-to-fbx-online",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/total/convert-text-to-qr-code-in-java",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/total/convert-tiff-to-jpg-in-java",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/total/free-ai-viewer-online",
+          "platforms": {
+            "facebook": 3,
+            "linkedin": 1
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/total/mpp-to-pdf-conversion-in-java",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/total/online-visio-viewer",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/total/xps-to-docx-conversion-in-java",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/total/xps-to-pdf-conversion-in-java",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 3,
+          "path": "/total/add-text-to-pdf-in-java",
+          "platforms": {
+            "facebook": 3
+          },
+          "sessions": 3
+        }
+      ]
+    },
     "status": "ok",
     "topOpportunities": [
       {
@@ -12284,7 +12844,7 @@
         "ga4": {
           "postCount": 7,
           "priorSessions": 33,
-          "sessions": 40
+          "sessions": 41
         },
         "gscOpportunities": []
       },
@@ -12382,7 +12942,7 @@
         "ga4": {
           "postCount": 55,
           "priorSessions": 224,
-          "sessions": 413
+          "sessions": 414
         },
         "gscOpportunities": [
           {
@@ -12471,7 +13031,7 @@
         "ga4": {
           "postCount": 49,
           "priorSessions": 145,
-          "sessions": 327
+          "sessions": 328
         },
         "gscOpportunities": [
           {
@@ -13112,7 +13672,7 @@
       },
       "Direct": {
         "priorSessions": 1818,
-        "sessions": 1847
+        "sessions": 1880
       },
       "Organic Search": {
         "priorSessions": 196,
@@ -13128,7 +13688,7 @@
       },
       "Unassigned": {
         "priorSessions": 74,
-        "sessions": 78
+        "sessions": 79
       }
     },
     "ctrAnomalies": [
@@ -13660,13 +14220,6 @@
         "changePercent": -33.3,
         "priorSessions": 6,
         "sessions": 4,
-        "title": "Convert CSV to Excel using REST API in Node.js",
-        "url": "https://blog.groupdocs.cloud/conversion/convert-csv-to-excel-using-rest-api-in-node.js/"
-      },
-      {
-        "changePercent": -33.3,
-        "priorSessions": 6,
-        "sessions": 4,
         "title": "Edit Word Documents using REST API in Node.js",
         "url": "https://blog.groupdocs.cloud/editor/edit-word-documents-using-rest-api-in-node.js/"
       },
@@ -13753,6 +14306,13 @@
         "sessions": 1,
         "title": "Collaboratively Annotate 50+ Document Types on Your ExprressionEngine Site",
         "url": "https://blog.groupdocs.cloud/annotation/collaboratively-annotate-50-document-types-on-your-exprressionengine-site/"
+      },
+      {
+        "changePercent": -66.7,
+        "priorSessions": 3,
+        "sessions": 1,
+        "title": "Convert Excel to XML and XML to Excel Online using Node.js",
+        "url": "https://blog.groupdocs.cloud/conversion/convert-excel-to-xml-and-xml-to-excel-online-using-node.js/"
       }
     ],
     "gscRawClicks": 2181,
@@ -13761,7 +14321,7 @@
     "gscRawPriorImpressions": 275345,
     "organicPriorSessions": 1673,
     "organicSessions": 1569,
-    "refreshedAt": "2026-12-03T04:39:42.774296+00:00",
+    "refreshedAt": "2026-12-03T06:57:56.788893+00:00",
     "risingQueries": [
       {
         "growthPercent": 5900.0,
@@ -13924,6 +14484,237 @@
         "priorImpressions": 14
       }
     ],
+    "socialTraffic": {
+      "campaign": "blogcaster",
+      "months": [
+        {
+          "month": "2026-07",
+          "platforms": {
+            "facebook": {
+              "engagedSessions": 3,
+              "sessions": 3
+            },
+            "linkedin": {
+              "engagedSessions": 4,
+              "sessions": 6
+            }
+          }
+        },
+        {
+          "month": "2026-08",
+          "platforms": {
+            "facebook": {
+              "engagedSessions": 22,
+              "sessions": 22
+            },
+            "linkedin": {
+              "engagedSessions": 5,
+              "sessions": 13
+            }
+          }
+        },
+        {
+          "month": "2026-09",
+          "platforms": {
+            "devto": {
+              "engagedSessions": 4,
+              "sessions": 7
+            },
+            "facebook": {
+              "engagedSessions": 13,
+              "sessions": 13
+            },
+            "linkedin": {
+              "engagedSessions": 2,
+              "sessions": 5
+            }
+          }
+        },
+        {
+          "month": "2026-10",
+          "platforms": {
+            "bluesky": {
+              "engagedSessions": 1,
+              "sessions": 1
+            },
+            "devto": {
+              "engagedSessions": 5,
+              "sessions": 8
+            },
+            "facebook": {
+              "engagedSessions": 17,
+              "sessions": 17
+            },
+            "linkedin": {
+              "engagedSessions": 0,
+              "sessions": 1
+            }
+          }
+        },
+        {
+          "month": "2026-11",
+          "platforms": {
+            "bluesky": {
+              "engagedSessions": 7,
+              "sessions": 11
+            },
+            "facebook": {
+              "engagedSessions": 27,
+              "sessions": 28
+            },
+            "linkedin": {
+              "engagedSessions": 1,
+              "sessions": 1
+            }
+          }
+        },
+        {
+          "month": "2026-12",
+          "platforms": {
+            "bluesky": {
+              "engagedSessions": 1,
+              "sessions": 2
+            },
+            "facebook": {
+              "engagedSessions": 4,
+              "sessions": 4
+            }
+          }
+        }
+      ],
+      "since": "2026-07-01",
+      "topPages": [
+        {
+          "engagedSessions": 17,
+          "path": "/",
+          "platforms": {
+            "bluesky": 7,
+            "devto": 6,
+            "facebook": 2,
+            "linkedin": 5
+          },
+          "sessions": 20
+        },
+        {
+          "engagedSessions": 5,
+          "path": "/parser/extract-text-from-pdf-in-nodejs",
+          "platforms": {
+            "bluesky": 1,
+            "facebook": 5
+          },
+          "sessions": 6
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/annotation/remove-annotation-objects-from-pdf-with-rest-in-nodejs",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 2,
+          "path": "/categories",
+          "platforms": {
+            "bluesky": 1,
+            "devto": 2,
+            "linkedin": 1
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/conversion/convert-latex-to-pdf-in-python-using-rest-api",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/conversion/convert-mpp-to-excel-with-csharp",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 3,
+          "path": "/conversion/convert-rar-file-to-jpg-in-csharp-rar-file-converter",
+          "platforms": {
+            "devto": 1,
+            "facebook": 3
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 3,
+          "path": "/conversion/csv-to-jpg-conversion-in-python-quick-guide-for-developers",
+          "platforms": {
+            "facebook": 3,
+            "linkedin": 1
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/conversion/docx-to-html-in-php-generate-html-from-docx-tutorial",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/conversion/how-to-convert-excel-workbook-to-text-in-python",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/conversion/how-to-convert-word-documents-to-html-in-python",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/conversion/html-to-xlsx-conversion-in-java",
+          "platforms": {
+            "facebook": 3,
+            "linkedin": 1
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/conversion/svg-to-png-conversion-in-nodejs",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/merger/merge-multiple-jpg-files-into-one-in-java-merge-jpg-to-jpg",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        },
+        {
+          "engagedSessions": 4,
+          "path": "/parser/extract-text-from-powerpoint-with-nodejs",
+          "platforms": {
+            "facebook": 4
+          },
+          "sessions": 4
+        }
+      ]
+    },
     "status": "ok",
     "topOpportunities": [
       {
