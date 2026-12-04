@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-03T06:59:11+00:00",
+  "generatedAt": "2026-12-04T05:47:07+00:00",
   "posts": {
     "https://blog.aspose.cloud/barcode/decode-barcodes-from-pdf-documents-with-asposebarcode-cloud-sdk-in-python/": {
       "brand": "aspose.cloud",
       "kind": "post",
       "since": "2026-11-21",
       "title": "Decode Barcodes from PDF Documents with Aspose.BarCode Cloud SDK in Python",
-      "updatedAt": "2026-12-03T06:59:11+00:00",
+      "updatedAt": "2026-12-04T05:47:01+00:00",
       "url": "https://blog.aspose.cloud/barcode/decode-barcodes-from-pdf-documents-with-asposebarcode-cloud-sdk-in-python/",
       "windows": {
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-11-30",
+          "end": "2026-12-01",
           "impressions": 4,
           "position": 10.5,
           "sessions": 8,
@@ -36,16 +36,16 @@
       "kind": "post",
       "since": "2026-11-19",
       "title": "Generate Custom QR Codes with Aspose.BarCode Cloud SDK in Python",
-      "updatedAt": "2026-12-03T06:59:04+00:00",
+      "updatedAt": "2026-12-04T05:46:58+00:00",
       "url": "https://blog.aspose.cloud/barcode/generate-custom-qr-codes-with-asposebarcode-cloud-sdk-in-python/",
       "windows": {
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-11-30",
+          "end": "2026-12-01",
           "impressions": 1,
           "position": 58.0,
-          "sessions": 2,
+          "sessions": 3,
           "start": "2026-11-19",
           "topQueries": []
         },
@@ -66,16 +66,33 @@
       "kind": "post",
       "since": "2026-11-25",
       "title": "Export Excel Data to Word Documents Using Aspose.Cells Cloud SDK for .NET",
-      "updatedAt": "2026-12-03T06:59:05+00:00",
+      "updatedAt": "2026-12-04T05:47:02+00:00",
       "url": "https://blog.aspose.cloud/cells/export-excel-data-to-word-documents-using-asposecells-cloud-sdk-for-dotnet/",
       "windows": {
-        "d7": {
+        "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-11-30",
-          "impressions": 3,
-          "position": 35.3,
-          "sessions": 2,
+          "end": "2026-12-01",
+          "impressions": 4,
+          "position": 29.0,
+          "sessions": 3,
+          "start": "2026-11-25",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 16,
+              "query": ".net excel to word"
+            }
+          ]
+        },
+        "d7": {
+          "clicks": 0,
+          "complete": true,
+          "end": "2026-12-01",
+          "impressions": 4,
+          "position": 29.0,
+          "sessions": 3,
           "start": "2026-11-25",
           "topQueries": [
             {
@@ -93,16 +110,16 @@
       "kind": "post",
       "since": "2026-11-17",
       "title": "How to Unlock (Unprotect) Protected Excel Worksheets Using Aspose.Cells Cloud SDK for .NET",
-      "updatedAt": "2026-12-03T06:59:06+00:00",
+      "updatedAt": "2026-12-04T05:47:04+00:00",
       "url": "https://blog.aspose.cloud/cells/how-to-unlock-unprotect-protected-excel-worksheets-using-asposecells-cloud-sdk-for-dotnet/",
       "windows": {
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-11-30",
+          "end": "2026-12-01",
           "impressions": 8,
           "position": 7.5,
-          "sessions": 2,
+          "sessions": 3,
           "start": "2026-11-17",
           "topQueries": [
             {
@@ -161,16 +178,16 @@
       "kind": "post",
       "since": "2026-11-26",
       "title": "Add Text and Image Watermarks to Photos in Java with Aspose.Imaging Cloud SDK",
-      "updatedAt": "2026-12-03T06:59:06+00:00",
+      "updatedAt": "2026-12-04T05:47:06+00:00",
       "url": "https://blog.aspose.cloud/imaging/add-text-and-image-watermarks-to-photos-in-java-with-asposeimaging-cloud-sdk/",
       "windows": {
         "d7": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-11-30",
+          "end": "2026-12-01",
           "impressions": 0,
           "position": null,
-          "sessions": 3,
+          "sessions": 4,
           "start": "2026-11-26",
           "topQueries": []
         }
@@ -181,16 +198,16 @@
       "kind": "post",
       "since": "2026-11-14",
       "title": "Batch Resize Images in Java with Aspose.Imaging Cloud SDK - High‑Performance Bulk Processing",
-      "updatedAt": "2026-12-03T06:59:07+00:00",
+      "updatedAt": "2026-12-04T05:47:07+00:00",
       "url": "https://blog.aspose.cloud/imaging/batch-resize-images-in-java-with-asposeimaging-cloud-sdk-highperformance-bulk-processing/",
       "windows": {
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-11-30",
-          "impressions": 11,
-          "position": 13.0,
-          "sessions": 5,
+          "end": "2026-12-01",
+          "impressions": 12,
+          "position": 12.8,
+          "sessions": 6,
           "start": "2026-11-14",
           "topQueries": [
             {
@@ -224,7 +241,7 @@
       "kind": "refresh",
       "since": "2026-11-21",
       "title": "crop image java",
-      "updatedAt": "2026-12-03T06:59:02+00:00",
+      "updatedAt": "2026-12-04T05:46:55+00:00",
       "url": "https://blog.aspose.cloud/imaging/crop-image-in-java/",
       "windows": {
         "before28": {
@@ -259,7 +276,7 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-11-30",
+          "end": "2026-12-01",
           "impressions": 55,
           "position": 10.3,
           "sessions": 1,
@@ -303,7 +320,7 @@
       "kind": "refresh",
       "since": "2026-11-13",
       "title": "java resize image",
-      "updatedAt": "2026-12-03T06:59:03+00:00",
+      "updatedAt": "2026-12-04T05:46:56+00:00",
       "url": "https://blog.aspose.cloud/imaging/resize-image-in-java/",
       "windows": {
         "before28": {
@@ -350,28 +367,28 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-11-30",
-          "impressions": 264,
-          "position": 16.8,
+          "end": "2026-12-01",
+          "impressions": 274,
+          "position": 16.7,
           "sessions": 2,
           "start": "2026-11-13",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 67,
-              "position": 19.2,
+              "impressions": 73,
+              "position": 18.7,
               "query": "java resize image"
             },
             {
               "clicks": 0,
-              "impressions": 36,
-              "position": 17.1,
+              "impressions": 38,
+              "position": 17.2,
               "query": "resize image java"
             },
             {
               "clicks": 0,
-              "impressions": 19,
-              "position": 12.8,
+              "impressions": 20,
+              "position": 12.4,
               "query": "resize image in java"
             },
             {
@@ -430,7 +447,7 @@
       "kind": "refresh",
       "since": "2026-11-25",
       "title": "convert pdf to pdf/a in python rest",
-      "updatedAt": "2026-12-03T06:59:08+00:00",
+      "updatedAt": "2026-12-04T05:46:58+00:00",
       "url": "https://blog.aspose.cloud/pdf/convert-pdf-to-pdf-a-using-python/",
       "windows": {
         "before28": {
@@ -456,24 +473,47 @@
             }
           ]
         },
-        "d7": {
+        "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-11-30",
-          "impressions": 14,
+          "end": "2026-12-01",
+          "impressions": 18,
           "position": 6.0,
           "sessions": 0,
           "start": "2026-11-25",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 12,
-              "position": 4.8,
+              "impressions": 15,
+              "position": 4.6,
               "query": "convert pdf to pdf/a in python rest"
             },
             {
               "clicks": 0,
-              "impressions": 2,
+              "impressions": 3,
+              "position": 13,
+              "query": "python pdf to pdfa"
+            }
+          ]
+        },
+        "d7": {
+          "clicks": 0,
+          "complete": true,
+          "end": "2026-12-01",
+          "impressions": 18,
+          "position": 6.0,
+          "sessions": 0,
+          "start": "2026-11-25",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 15,
+              "position": 4.6,
+              "query": "convert pdf to pdf/a in python rest"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
               "position": 13,
               "query": "python pdf to pdfa"
             }
@@ -486,7 +526,7 @@
       "kind": "refresh",
       "since": "2026-11-13",
       "title": ".net power point to pdf conversion sdk",
-      "updatedAt": "2026-12-03T06:59:09+00:00",
+      "updatedAt": "2026-12-04T05:46:59+00:00",
       "url": "https://blog.aspose.cloud/slides/convert-powerpoint-to-pdf-document-with-aspose-slides-cloud-sdk-for-net/",
       "windows": {
         "before28": {
@@ -515,15 +555,15 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-11-30",
-          "impressions": 68,
-          "position": 9.7,
+          "end": "2026-12-01",
+          "impressions": 73,
+          "position": 9.8,
           "sessions": 5,
           "start": "2026-11-13",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 30,
+              "impressions": 33,
               "position": 10.0,
               "query": ".net power point to pdf conversion sdk"
             },
@@ -577,7 +617,7 @@
       "kind": "refresh",
       "since": "2026-11-13",
       "title": "decrypt pdf",
-      "updatedAt": "2026-12-03T06:59:10+00:00",
+      "updatedAt": "2026-12-04T05:47:00+00:00",
       "url": "https://blog.aspose.cloud/total/encrypt-and-decrypt-pdf-files-with-curl/",
       "windows": {
         "before28": {
@@ -593,7 +633,7 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-11-30",
+          "end": "2026-12-01",
           "impressions": 5,
           "position": 31.8,
           "sessions": 4,
