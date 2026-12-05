@@ -374,5 +374,90 @@
     "citedUrl": null,
     "position": null,
     "otherDomains": []
+  },
+  {
+    "date": "2026-12-05",
+    "checkedAt": "2026-12-05T17:43:04.922241+00:00",
+    "query": "grayscale image",
+    "page": "https://blog.aspose.cloud/imaging/grayscale-image-in-java/",
+    "hasOverview": true,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": [
+      "en.wikipedia.org",
+      "www.geeksforgeeks.org",
+      "www.grayscaleimage.org",
+      "www.youtube.com",
+      "www.screensnap.pro",
+      "pinetools.com"
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "checkedAt": "2026-12-05T17:43:04.922241+00:00",
+    "query": "java resize image",
+    "page": "https://blog.aspose.cloud/imaging/resize-image-in-java/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-05",
+    "checkedAt": "2026-12-05T17:43:04.922241+00:00",
+    "query": "fbx to obj",
+    "page": "https://blog.aspose.cloud/3d/fbx-to-obj-in-csharp/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-05",
+    "checkedAt": "2026-12-05T17:43:04.922241+00:00",
+    "query": ".net power point to pdf conversion sdk",
+    "page": "https://blog.aspose.cloud/slides/convert-powerpoint-to-pdf-document-with-aspose-slides-cloud-sdk-for-net/",
+    "hasOverview": true,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": [
+      "help.syncfusion.com",
+      "www.nutrient.io",
+      "www.youtube.com",
+      "www.linkedin.com",
+      "gist.github.com",
+      "www.reddit.com"
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "checkedAt": "2026-12-05T17:43:04.922241+00:00",
+    "query": "crop image java",
+    "page": "https://blog.aspose.cloud/imaging/crop-image-in-java/",
+    "hasOverview": true,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": [
+      "www.geeksforgeeks.org",
+      "blog.idrsolutions.com",
+      "medium.com",
+      "stackoverflow.com"
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "checkedAt": "2026-12-05T17:43:04.922241+00:00",
+    "query": "jpeg merge online",
+    "page": "https://blog.aspose.cloud/imaging/merge-jpeg-images-online-free-api-to-merge-images-in-csharp/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
   }
 ]
