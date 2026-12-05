@@ -469,7 +469,7 @@
   "APIReferenceURL" : "https://reference.aspose.com/html/java/",
   "FreeAppsURL" : "https://products.aspose.app/html/",
   "ForumsURL" : "https://forum.aspose.com/c/html/29",
-  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-html</artifactId>\n<version>26.11</version>\n</dependency>",
+  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-html</artifactId>\n<version>26.12</version>\n</dependency>",
   "urlPrefix" : "html",
   "license":"https://purchase.aspose.com/temporary-license/",
   "pricing": "https://purchase.aspose.com/pricing/html/family/"
@@ -860,7 +860,7 @@
   "APIReferenceURL" : "https://reference.aspose.com/imaging/java/",
   "FreeAppsURL" : "https://products.aspose.app/imaging",
   "ForumsURL" : "https://forum.aspose.com/c/imaging/14",
-  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-imaging</artifactId>\n<version>26.11</version>\n</dependency>",
+  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-imaging</artifactId>\n<version>26.12</version>\n</dependency>",
   "urlPrefix" : "imaging",
   "license":"https://purchase.aspose.com/temporary-license/",
   "pricing": "https://purchase.aspose.com/pricing/imaging/family/"
@@ -1813,7 +1813,7 @@
   "APIReferenceURL" : "https://reference.aspose.com/pdf/java/",
   "FreeAppsURL" : "https://products.aspose.app/pdf",
   "ForumsURL" : "https://forum.aspose.com/c/pdf/10",
-  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-pdf</artifactId>\n<version>26.10</version>\n</dependency>",
+  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-pdf</artifactId>\n<version>26.11</version>\n</dependency>",
   "urlPrefix" : "pdf",
   "license":"https://purchase.aspose.com/temporary-license/",
   "pricing": "https://purchase.aspose.com/pricing/pdf/family/"
