@@ -244,10 +244,10 @@
     "urlPrefix": "svg",
     "product": "Aspose.SVG for .NET",
     "platform": ".NET",
-    "repository": null,
+    "repository": "aspose-svg/agentic-net-examples",
     "branch": "main",
-    "status": "not_found",
-    "last_verified": "2026-08-28"
+    "status": "verified",
+    "last_verified": "2026-12-05"
   },
   {
     "brand": "aspose.com",
