@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-07T11:28:06+00:00",
+  "generatedAt": "2026-12-07T16:43:40+00:00",
   "posts": {
     "https://blog.aspose.cloud/barcode/decode-barcodes-from-pdf-documents-with-asposebarcode-cloud-sdk-in-python/": {
       "brand": "aspose.cloud",
       "kind": "post",
       "since": "2026-11-21",
       "title": "Decode Barcodes from PDF Documents with Aspose.BarCode Cloud SDK in Python",
-      "updatedAt": "2026-12-07T11:28:04+00:00",
+      "updatedAt": "2026-12-07T16:43:40+00:00",
       "url": "https://blog.aspose.cloud/barcode/decode-barcodes-from-pdf-documents-with-asposebarcode-cloud-sdk-in-python/",
       "windows": {
         "d30": {
@@ -36,7 +36,7 @@
       "kind": "post",
       "since": "2026-11-19",
       "title": "Generate Custom QR Codes with Aspose.BarCode Cloud SDK in Python",
-      "updatedAt": "2026-12-07T11:28:05+00:00",
+      "updatedAt": "2026-12-07T16:43:37+00:00",
       "url": "https://blog.aspose.cloud/barcode/generate-custom-qr-codes-with-asposebarcode-cloud-sdk-in-python/",
       "windows": {
         "d30": {
@@ -66,7 +66,7 @@
       "kind": "post",
       "since": "2026-11-25",
       "title": "Export Excel Data to Word Documents Using Aspose.Cells Cloud SDK for .NET",
-      "updatedAt": "2026-12-07T11:28:06+00:00",
+      "updatedAt": "2026-12-07T16:43:31+00:00",
       "url": "https://blog.aspose.cloud/cells/export-excel-data-to-word-documents-using-asposecells-cloud-sdk-for-dotnet/",
       "windows": {
         "d30": {
@@ -116,7 +116,7 @@
       "kind": "post",
       "since": "2026-11-17",
       "title": "How to Unlock (Unprotect) Protected Excel Worksheets Using Aspose.Cells Cloud SDK for .NET",
-      "updatedAt": "2026-12-07T11:27:55+00:00",
+      "updatedAt": "2026-12-07T16:43:32+00:00",
       "url": "https://blog.aspose.cloud/cells/how-to-unlock-unprotect-protected-excel-worksheets-using-asposecells-cloud-sdk-for-dotnet/",
       "windows": {
         "d30": {
@@ -179,12 +179,45 @@
         }
       }
     },
+    "https://blog.aspose.cloud/fa/cells/compress-excel-in-csharp/": {
+      "brand": "aspose.cloud",
+      "kind": "refresh",
+      "since": "2026-12-07",
+      "title": "Compress excel in csharp",
+      "updatedAt": "2026-12-07T16:43:33+00:00",
+      "url": "https://blog.aspose.cloud/fa/cells/compress-excel-in-csharp/",
+      "windows": {
+        "before28": {
+          "clicks": 1,
+          "complete": true,
+          "end": "2026-12-06",
+          "impressions": 27,
+          "position": 9.2,
+          "sessions": 1,
+          "start": "2026-11-09",
+          "topQueries": [
+            {
+              "clicks": 1,
+              "impressions": 2,
+              "position": 9,
+              "query": "نرم افزار کاهش حجم اکسل"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 20,
+              "query": "کم کردن حجم فایل اکسل"
+            }
+          ]
+        }
+      }
+    },
     "https://blog.aspose.cloud/fa/cells/convert-excel-to-txt-in-csharp/": {
       "brand": "aspose.cloud",
       "kind": "refresh",
       "since": "2026-12-05",
       "title": "Convert excel to txt in csharp",
-      "updatedAt": "2026-12-07T11:27:56+00:00",
+      "updatedAt": "2026-12-07T16:43:37+00:00",
       "url": "https://blog.aspose.cloud/fa/cells/convert-excel-to-txt-in-csharp/",
       "windows": {
         "before28": {
@@ -235,7 +268,7 @@
       "kind": "post",
       "since": "2026-11-26",
       "title": "Add Text and Image Watermarks to Photos in Java with Aspose.Imaging Cloud SDK",
-      "updatedAt": "2026-12-07T11:27:57+00:00",
+      "updatedAt": "2026-12-07T16:43:34+00:00",
       "url": "https://blog.aspose.cloud/imaging/add-text-and-image-watermarks-to-photos-in-java-with-asposeimaging-cloud-sdk/",
       "windows": {
         "d30": {
@@ -265,7 +298,7 @@
       "kind": "post",
       "since": "2026-11-14",
       "title": "Batch Resize Images in Java with Aspose.Imaging Cloud SDK - High‑Performance Bulk Processing",
-      "updatedAt": "2026-12-07T11:27:56+00:00",
+      "updatedAt": "2026-12-07T16:43:38+00:00",
       "url": "https://blog.aspose.cloud/imaging/batch-resize-images-in-java-with-asposeimaging-cloud-sdk-highperformance-bulk-processing/",
       "windows": {
         "d30": {
@@ -320,7 +353,7 @@
       "kind": "refresh",
       "since": "2026-11-21",
       "title": "crop image java",
-      "updatedAt": "2026-12-07T11:27:59+00:00",
+      "updatedAt": "2026-12-07T16:43:34+00:00",
       "url": "https://blog.aspose.cloud/imaging/crop-image-in-java/",
       "windows": {
         "before28": {
@@ -399,7 +432,7 @@
       "kind": "refresh",
       "since": "2026-11-13",
       "title": "java resize image",
-      "updatedAt": "2026-12-07T11:28:00+00:00",
+      "updatedAt": "2026-12-07T16:43:35+00:00",
       "url": "https://blog.aspose.cloud/imaging/resize-image-in-java/",
       "windows": {
         "before28": {
@@ -526,7 +559,7 @@
       "kind": "refresh",
       "since": "2026-11-25",
       "title": "convert pdf to pdf/a in python rest",
-      "updatedAt": "2026-12-07T11:28:01+00:00",
+      "updatedAt": "2026-12-07T16:43:36+00:00",
       "url": "https://blog.aspose.cloud/pdf/convert-pdf-to-pdf-a-using-python/",
       "windows": {
         "before28": {
@@ -605,7 +638,7 @@
       "kind": "refresh",
       "since": "2026-11-13",
       "title": ".net power point to pdf conversion sdk",
-      "updatedAt": "2026-12-07T11:28:02+00:00",
+      "updatedAt": "2026-12-07T16:43:38+00:00",
       "url": "https://blog.aspose.cloud/slides/convert-powerpoint-to-pdf-document-with-aspose-slides-cloud-sdk-for-net/",
       "windows": {
         "before28": {
@@ -696,7 +729,7 @@
       "kind": "refresh",
       "since": "2026-11-13",
       "title": "decrypt pdf",
-      "updatedAt": "2026-12-07T11:28:03+00:00",
+      "updatedAt": "2026-12-07T16:43:39+00:00",
       "url": "https://blog.aspose.cloud/total/encrypt-and-decrypt-pdf-files-with-curl/",
       "windows": {
         "before28": {
