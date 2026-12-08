@@ -1,0 +1,75 @@
+name: Replicate an optimization to another language — dashboard
+
+# Powers the "Replicate" button on the dashboard's Recovery page: a page was
+# optimized by hand in one language (e.g. Persian) and the same changes -
+# code, steps, images, tags, links - should go to another language version
+# of the same post.
+#
+# The dashboard stores the job in Redis under replicate:<request_id> and
+# dispatches this workflow; .github/scripts/replicate_optimization.py applies
+# the source commit's changes section by section with the LLM, checks the
+# result (code identical, headings kept, no text left in the source
+# language) and opens a PR on the blog repo for review. Nothing is merged.
+#
+# client_payload fields: brand, request_id, requested_by
+
+on:
+  repository_dispatch:
+    types: [replicate-optimization]
+
+run-name: "Replicate optimization (${{ github.event.client_payload.brand }}) [${{ github.event.client_payload.request_id }}]"
+
+permissions:
+  contents: read
+
+jobs:
+  replicate:
+    runs-on: ubuntu-latest
+    # Brands that have a Recovery page - keep in sync with the dashboard's
+    # lib/recovery-verify.ts REPOS.
+    if: contains(fromJSON('["aspose.cloud", "groupdocs.cloud"]'), github.event.client_payload.brand)
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Remove any .env files that could interfere
+        run: |
+          find . -name ".env" -type f -delete
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          cd agent_engine/blog_generator
+          pip install -r requirements.txt
+
+      # LLM only - the blog repo is reached through the GitHub API with REPO_PAT.
+      - name: Create runtime .env file with secrets
+        run: |
+          cat > .env << EOF
+          PROFESSIONALIZE_API_KEY_2=${{ secrets.PROFESSIONALIZE_API_KEY_2 }}
+          PROFESSIONALIZE_BASE_URL=${{ secrets.PROFESSIONALIZE_BASE_URL }}
+          PROFESSIONALIZE_LLM_MODEL=${{ secrets.PROFESSIONALIZE_LLM_MODEL }}
+          EOF
+          echo ".env file created"
+
+      - name: Replicate and open a PR
+        working-directory: agent_engine/blog_generator
+        env:
+          REQUEST_ID: ${{ github.event.client_payload.request_id }}
+          KV_REST_API_URL: ${{ secrets.KV_REST_API_URL }}
+          KV_REST_API_TOKEN: ${{ secrets.KV_REST_API_TOKEN }}
+          GH_TOKEN: ${{ secrets.REPO_PAT }}
+        run: python ../../.github/scripts/replicate_optimization.py
