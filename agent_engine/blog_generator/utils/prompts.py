@@ -1025,6 +1025,7 @@ PART 4: LINKING REQUIREMENTS (CRITICAL)
 4. MUST link API Reference URL when mentioning any class, method, or property
 5. MUST link Download URL in Setup/Installation section
 6. MUST link License URL at least once
+6a. If "Cloud Dashboard URL" is in context: link it once, in 1-2 sentences saying readers create an application there to get their Client ID and Client Secret
 7. CRITICAL: Only use links explicitly provided in context
 8. NEVER construct or guess URLs
 9. NEVER put links inside backticks or code literals

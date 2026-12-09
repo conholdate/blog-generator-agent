@@ -8,7 +8,7 @@ from tools.mcp_tools import generate_markdown_file, fetch_category_related_artic
 from utils import prompts
 from utils.seo_validator import validate_seo_content, validate_and_fix_meta_description, validate_and_fix_seo_title
 from utils.file_format_mappings import FILE_FORMAT_MAPPINGS, BASE_URL
-from utils.helpers import mark_topic_as_generated, prepare_context, get_productInfo, get_topic_by_index, inject_file_format_links, inject_repo_example_reference, strip_unverified_code_blocks, slugify, normalize_case_preserve_formats_in_keywords, clean_ai_generated_markdown, strip_pre_frontmatter_preamble, validate_markdown_links, capitalize_file_formats_for_title, setup_logger, generate_tags_with_llm, generate_outline_with_llm, save_blog_metadata_to_sheet, extract_blog_metadata, get_topic_from_sheet, get_next_tab, extract_product_names, get_recent_layouts, convert_sheet_row_to_file_format, update_last_processed_product, repair_code_fences, strip_snippet_markers, format_related_posts
+from utils.helpers import mark_topic_as_generated, prepare_context, get_productInfo, get_topic_by_index, inject_file_format_links, inject_repo_example_reference, strip_unverified_code_blocks, slugify, normalize_case_preserve_formats_in_keywords, clean_ai_generated_markdown, strip_pre_frontmatter_preamble, validate_markdown_links, capitalize_file_formats_for_title, setup_logger, generate_tags_with_llm, generate_outline_with_llm, save_blog_metadata_to_sheet, extract_blog_metadata, get_topic_from_sheet, get_next_tab, extract_product_names, get_recent_layouts, convert_sheet_row_to_file_format, update_last_processed_product, repair_code_fences, strip_snippet_markers, format_related_posts, cloud_dashboard_context, ensure_cloud_dashboard_link
 from utils.layouts import select_layout, HEADING_SKIP_SENTINEL
 from utils.code_source import get_code_snippet
 from utils.section_editor import classify_and_apply, SectionEditError
@@ -234,7 +234,7 @@ class BlogOrchestrator:
         product_name = product_info.get("ProductName")
         
         try:
-            context = prepare_context(product_info)
+            context = prepare_context(product_info) + cloud_dashboard_context(self.brand)
             
             print("📚 Connecting to fetch_category_related_articles MCP server")
             related_links = await fetch_category_related_articles(
@@ -507,6 +507,7 @@ class BlogOrchestrator:
             # Drop the internal <!--[CODE_SNIPPET_*]--> scaffolding now that every
             # marker-dependent step has run.
             final_content = strip_snippet_markers(final_content)
+            final_content = ensure_cloud_dashboard_link(final_content, self.brand)
 
             # Best-effort: weave links to related existing posts into the body
             # before it's written to disk. Never blocks the run - see
@@ -747,7 +748,7 @@ class BlogOrchestrator:
         self.metrics.start_job(product=product_name, platform=platform, website=self.brand)
 
         try:
-            context = prepare_context(product_info)
+            context = prepare_context(product_info) + cloud_dashboard_context(self.brand)
 
             print("📚 Connecting to fetch_category_related_articles MCP server")
             related_links = await fetch_category_related_articles(
@@ -975,6 +976,7 @@ class BlogOrchestrator:
             # Drop the internal <!--[CODE_SNIPPET_*]--> scaffolding now that every
             # marker-dependent step has run.
             final_content = strip_snippet_markers(final_content)
+            final_content = ensure_cloud_dashboard_link(final_content, self.brand)
 
             # Best-effort: weave links to related existing posts into the body
             # before it's written to disk. Never blocks the run - see

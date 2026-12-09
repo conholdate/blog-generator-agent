@@ -388,6 +388,71 @@ def get_productInfo(product_name: str, platform: str, products, brand) -> str:
     return product_info
 
 
+# Cloud brands' dashboards - where readers create an application and get the
+# Client ID / Client Secret every API call needs. Every new post of these
+# brands must point readers there (prompt rule + ensure_cloud_dashboard_link).
+CLOUD_DASHBOARDS = {
+    "aspose.cloud": ("Aspose Cloud Dashboard", "https://dashboard.aspose.cloud/#/"),
+    "groupdocs.cloud": ("GroupDocs Cloud Dashboard", "https://dashboard.groupdocs.cloud/"),
+}
+
+
+def cloud_dashboard_context(brand: str) -> str:
+    """Extra context lines for the prompt (empty for brands without a dashboard)."""
+    d = CLOUD_DASHBOARDS.get((brand or "").strip().lower())
+    if not d:
+        return ""
+    return f"\nCloud Dashboard URL: {d[1]}\nCloud Dashboard Name: {d[0]}"
+
+
+_DASHBOARD_TARGET_RE = re.compile(r"prerequisite|setup|set up|install|getting .*ready|before you start|configur", re.I)
+
+
+def ensure_cloud_dashboard_link(content: str, brand: str) -> str:
+    """Safety net for the prompt rule: if a cloud post doesn't link the brand's
+    dashboard, add one sentence about getting the Client ID / Client Secret
+    there - right under the Prerequisites/Setup heading, else before the
+    cURL section, else before the Conclusion. Headings inside code fences
+    are ignored. Returns the content unchanged if no spot is found."""
+    d = CLOUD_DASHBOARDS.get((brand or "").strip().lower())
+    if not d or not content:
+        return content
+    name, url = d
+    host = url.split("//", 1)[1].split("/", 1)[0]
+    if host in content:
+        return content
+    sentence = (
+        f"To call the API you need a Client ID and Client Secret: sign in to the [{name}]({url}), "
+        "create an application, and copy its credentials."
+    )
+    lines = content.split("\n")
+    in_fence = False
+    setup = curl = conclusion = None
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence or not line.startswith("## "):
+            continue
+        heading = line[3:]
+        if setup is None and _DASHBOARD_TARGET_RE.search(heading):
+            setup = i
+        elif curl is None and re.search(r"curl", heading, re.I):
+            curl = i
+        elif conclusion is None and re.search(r"conclusion|summary|wrap", heading, re.I):
+            conclusion = i
+    if setup is not None:
+        lines[setup + 1:setup + 1] = ["", sentence]
+    elif curl is not None:
+        lines[curl:curl] = [sentence, ""]
+    elif conclusion is not None:
+        lines[conclusion:conclusion] = [sentence, ""]
+    else:
+        return content
+    print(f"🔑 Added the {name} link (the LLM left it out)", flush=True)
+    return "\n".join(lines)
+
+
 def prepare_context(product_info) -> str:
     context=''
     # Prepare context

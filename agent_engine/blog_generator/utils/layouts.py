@@ -169,6 +169,9 @@ the equivalent REST operation.
   3. Execute the Conversion or Operation
   4. Download the Output File
 - Use placeholder credentials: YOUR_CLIENT_ID, YOUR_CLIENT_SECRET, YOUR_ACCESS_TOKEN
+- If "Cloud Dashboard URL" is in context and the post hasn't linked it yet,
+  say in one sentence that YOUR_CLIENT_ID / YOUR_CLIENT_SECRET come from an
+  application created in the Cloud Dashboard (link it)
 - Use realistic but generic API endpoint URLs
 - Use the actual source and target file formats from the blog title
 - Add a brief explanatory sentence before each cURL command
@@ -190,6 +193,10 @@ SETUP = Section(
 - Show how to install the product (package manager command, Maven/NuGet/pip as appropriate)
 - MUST link the Download URL from context in this section
 - Mention any prerequisites (runtime version, account/credentials for cloud)
+- CLOUD DASHBOARD (only when "Cloud Dashboard URL" is in context): add 1-2
+  sentences telling the reader to sign in to the Cloud Dashboard (link its
+  name to that URL), create an application, and copy the Client ID and
+  Client Secret used to authenticate API calls
 - Keep it practical: commands and short config snippets, minimal prose
 - Any snippet beyond the install command MUST be excerpted from the PROVIDED
   CODE block earlier in this prompt, not invented separately
@@ -228,6 +235,10 @@ PREREQUISITES_SETUP = Section(
     ),
     spec="""**PREREQUISITES AND SETUP SECTION (opens the tutorial)**
 - List what the reader needs before starting (runtime, IDE, account/credentials for cloud)
+- CLOUD DASHBOARD (only when "Cloud Dashboard URL" is in context): add 1-2
+  sentences telling the reader to sign in to the Cloud Dashboard (link its
+  name to that URL), create an application, and copy the Client ID and
+  Client Secret used to authenticate API calls
 - Show the install command / dependency snippet (Maven/NuGet/pip as appropriate)
 - MUST link the Download URL from context in this section
 - End with a forward-looking sentence that leads into the walkthrough
