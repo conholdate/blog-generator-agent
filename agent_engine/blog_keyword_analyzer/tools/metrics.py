@@ -54,6 +54,15 @@ class RunMetrics:
     llm_prompt_tokens: int = 0
     llm_completion_tokens: int = 0
 
+    # Topic-generation output quality (audit L3/C1): how often the LLM output
+    # needed rescuing. A rising count means the prompt/schema needs work.
+    llm_json_repair_retries: int = 0
+    llm_truncated_responses: int = 0
+    llm_topic_items_rejected: int = 0
+    # Deterministic topic rules: {rule: {"calls": n, "changed"/"rejected": m}},
+    # summed over every generate_topics call in the run (audit C1).
+    rule_activity: Dict[str, Dict[str, int]] = field(default_factory=dict)
+
     # --- Aggregated cluster score stats ---
     cluster_score_min: Optional[float] = None
     cluster_score_max: Optional[float] = None
@@ -99,6 +108,12 @@ class RunMetrics:
         self.llm_completion_tokens += max(int(completion_tokens), 0)
         if failed:
             self.llm_failures += 1
+
+    def record_rule_activity(self, activity: Dict[str, Dict[str, int]]) -> None:
+        for rule, counts in activity.items():
+            bucket = self.rule_activity.setdefault(rule, {})
+            for kind, n in counts.items():
+                bucket[kind] = bucket.get(kind, 0) + int(n)
 
     def mark_llm_call(self, duration_seconds: float, failed: bool = False) -> None:
         self.record_llm_usage(duration_seconds=duration_seconds, failed=failed)
@@ -162,6 +177,10 @@ class RunMetrics:
             "llm_prompt_tokens": self.llm_prompt_tokens,
             "llm_completion_tokens": self.llm_completion_tokens,
             "llm_total_tokens": self.llm_total_tokens,
+            "llm_json_repair_retries": self.llm_json_repair_retries,
+            "llm_truncated_responses": self.llm_truncated_responses,
+            "llm_topic_items_rejected": self.llm_topic_items_rejected,
+            "rule_activity": self.rule_activity,
             "content_index_requests": self.content_index_requests,
             "content_index_failures": self.content_index_failures,
             "content_index_duration_seconds": self.content_index_duration_seconds,

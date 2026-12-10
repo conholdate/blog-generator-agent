@@ -35,10 +35,16 @@ from agent_engine.blog_keyword_analyzer.tools.google_sheets import (
     ensure_output_headers,
     fetch_topic_sheet_selection,
     normalize_spreadsheet_id,
+    output_row_already_generated,
 )
-from agent_engine.blog_keyword_analyzer.workflow_support import clean_keyword_phrase
+from agent_engine.blog_keyword_analyzer.workflow_support import canonical_brand_folder, clean_keyword_phrase
 
 logger = logging.getLogger(__name__)
+
+# Exit code for "run finished and recorded its output, but generated zero
+# topics" (only with --fail-on-no-topics). Distinct from 1 (error) so callers
+# can tell "retry / needs review" apart from "crashed".
+NO_TOPICS_EXIT_CODE = 3
 refiner = KeywordRefiner()
 
 
@@ -193,21 +199,7 @@ def _project_root(start: Optional[Path] = None) -> Path:
     return Path.cwd().resolve()
 
 def _canonical_brand_folder(brand: str) -> str:
-    normalized = " ".join(str(brand or "").strip().split())
-    brand_key = normalized.lower().replace(" ", "")
-    folder_map = {
-        "aspose": "Aspose",
-        "conholdate": "Conholdate",
-        "familiarize": "Familiarize",
-        "groupdocs": "GroupDocs",
-        "aspose.cloud": "Aspose.Cloud",
-        "aspose-cloud": "Aspose.Cloud",
-        "conholdate.cloud": "Conholdate.Cloud",
-        "conholdate-cloud": "Conholdate.Cloud",
-        "groupdocs.cloud": "GroupDocs.Cloud",
-        "groupdocs-cloud": "GroupDocs.Cloud",
-    }
-    return folder_map.get(brand_key, normalized or "unknown")
+    return canonical_brand_folder(brand)
 
 def _resolve_brand_output_dir(brand_folder: str) -> Path:
     root = _project_root()
@@ -1206,6 +1198,32 @@ def main() -> None:
     )
     parser.set_defaults(dry_run=False)
 
+    parser.add_argument(
+        "--fail-on-no-topics",
+        dest="fail_on_no_topics",
+        action="store_true",
+        help=(
+            "Live Google Sheet mode: still write the markdown file and the "
+            "no_topics_generated output row, but exit with code "
+            f"{NO_TOPICS_EXIT_CODE} when the run produced zero topics, so "
+            "automation (e.g. the queued-rows workflow) does not treat it as done."
+        ),
+    )
+    parser.set_defaults(fail_on_no_topics=False)
+
+    parser.add_argument(
+        "--skip-if-already-generated",
+        dest="skip_if_already_generated",
+        action="store_true",
+        help=(
+            "Live Google Sheet mode: before any LLM call, check the output "
+            "worksheet for a row that already holds a generated topic for this "
+            "source row + seed topic + platform. If found, exit 0 without "
+            "running (no LLM call, no metrics, no duplicate output row)."
+        ),
+    )
+    parser.set_defaults(skip_if_already_generated=False)
+
     args = parser.parse_args()
 
     if args.use_serp_api and args.use_llm_keywords:
@@ -1307,6 +1325,27 @@ def main() -> None:
             args.google_sheet_output_mode,
         )
 
+        selected_platform_label = "General" if selected_platform == "general" else selected_platform
+        if args.skip_if_already_generated:
+            try:
+                already_generated = output_row_already_generated(
+                    credentials_file=settings.GOOGLE_SERVICE_ACCOUNT_FILE,
+                    spreadsheet_id=output_spreadsheet_id,
+                    worksheet_name=output_worksheet_name,
+                    source_sheet_row=selection.row_index,
+                    seed_topic=selection.topic,
+                    selected_platform=selected_platform_label,
+                )
+            except Exception as e:
+                raise SystemExit(f"Could not check for existing output: {e}")
+            if already_generated:
+                print(
+                    f"[already-generated] Row #{selection.row_index} platform "
+                    f"{selected_platform_label} already has a generated topic in "
+                    f"worksheet '{output_worksheet_name}'; skipping (no LLM call)."
+                )
+                return
+
         result, metrics = run_sync(
             req,
             platform=run_platform,
@@ -1369,6 +1408,13 @@ def main() -> None:
                 raise SystemExit(f"Run completed but failed to append output row: {e}")
 
         print(md_path)
+        if args.fail_on_no_topics and not result.topics:
+            print(
+                f"[no-topics] Row #{selection.row_index} platform "
+                f"{'General' if selected_platform == 'general' else selected_platform} "
+                f"produced 0 topics; exiting with code {NO_TOPICS_EXIT_CODE}."
+            )
+            raise SystemExit(NO_TOPICS_EXIT_CODE)
         return
 
     if args.missing_topics_file:

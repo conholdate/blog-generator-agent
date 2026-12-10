@@ -11,7 +11,7 @@ from typing import List, Optional, Dict, Any
 from openai import AsyncOpenAI
 from agents import Agent, Runner, set_default_openai_client, set_default_openai_api, set_tracing_disabled
 
-from agent_engine.blog_keyword_analyzer.config import settings
+from agent_engine.blog_keyword_analyzer.config import llm_client_kwargs, settings
 from agent_engine.blog_keyword_analyzer.prompt_loader import load_prompt
 from agent_engine.blog_keyword_analyzer.tools.metrics import RunMetrics
 from agent_engine.blog_keyword_analyzer.tools.normalization import contains_platform_variant, platform_variant_pattern
@@ -41,10 +41,7 @@ def _configure_agents_sdk() -> None:
     Make Agents SDK use the same OpenAI-compatible backend you already use.
     Mirrors the existing LLM keyword generator agent bootstrap.
     """
-    client = AsyncOpenAI(
-        base_url=settings.PROFESSIONALIZE_BASE_URL,
-        api_key=settings.PROFESSIONALIZE_API_KEY,
-    )
+    client = AsyncOpenAI(**llm_client_kwargs())
     set_default_openai_client(client)
     set_default_openai_api("chat_completions")
     set_tracing_disabled(True)

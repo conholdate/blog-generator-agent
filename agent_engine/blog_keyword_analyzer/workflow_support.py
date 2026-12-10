@@ -150,6 +150,27 @@ def normalize_topic_key(text: str) -> str:
     return s
 
 
+_BRAND_FOLDERS = {
+    "aspose": "Aspose",
+    "conholdate": "Conholdate",
+    "familiarize": "Familiarize",
+    "groupdocs": "GroupDocs",
+    "aspose.cloud": "Aspose.Cloud",
+    "aspose-cloud": "Aspose.Cloud",
+    "conholdate.cloud": "Conholdate.Cloud",
+    "conholdate-cloud": "Conholdate.Cloud",
+    "groupdocs.cloud": "GroupDocs.Cloud",
+    "groupdocs-cloud": "GroupDocs.Cloud",
+}
+
+
+def canonical_brand_folder(brand: str) -> str:
+    """The content/<folder> name used for a brand (e.g. 'aspose cloud' -> 'Aspose.Cloud')."""
+    normalized = " ".join(str(brand or "").strip().split())
+    brand_key = normalized.lower().replace(" ", "")
+    return _BRAND_FOLDERS.get(brand_key, normalized or "unknown")
+
+
 def brand_slug(brand: str) -> str:
     return normalize_topic_key(brand or "unknown")
 

@@ -2,23 +2,14 @@ from __future__ import annotations
 import json
 import os
 from datetime import datetime, timezone, timedelta
-from typing import Any, Callable, Optional
+from typing import Any, Optional
 
+from agent_engine.blog_keyword_analyzer.metrics_api import send_metrics_api
+from agent_engine.blog_keyword_analyzer.tools.normalization import (
+    canonical_platform_label,
+    normalize_platform_family,
+)
 from agent_engine.config_sources import get_agent_metrics_config
-from agent_engine.blog_keyword_analyzer.tools.normalization import canonical_platform_label, normalize_platform_family
-
-MetricsSender = Callable[[dict[str, Any], Any], list[dict[str, Any]]]
-
-
-def _load_metrics_api_sender() -> Optional[MetricsSender]:
-    """Load the shared metrics sender only when metrics delivery is actually needed."""
-    try:
-        from agent_engine.hugo_blog_audit_agent.metrics_api import send_metrics_api
-    except ModuleNotFoundError as exc:
-        if exc.name == "agent_engine.hugo_blog_audit_agent":
-            return None
-        raise
-    return send_metrics_api
 
 
 def _metrics_enabled() -> bool:
@@ -32,39 +23,30 @@ def canonicalize_platform(value: Optional[str]) -> str:
 def platform_display(value: Optional[str]) -> str:
     return canonical_platform_label(value)
 
-def _send_metrics_api_best_effort(payload: dict[str, Any], debug: bool = False) -> None:
-    """Best-effort metrics API delivery; never raises."""
+def _send_metrics_api_best_effort(payload: dict[str, Any], debug: bool = False) -> dict[str, Any]:
+    """
+    Best-effort metrics API delivery; never raises. Always prints exactly one
+    outcome line so a CI log shows whether metrics were delivered, skipped or
+    failed. The full payload is printed only in debug mode.
+    """
+    label = f"[metrics:{payload.get('job_type', '')}:{payload.get('run_id', '')}]"
     try:
-        send_metrics_api = _load_metrics_api_sender()
-        if send_metrics_api is None:
-            if debug:
-                print(
-                    f"[metrics:{payload.get('stage','')}] Metrics API package is unavailable; "
-                    "skipping best-effort delivery."
-                )
-            return
+        delivery = send_metrics_api(payload)
+    except Exception as exc:  # defensive: send_metrics_api is designed not to raise
+        delivery = {"status": "failed", "reason": repr(exc), "payload": payload}
 
-        payload_data = dict(payload)
+    if debug:
+        print(f"{label} payload:")
+        print(json.dumps(delivery.get("payload", payload), ensure_ascii=False, indent=2))
 
-        print("[metrics] payload before send:")
-        print(json.dumps(payload_data, ensure_ascii=False, indent=2))
-
-        deliveries = send_metrics_api(
-            payload,
-            None,
-        )
-        if debug:
-            print(f"[metrics:{payload.get('stage','')}] API deliveries: {deliveries!r}")
-        failed = [
-            delivery
-            for delivery in deliveries
-            if delivery.get("status") != "success"
-        ]
-        if failed:
-            reasons = ", ".join(str(item.get("reason") or item.get("status") or "unknown") for item in failed)
-            print(f"[metrics:{payload.get('stage','')}] Metrics API delivery failed: {reasons}")
-    except Exception as exc:
-        print(f"[metrics:{payload.get('stage','')}] Failed to send: {exc!r}")
+    status = delivery.get("status")
+    if status == "success":
+        print(f"{label} delivered (HTTP {delivery.get('status_code')}, attempts={delivery.get('attempts', 1)}).")
+    elif status == "skipped":
+        print(f"{label} not sent: {delivery.get('reason')}.")
+    else:
+        print(f"{label} delivery FAILED: {delivery.get('reason') or 'unknown'}")
+    return delivery
 
 
 def send_stage_metrics(

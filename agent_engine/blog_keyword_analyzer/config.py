@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     # CUSTOM_LLM_API_KEY is set in the environment/.env, this stays at the
     # UNCONFIGURED_API_KEY sentinel and the CLI fails closed with a clear error
     # (see runner.main()) instead of silently using a committed credential.
+    # Also supports PROFESSIONALIZE_API_KEY_1 for blog-generator-agents compatibility.
     PROFESSIONALIZE_API_KEY: str = Field(
         default=UNCONFIGURED_API_KEY,
         validation_alias=AliasChoices("PROFESSIONALIZE_API_KEY", "PROFESSIONALIZE_API_KEY_1", "CUSTOM_LLM_API_KEY"),
@@ -49,6 +50,40 @@ class Settings(BaseSettings):
     PROFESSIONALIZE_LLM_MODEL: str = Field(
         default="gpt-oss",
         validation_alias=AliasChoices("PROFESSIONALIZE_LLM_MODEL", "DEFAULT_LLM_MODEL"),
+    )
+
+    # --- LLM client limits (applied to every OpenAI/AsyncOpenAI client) ---
+    # Without these the SDK defaults to a 600 s timeout per request, so one
+    # stuck gateway call can stall a queued run for 10+ minutes.
+    LLM_TIMEOUT_S: float = Field(
+        default=180.0,
+        validation_alias=AliasChoices("LLM_TIMEOUT_S", "KRA_LLM_TIMEOUT_S"),
+    )
+    LLM_MAX_RETRIES: int = Field(
+        default=2,
+        validation_alias=AliasChoices("LLM_MAX_RETRIES", "KRA_LLM_MAX_RETRIES"),
+    )
+
+    # --- Topic-generation LLM output ---
+    # JSON mode sends response_format={"type": "json_object"}.
+    #   auto: use it, but switch it off for the rest of the process if the
+    #         gateway rejects it (HTTP 400) or its output still fails to parse
+    #         while a plain retry succeeds.
+    #   on:   always use it (a 400 is raised).
+    #   off:  never use it (previous behaviour).
+    LLM_JSON_MODE: str = Field(
+        default="auto",
+        validation_alias=AliasChoices("LLM_JSON_MODE", "KRA_LLM_JSON_MODE"),
+    )
+    # gpt-oss is a reasoning model: reasoning tokens count against max_tokens,
+    # so keep headroom. Seed-topic runs return exactly one topic.
+    LLM_TOPIC_MAX_TOKENS: int = Field(
+        default=8192,
+        validation_alias=AliasChoices("LLM_TOPIC_MAX_TOKENS", "KRA_LLM_TOPIC_MAX_TOKENS"),
+    )
+    LLM_SEED_TOPIC_MAX_TOKENS: int = Field(
+        default=4096,
+        validation_alias=AliasChoices("LLM_SEED_TOPIC_MAX_TOKENS", "KRA_LLM_SEED_TOPIC_MAX_TOKENS"),
     )
 
     # --- SerpAPI integration ---
@@ -74,7 +109,11 @@ class Settings(BaseSettings):
     # regenerating a title an earlier run already produced, even before that
     # title's post is published (content-index dedup only knows about already
     # published posts).
-    KRA_RUN_HISTORY_PATH: str = "./content/kra_run_history.json"
+    # "{brand}" is replaced with the brand's content folder (e.g. Aspose.Cloud),
+    # so each brand has its own file next to content/<Brand>/output. Per-brand
+    # files mean concurrent CI runs for different brands never edit, and
+    # rebase-conflict on, the same file. CI workflows commit these files.
+    KRA_RUN_HISTORY_PATH: str = "./content/{brand}/kra_run_history.json"
     DEBUG: bool = False
     GOOGLE_SERVICE_ACCOUNT_FILE: str = ""
 
@@ -85,3 +124,16 @@ class Settings(BaseSettings):
     METRICS_TOPIC_GENERATION_JOB: str = "Topics Generation"
 
 settings = Settings()
+
+
+def llm_client_kwargs() -> dict:
+    """
+    Shared constructor kwargs for every OpenAI/AsyncOpenAI client in the
+    agent, so base URL, key, timeout and retry policy are set in one place.
+    """
+    return {
+        "base_url": settings.PROFESSIONALIZE_BASE_URL,
+        "api_key": settings.PROFESSIONALIZE_API_KEY,
+        "timeout": max(1.0, float(settings.LLM_TIMEOUT_S)),
+        "max_retries": max(0, int(settings.LLM_MAX_RETRIES)),
+    }

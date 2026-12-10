@@ -3,7 +3,6 @@ from __future__ import annotations
 import logging
 import time
 import uuid
-from pathlib import Path
 from typing import List, Optional
 
 from agent_engine.blog_keyword_analyzer.agents.llm_keyword_generator_agent import (
@@ -43,10 +42,12 @@ from agent_engine.blog_keyword_analyzer.tools.run_history import (
     load_run_history,
     record_run_history,
     record_run_outcome,
+    resolve_history_path,
 )
 from agent_engine.blog_keyword_analyzer.tools.scoring import score_clusters
 from agent_engine.blog_keyword_analyzer.workflow_support import (
     build_retry_existing_topics,
+    canonical_brand_folder,
     filter_duplicate_topics,
     focus_records_for_seed_topic,
     load_existing_topics_for_prompt,
@@ -198,7 +199,9 @@ class KeywordWorkflowAgent:
             # brand/product/platform before publication could otherwise
             # regenerate the exact same title. Merge in titles a prior,
             # separate run already produced or had rejected.
-            history_path = Path(settings.KRA_RUN_HISTORY_PATH)
+            history_path = resolve_history_path(
+                settings.KRA_RUN_HISTORY_PATH, canonical_brand_folder(req.brand)
+            )
             prior_run_topics = load_run_history(
                 history_path,
                 brand=req.brand,

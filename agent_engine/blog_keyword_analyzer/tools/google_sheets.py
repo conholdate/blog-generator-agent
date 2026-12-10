@@ -352,6 +352,100 @@ def append_output_row(
         raise RuntimeError(f"Failed to append output row to Google Sheet: {exc}") from exc
 
 
+NO_TOPICS_OUTPUT_STATUS = "no_topics_generated"
+
+
+def _norm_cell(value: Any) -> str:
+    return " ".join(str(value or "").split()).casefold()
+
+
+def output_rows_contain_generated_topic(
+    rows: List[List[Any]],
+    *,
+    source_sheet_row: int,
+    seed_topic: str,
+    selected_platform: str,
+) -> bool:
+    """
+    True when an output worksheet (rows[0] = headers) already holds a real
+    generated topic for this source row + seed topic + platform. Rows written
+    for zero-topic runs don't count, so those platforms are retried.
+
+    Matching on seed_topic as well as the row number keeps this safe if rows
+    in the input sheet are inserted or deleted between runs.
+    """
+    if not rows:
+        return False
+    headers = [_norm_cell(h) for h in rows[0]]
+    try:
+        idx_row = headers.index("source_sheet_row")
+        idx_topic = headers.index("seed_topic")
+        idx_platform = headers.index("selected_platform")
+        idx_title = headers.index("generated_title")
+    except ValueError:
+        return False
+    idx_status = headers.index("status") if "status" in headers else None
+
+    want_row = str(int(source_sheet_row))
+    want_topic = _norm_cell(seed_topic)
+    want_platform = _norm_cell(selected_platform)
+
+    def cell(row: List[Any], idx: int) -> str:
+        return _norm_cell(row[idx]) if idx < len(row) else ""
+
+    for row in rows[1:]:
+        if cell(row, idx_row) != want_row:
+            continue
+        if cell(row, idx_topic) != want_topic or cell(row, idx_platform) != want_platform:
+            continue
+        if idx_status is not None and cell(row, idx_status) == NO_TOPICS_OUTPUT_STATUS:
+            continue
+        if cell(row, idx_title):
+            return True
+    return False
+
+
+def output_row_already_generated(
+    *,
+    credentials_file: str,
+    spreadsheet_id: str,
+    worksheet_name: str,
+    source_sheet_row: int,
+    seed_topic: str,
+    selected_platform: str,
+) -> bool:
+    """Read the output worksheet and check output_rows_contain_generated_topic().
+
+    A worksheet that does not exist yet simply has no generated rows.
+    """
+    spreadsheet_id = normalize_spreadsheet_id(spreadsheet_id)
+    service = _build_sheets_service(credentials_file)
+    try:
+        response = execute_google_sheets_request(
+            lambda: service.spreadsheets()
+            .values()
+            .get(
+                spreadsheetId=spreadsheet_id,
+                range=f"'{worksheet_name}'",
+                majorDimension="ROWS",
+                valueRenderOption="FORMATTED_VALUE",
+            ),
+            operation=f"check existing output for row {source_sheet_row}",
+        )
+    except HttpError as exc:
+        status = getattr(getattr(exc, "resp", None), "status", None)
+        if status == 400 and "Unable to parse range" in str(exc):
+            return False
+        raise RuntimeError(f"Failed to read output worksheet '{worksheet_name}': {exc}") from exc
+
+    return output_rows_contain_generated_topic(
+        response.get("values") or [],
+        source_sheet_row=source_sheet_row,
+        seed_topic=seed_topic,
+        selected_platform=selected_platform,
+    )
+
+
 def build_output_row(
     *,
     selection: TopicSheetSelection,
@@ -497,7 +591,7 @@ def build_output_row(
     return {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "run_id": getattr(result, "run_id", ""),
-        "status": "Queued" if topic is not None else "no_topics_generated",
+        "status": "Queued" if topic is not None else NO_TOPICS_OUTPUT_STATUS,
         "source_sheet_row": str(selection.row_index),
         "brand": selection.brand,
         "product": selection.product,
