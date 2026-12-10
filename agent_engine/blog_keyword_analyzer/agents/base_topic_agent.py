@@ -4,18 +4,16 @@ import json
 import logging
 import re
 import time
-from typing import List, Optional, Dict, Any, Iterable
+from typing import Any, ClassVar, Dict, List, Optional
 
-from openai import OpenAI
+from openai import BadRequestError, OpenAI
 
-from ..config import settings
+from ..config import llm_client_kwargs, settings
 from ..prompt_loader import render_prompt
 from agent_engine.blog_keyword_analyzer.tools.normalization import (
     KeywordRefiner,
     canonical_platform_label,
     contains_platform_variant,
-    normalize_product_short_name,
-    platform_base_display,
     platform_variant_pattern,
     seo_platform_label,
     strip_platform_mentions,
@@ -23,6 +21,10 @@ from agent_engine.blog_keyword_analyzer.tools.normalization import (
 from ..schemas import Cluster, TopicIdea
 from ..tools.metrics import RunMetrics
 from ..tools.keyword_analysis import analyze_keywords
+from ..tools import keyword_rules, outline_rules, title_rules
+from ..tools.llm_topic_payload import validate_topic_items
+from ..tools.rule_stats import collect_rule_stats
+from ..tools.rule_stats import summarize as summarize_rule_stats
 from ..tools.seo_title_polisher import SeoTitlePolishRequest, polish_title
 from ..tools.topic_acceptance import finalize_topic_acceptance, optimize_primary_keyword
 
@@ -49,31 +51,55 @@ class KeywordResearchAgent:
         """
         Initialize the agent and choose which model / backend to use.
         """
-        self.model = settings.PROFESSIONALIZE_LLM_MODEL
+        self.model = (model or "").strip() or settings.PROFESSIONALIZE_LLM_MODEL
         self.prompt_name = prompt_name
 
-        # Decide which backend to use: custom (self-hosted) or OpenAI
-        # Your self-hosted LLM (OpenAI-compatible)
+        client_kwargs = llm_client_kwargs()
         logger.info(
-            "Initializing KeywordResearchAgent with custom LLM backend: base_url=%s model=%s",
-            settings.PROFESSIONALIZE_BASE_URL,
+            "Initializing KeywordResearchAgent with custom LLM backend: "
+            "base_url=%s model=%s timeout=%ss max_retries=%s",
+            client_kwargs["base_url"],
             self.model,
+            client_kwargs["timeout"],
+            client_kwargs["max_retries"],
         )
 
         try:
-            # Client construction itself can throw (bad types, etc.)
-            self.client = OpenAI(
-                base_url=settings.PROFESSIONALIZE_BASE_URL,
-                api_key=settings.PROFESSIONALIZE_API_KEY,
-            )
+            self.client = OpenAI(**client_kwargs)
         except Exception as e:
-            logger.info(
-                "Failed to initialize OpenAI client: error=%s",
-                e,
-            )
+            # Fail here with the real cause instead of a later, misleading
+            # AttributeError on self.client at the first LLM call.
+            logger.error("Failed to initialize LLM client: %s", e)
+            raise RuntimeError(f"Failed to initialize LLM client: {e}") from e
 
-        # Many custom servers don't fully support response_format yet
-        self._use_response_format = False
+        self._last_finish_reason: Optional[str] = None
+
+    # (base_url, model) pairs whose gateway rejected or mishandled JSON mode in
+    # this process. Shared across instances so one probe covers the whole run.
+    _json_mode_unsupported: ClassVar[set[tuple[str, str]]] = set()
+
+    def _json_mode_key(self) -> tuple[str, str]:
+        return (str(getattr(self.client, "base_url", "") or ""), self.model)
+
+    def _json_mode_setting(self) -> str:
+        mode = str(settings.LLM_JSON_MODE or "auto").strip().lower()
+        return mode if mode in {"auto", "on", "off"} else "auto"
+
+    def _json_mode_enabled(self) -> bool:
+        mode = self._json_mode_setting()
+        if mode == "off":
+            return False
+        if mode == "on":
+            return True
+        return self._json_mode_key() not in self._json_mode_unsupported
+
+    def _disable_json_mode(self, reason: str, metrics: Optional[RunMetrics]) -> None:
+        if self._json_mode_setting() != "auto":
+            return
+        self._json_mode_unsupported.add(self._json_mode_key())
+        logger.warning("Disabling LLM JSON mode for model=%s for the rest of this run: %s", self.model, reason)
+        if metrics is not None:
+            metrics.add_event("llm_json_mode_disabled", reason, model=self.model)
 
     def _render_system_prompt(
             self,
@@ -217,7 +243,17 @@ class KeywordResearchAgent:
     ) -> str:
         logger.info("Calling LLM to generate topics%s...", attempt_label)
         t0 = time.perf_counter()
-        resp = self.client.chat.completions.create(**request_kwargs)
+        try:
+            resp = self.client.chat.completions.create(**request_kwargs)
+        except BadRequestError as exc:
+            # Gateways that don't implement response_format answer 400. In
+            # auto mode, remember that and repeat the call without it.
+            if "response_format" not in request_kwargs or self._json_mode_setting() != "auto":
+                raise
+            self._disable_json_mode(f"gateway rejected response_format: {exc}", metrics)
+            request_kwargs = {k: v for k, v in request_kwargs.items() if k != "response_format"}
+            t0 = time.perf_counter()
+            resp = self.client.chat.completions.create(**request_kwargs)
         dt = time.perf_counter() - t0
         logger.info("LLM call%s completed in %.3f seconds", attempt_label, dt)
 
@@ -230,41 +266,26 @@ class KeywordResearchAgent:
                 requests=1,
             )
 
-        txt = resp.choices[0].message.content or ""
+        choice = resp.choices[0]
+        self._last_finish_reason = getattr(choice, "finish_reason", None)
+        if self._last_finish_reason == "length":
+            logger.warning(
+                "LLM response%s hit max_tokens=%s and was cut off; raise LLM_TOPIC_MAX_TOKENS/"
+                "LLM_SEED_TOPIC_MAX_TOKENS if this repeats.",
+                attempt_label,
+                request_kwargs.get("max_tokens"),
+            )
+            if metrics is not None:
+                metrics.llm_truncated_responses += 1
+
+        txt = choice.message.content or ""
         logger.debug("Raw LLM response%s (truncated to 1200 chars): %s", attempt_label, txt[:1200])
         return txt
 
-    @staticmethod
-    def _rewrite_nested_platform_phrase(text: str, platform_label: Optional[str]) -> str:
-        out = " ".join((text or "").strip().split())
-        pl = (platform_label or "").strip()
-        if not out or not pl:
-            return out
-
-        platform_pattern = platform_variant_pattern(pl) or re.escape(pl)
-        out = re.sub(
-            rf"(?i)\bin\s+([^,:;()]+?)\s+in\s+{platform_pattern}\b",
-            lambda m: f"in {m.group(1).strip()} using {pl}",
-            out,
-        )
-        return re.sub(r"\s{2,}", " ", out).strip(" -,:;")
+    _rewrite_nested_platform_phrase = staticmethod(title_rules.rewrite_nested_platform_phrase)
 
     def _platform_suffix_phrase(self, text: str, platform_label: Optional[str]) -> str:
-        pl = (platform_label or "").strip()
-        if not pl:
-            return ""
-
-        base = " ".join((text or "").strip().split())
-        if not base:
-            return f"in {pl}"
-
-        nested_candidate = f"{base} in {pl}"
-        rewritten = self._rewrite_nested_platform_phrase(nested_candidate, pl)
-        if rewritten != nested_candidate and rewritten.startswith(base):
-            suffix = rewritten[len(base):].strip()
-            if suffix:
-                return suffix
-        return f"in {pl}"
+        return title_rules.platform_suffix_phrase(text, platform_label)
 
     @staticmethod
     def _platform_label(fw: Optional[str]) -> Optional[str]:
@@ -274,67 +295,12 @@ class KeywordResearchAgent:
     def _cluster_is_serp_derived(cluster: Cluster) -> bool:
         return any((m.source or "").lower() == "serpapi" for m in cluster.members)
 
-    @staticmethod
-    def _dedupe_keep_order(items: Iterable[str]) -> List[str]:
-        seen = set()
-        out: List[str] = []
-        for item in items:
-            value = " ".join((item or "").strip().split())
-            key = value.lower()
-            if not value or key in seen:
-                continue
-            seen.add(key)
-            out.append(value)
-        return out
+    _dedupe_keep_order = staticmethod(title_rules.dedupe_keep_order)
 
 
-    @staticmethod
-    def _product_variants(product: str) -> List[str]:
-        """
-        Generate common textual variants of a product name for matching/removal.
-        Example: "Aspose.Cells" -> ["Aspose.Cells", "Aspose Cells", "Cells", "aspose.cells", ...]
-        """
-        p = (product or "").strip()
-        if not p:
-            return []
+    _product_variants = staticmethod(title_rules.product_variants)
 
-        # Base variants
-        variants = {p}
-
-        # Normalize separators: dot <-> space
-        variants.add(p.replace(".", " "))
-        variants.add(p.replace(" ", "."))
-
-        # Tokenize and add last token (e.g., "Cells")
-        tokens = re.split(r"[.\s/\\_-]+", p)
-        tokens = [t for t in tokens if t]
-        if tokens:
-            variants.add(tokens[-1])  # e.g., "Cells"
-
-        # Add lowercase variants as well (for matching)
-        out = set()
-        for v in variants:
-            v = v.strip()
-            if not v:
-                continue
-            out.add(v)
-            out.add(v.lower())
-
-        # Prefer longer variants first for removal (avoid removing "Cells" too early)
-        return sorted(out, key=len, reverse=True)
-
-    @staticmethod
-    def _full_product_variants(product: str) -> List[str]:
-        p = (product or "").strip()
-        if not p:
-            return []
-        base = {p, p.replace(".", " "), p.replace(" ", ".")}
-        out = set()
-        for v in base:
-            if v.strip():
-                out.add(v.strip())
-                out.add(v.strip().lower())
-        return sorted(out, key=len, reverse=True)
+    _full_product_variants = staticmethod(title_rules.safe_product_title_variants)
 
     @staticmethod
     def _brand_variants(brand: str) -> List[str]:
@@ -503,49 +469,15 @@ class KeywordResearchAgent:
         analyzed = [kw for kw in analyzed if kw]
         return self._dedupe_keep_order(analyzed)[:limit]
 
-    @staticmethod
-    def _contains_product(title: str, product_variants: List[str]) -> bool:
-        t = (title or "").strip()
-        if not t:
-            return False
-        for v in product_variants:
-            if not v:
-                continue
-            # word-boundary-ish match, but allow dots
-            pat = rf"(?i)(?<!\w){re.escape(v)}(?!\w)"
-            if re.search(pat, t):
-                return True
-        return False
+    _contains_product = staticmethod(title_rules.contains_product)
 
     @staticmethod
     def _contains_platform_variant(text: str, platform_label: Optional[str]) -> bool:
         return contains_platform_variant(text, platform_label)
 
-    @staticmethod
-    def _keyword_intent_key(text: str) -> str:
-        s = " ".join((text or "").strip().split()).lower()
-        s = re.sub(r"(?i)^(tutorial|guide|example|examples|code sample|sample)\s*:\s*", "", s)
-        s = re.sub(r"(?i)\b(how to|tutorial|guide|example|examples|code sample|sample)\b", " ", s)
-        s = re.sub(r"[^a-z0-9.+#]+", " ", s)
-        s = re.sub(r"\s{2,}", " ", s).strip()
-        return s
+    _keyword_intent_key = staticmethod(title_rules.keyword_intent_key)
 
-    @staticmethod
-    def _ensure_product_in_title(title: str, product: str) -> str:
-        """
-        Ensure product appears in title. If missing, append 'with <product>'.
-        (Avoid parentheses because they blow up title length and look spammy.)
-        """
-        t = (title or "").strip()
-        p = (product or "").strip()
-        if not t or not p:
-            return t
-
-        variants = KeywordResearchAgent._product_variants(p)
-        if KeywordResearchAgent._contains_product(t, variants):
-            return t
-
-        return f"{t} with {p}"
+    _ensure_product_in_title = staticmethod(title_rules.ensure_product_in_title)
 
     @staticmethod
     def _remove_product_from_title(title: str, product: str) -> str:
@@ -595,58 +527,57 @@ class KeywordResearchAgent:
             metrics: Optional[RunMetrics] = None,
             include_product_in_title: bool = True,
     ) -> List[TopicIdea]:
+        # Count how often each deterministic rule fires during this call
+        # (audit C1): rules that never fire are candidates for deletion,
+        # rules that always fire point at a prompt problem.
+        with collect_rule_stats() as rule_counter:
+            topics = self._generate_topics_impl(
+                brand=brand,
+                product=product,
+                locale=locale,
+                clusters=clusters,
+                top_n=top_n,
+                seed_topic=seed_topic,
+                platform=platform,
+                existing_topics=existing_topics,
+                metrics=metrics,
+                include_product_in_title=include_product_in_title,
+            )
+        activity = summarize_rule_stats(rule_counter)
+        if activity:
+            logger.info(
+                "Topic rule activity: %s",
+                ", ".join(
+                    f"{rule}={counts.get('changed', counts.get('rejected', 0))}/{counts.get('calls', 0)}"
+                    for rule, counts in activity.items()
+                ),
+            )
+        if metrics is not None:
+            metrics.record_rule_activity(activity)
+        return topics
+
+    def _generate_topics_impl(
+            self,
+            brand: str,
+            product: str,
+            locale: str,
+            clusters: List[Cluster],
+            top_n: int = 10,
+            seed_topic: Optional[str] = None,
+            platform: Optional[str] = None,
+            existing_topics: Optional[List[Dict[str, Any]]] = None,
+            metrics: Optional[RunMetrics] = None,
+            include_product_in_title: bool = True,
+    ) -> List[TopicIdea]:
         if not clusters:
             logger.warning("generate_topics called with no clusters ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ returning empty list.")
             return []
 
         seed_topic_clean = " ".join((seed_topic or "").strip().split())
-        seed_stopwords = {
-            "a", "an", "and", "api", "best", "by", "file", "files", "for", "from", "guide",
-            "how", "in", "into", "of", "on", "or", "the", "to", "tutorial", "using", "with",
-        }
-
-        def _seed_anchor_tokens(text: str) -> set[str]:
-            return {
-                token for token in re.findall(r"[a-z0-9.+#]+", (text or "").lower())
-                if len(token) > 1 and token not in seed_stopwords
-            }
-
-        def _multi_action_seed_topic(text: str) -> bool:
-            tokens = re.findall(r"[a-z0-9.+#]+", (text or "").lower())
-            action_verbs = {
-                "add", "edit", "update", "delete", "remove", "insert", "replace",
-                "modify", "convert", "export", "import", "merge", "split",
-            }
-            return len({tok for tok in tokens if tok in action_verbs}) >= 2
-
-        def _seed_topic_should_override_primary(seed_text: str, primary_kw: str) -> bool:
-            seed_norm = " ".join((seed_text or "").strip().split())
-            pk_norm = " ".join((primary_kw or "").strip().split())
-            if not seed_norm or not pk_norm or not _multi_action_seed_topic(seed_norm):
-                return False
-            seed_tokens = _seed_anchor_tokens(seed_norm)
-            pk_tokens = _seed_anchor_tokens(pk_norm)
-            if not seed_tokens or not pk_tokens:
-                return False
-            overlap = len(seed_tokens.intersection(pk_tokens))
-            return overlap >= max(2, min(len(seed_tokens), len(pk_tokens)) // 2)
-
-        def _seed_relevance(cluster: Cluster) -> float:
-            anchors = _seed_anchor_tokens(seed_topic_clean)
-            if not anchors:
-                return 0.0
-            best_overlap = 0.0
-            for member in cluster.members:
-                member_tokens = set(re.findall(r"[a-z0-9.+#]+", (member.keyword or "").lower()))
-                overlap = len(member_tokens.intersection(anchors))
-                if overlap:
-                    best_overlap = max(best_overlap, overlap / max(len(anchors), 1))
-            return best_overlap
-
         if seed_topic_clean:
             chosen = sorted(
                 clusters,
-                key=lambda c: (_seed_relevance(c), getattr(c.metrics, "score", 0.0)),
+                key=lambda c: (keyword_rules.seed_relevance(c, seed_topic_clean), getattr(c.metrics, "score", 0.0)),
                 reverse=True,
             )[:1]
         else:
@@ -669,581 +600,8 @@ class KeywordResearchAgent:
         # Outline ALWAYS uses product name (independent of title mode)
         outline_library_name: str = product.strip() if (product or "").strip() else "the library"
 
-        # -------------------------
-        # Keyword helpers
-        # -------------------------
-        def _kw_is_complete(kw: str) -> bool:
-            """Reject fragments like 'to jpg', trailing 'to', etc."""
-            if not kw or not isinstance(kw, str):
-                return False
-            s = " ".join(kw.strip().split())
-            low = s.lower()
-
-            if "..." in s or "…" in s:
-                return False
-
-            if low.startswith("to "):
-                return False
-            if low.endswith(" to") or re.search(r"\bto\s*$", low):
-                return False
-            if re.search(r"(?i)\b(with|via|using|for|in)\s*$", low):
-                return False
-            if low.startswith("how to "):
-                return False
-
-            # Reject "convert to jpg" missing source
-            if re.search(r"\bconvert\s+to\s+\w+\b", low) and not re.search(
-                    r"\bconvert\s+\w+(\s+\w+){0,6}\s+to\s+\w+", low
-            ):
-                return False
-
-            # Accept "x to y" and "convert x to y"
-            return (" to " in low and len(low.split()) >= 3) or (len(low.split()) >= 3)
-
-        def _repair_truncated_keyword(value: str) -> str:
-            s = " ".join((value or "").strip().split())
-            if not s:
-                return ""
-            short_product = normalize_product_short_name(product)
-            if short_product:
-                s = re.sub(r"(?i)\bAsp(?:\.{3}|…)\b", short_product, s)
-                s = re.sub(r"(?i)\bGroup(?:\.{3}|…)\b", short_product, s)
-            return re.sub(r"\s{2,}", " ", s).strip(" -,:;")
-
-        def _collapse_duplicate_platform_phrases(text: str, platform_value: Optional[str]) -> str:
-            s = " ".join((text or "").strip().split())
-            if not s or not platform_value:
-                return s
-
-            canonical = platform_value.strip()
-            canonical_pattern = platform_variant_pattern(canonical) or re.escape(canonical)
-            base = platform_base_display(canonical)
-            prep = r"(?:with|via|using|for|in)"
-
-            s = re.sub(
-                rf"(?i)\b{prep}\s+{canonical_pattern}\s+{prep}\s+{canonical_pattern}\b",
-                f"in {canonical}",
-                s,
-            )
-            if base and base != canonical:
-                s = re.sub(
-                    rf"(?i)\b{prep}\s+{re.escape(base)}\s+{prep}\s+{re.escape(canonical)}\b",
-                    f"in {canonical}",
-                    s,
-                )
-                s = re.sub(
-                    rf"(?i)\b{prep}\s+{re.escape(base)}\b(?=.*\b(?:in|via)\s+{re.escape(canonical)}\b)",
-                    "",
-                    s,
-                    count=1,
-                )
-
-            s = re.sub(r"\s{2,}", " ", s).strip(" -,:;")
-            return s
-
-        def _best_allowed_primary_keyword(candidates: List[str]) -> str:
-            cleaned = [" ".join((x or "").strip().split()) for x in candidates if isinstance(x, str) and x.strip()]
-            cleaned = [x for x in cleaned if _kw_is_complete(x)]
-            if not cleaned:
-                return ""
-            if seed_topic_clean:
-                anchors = {
-                    token for token in re.findall(r"[a-z0-9.+#]+", seed_topic_clean.lower())
-                    if len(token) > 1 and token not in {"a", "an", "and", "api", "by", "for", "from", "how", "in", "of", "on", "or", "the", "to", "using", "with"}
-                }
-                if anchors:
-                    cleaned = sorted(
-                        cleaned,
-                        key=lambda x: (
-                            len(set(re.findall(r"[a-z0-9.+#]+", x.lower())).intersection(anchors)),
-                            len(x),
-                        ),
-                        reverse=True,
-                    )
-            return cleaned[0]
-
-        def _fallback_supporting_keywords(primary_kw: str, candidates: List[str]) -> List[str]:
-            pk_key = self._keyword_intent_key(primary_kw)
-            filtered = [
-                refiner.refine(x) for x in candidates
-                if isinstance(x, str) and x.strip() and self._keyword_intent_key(x) != pk_key
-            ]
-            filtered = [x for x in filtered if _kw_is_complete(x)]
-            filtered = self._dedupe_keep_order(filtered)
-            if len(filtered) >= 3:
-                return filtered[:5]
-
-            low = primary_kw.lower()
-            variants: List[str] = []
-            action_swaps = {
-                "update ": "edit ",
-                "edit ": "modify ",
-                "delete ": "remove ",
-                "add ": "insert ",
-                "convert ": "export ",
-                "render ": "preview ",
-            }
-            for src, dst in action_swaps.items():
-                if low.startswith(src):
-                    variants.append(refiner.refine(re.sub(rf"(?i)^{re.escape(src)}", dst, primary_kw, count=1)))
-                    break
-
-            if platform_label:
-                variants.extend([
-                    refiner.refine(f"{primary_kw} tutorial"),
-                    refiner.refine(f"{primary_kw} example"),
-                ])
-
-            if "pptx" in low:
-                if platform_label:
-                    variants.extend([
-                        f"PPTX editing in {platform_label}",
-                        f"Edit PPTX files in {platform_label}",
-                        f"Update PowerPoint files in {platform_label}",
-                    ])
-                else:
-                    variants.extend([
-                        "PPTX editing",
-                        "Edit PPTX files",
-                        "Update PowerPoint files",
-                    ])
-
-            if seed_topic_clean and self._keyword_intent_key(seed_topic_clean) != pk_key:
-                variants.append(refiner.refine(seed_topic_clean))
-
-            variants = filtered + [
-                refiner.refine(v) for v in variants
-                if v and self._keyword_intent_key(v) != pk_key
-            ]
-            return self._dedupe_keep_order(variants)[:5]
-
-        def _bucket_keyword_groups(
-                primary_kw: str,
-                supporting_keywords: List[str],
-                keyword_groups: Dict[str, List[str]],
-                candidate_keywords: List[str],
-                product_variants: List[str],
-        ) -> Dict[str, List[str]]:
-            pk_key = self._keyword_intent_key(primary_kw)
-
-            def _clean_items(values: List[str]) -> List[str]:
-                cleaned = [refiner.refine(v) for v in values if isinstance(v, str) and v.strip()]
-                cleaned = [
-                    v for v in cleaned
-                    if v
-                    and _kw_is_complete(v)
-                    and self._keyword_intent_key(v) != pk_key
-                    and not self._contains_product(v, product_variants)
-                ]
-                return self._dedupe_keep_order(cleaned)
-
-            core = _clean_items(list(keyword_groups.get("core_seo_keywords") or []))
-            long_tail = _clean_items(list(keyword_groups.get("long_tail_keywords") or []))
-            context = _clean_items(list(keyword_groups.get("context_keywords") or []))
-
-            pool = _clean_items(list(supporting_keywords) + list(candidate_keywords))
-            long_tail_markers = {"example", "examples", "tutorial", "guide", "using", "workflow", "automation"}
-
-            short_pool = [v for v in pool if len(v.split()) <= 5]
-            long_pool = [
-                v for v in pool
-                if len(v.split()) >= 5
-                or any(marker in v.lower().split() for marker in long_tail_markers)
-            ]
-            context_pool = [v for v in pool if v not in core and v not in long_tail]
-
-            if not core:
-                core = short_pool[:5] or pool[:5]
-
-            if not long_tail:
-                long_tail = long_pool[:5]
-            if not long_tail:
-                synthesized_long_tail: List[str] = []
-                if platform_label:
-                    synthesized_long_tail.extend([
-                        refiner.refine(f"{primary_kw} example in {platform_label}"),
-                        refiner.refine(f"{primary_kw} workflow in {platform_label}"),
-                    ])
-                synthesized_long_tail.append(refiner.refine(f"{primary_kw} automation workflow"))
-                long_tail = _clean_items(synthesized_long_tail)
-
-            if not context:
-                context = context_pool[:5]
-            if not context:
-                synthesized_context: List[str] = []
-                if platform_label:
-                    synthesized_context.extend([
-                        refiner.refine(f"{primary_kw} {platform_label} integration"),
-                        refiner.refine(f"{primary_kw} {platform_label} processing"),
-                    ])
-                synthesized_context.extend([
-                    refiner.refine(f"{primary_kw} document workflow"),
-                    refiner.refine(f"{primary_kw} file processing"),
-                ])
-                context = _clean_items(synthesized_context)
-
-            if not core:
-                core = _clean_items(long_tail + context)[:5]
-            if not long_tail:
-                long_tail = _clean_items(core + context)[:5]
-            if not context:
-                context = _clean_items(long_tail + core)[:5]
-
-            return {
-                "core_seo_keywords": core[:5],
-                "long_tail_keywords": long_tail[:5],
-                "context_keywords": context[:5],
-            }
-
-        def _select_keywords_for_cluster(raw: List[str], limit: int = 12) -> List[str]:
-            cleaned = [" ".join(k.strip().split()) for k in raw if isinstance(k, str) and k.strip()]
-            if not cleaned:
-                return []
-            complete = [k for k in cleaned if _kw_is_complete(k)]
-            ordered = complete + [k for k in cleaned if k not in complete]
-            return ordered[:limit]
-
-        # -------------------------
-        # Deterministic SEO title builder (PRIMARY KEYWORD MUST APPEAR VERBATIM)
-        # -------------------------
-        def _stable_idx(cluster_id: object, kw: str) -> int:
-            seed = f"{cluster_id}::{kw}"
-            h = 0
-            for ch in seed:
-                h = (h * 33 + ord(ch)) % 10_000_000
-            return h % 3
-
-        def _mentions_platform_label(text: str, pl: Optional[str]) -> bool:
-            return contains_platform_variant(text, pl)
-
-        def _build_title_from_primary(primary_keyword: str, cluster_id: object) -> str:
-            MIN_LEN = 40
-            MAX_LEN = 60
-
-            kw = " ".join((primary_keyword or "").strip().split())
-            if not kw:
-                return ""
-
-            kw_low = kw.lower()
-            kw_has_platform = _mentions_platform_label(kw, platform_label)
-            idx = _stable_idx(cluster_id, kw)
-
-            def _clean(s: str) -> str:
-                s = re.sub(r"\s{2,}", " ", (s or "").strip())
-                return s.strip(" -ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â,:;")
-
-            def _in_range(s: str) -> bool:
-                return MIN_LEN <= len(s) <= MAX_LEN
-
-            def _action_title_candidates(keyword: str, has_platform: bool) -> List[str]:
-                if platform_label:
-                    platform_suffix = self._platform_suffix_phrase(keyword, platform_label)
-                    if has_platform:
-                        return [
-                            f"How to {keyword}",
-                            f"{keyword}: A Complete Tutorial",
-                            keyword,
-                        ]
-                    return [
-                        f"How to {keyword} {platform_suffix}",
-                        f"{keyword}: A Complete Tutorial {platform_suffix}",
-                        f"{keyword} {platform_suffix}",
-                    ]
-                return [
-                    f"How to {keyword}",
-                    f"{keyword}: A Complete Tutorial",
-                    keyword,
-                ]
-
-            # Detect if keyword is already phrased as an action ("Convert ...", "Create ...", etc.)
-            verb_prefixes = (
-                "convert ", "create ", "generate ", "merge ", "split ", "compress ",
-                "extract ", "edit ", "render ", "export ", "import ", "watermark ",
-                "sign ", "ocr ",
-            )
-            action_intent_re = re.compile(
-                r"(?i)\b(convert|create|generate|merge|split|compress|extract|edit|render|export|import|watermark|sign|ocr|update|delete|remove|add|insert|replace|modify)\b"
-            )
-            if platform_label:
-                if kw_low.startswith("how to "):
-                    platform_suffix = self._platform_suffix_phrase(kw, platform_label)
-                    candidates = [
-                        kw if kw_has_platform else f"{kw} {platform_suffix}",
-                        f"{kw}: A Complete Tutorial" if kw_has_platform else f"{kw}: A Complete Tutorial {platform_suffix}",
-                        f"{kw} Guide" if kw_has_platform else f"{kw} Guide {platform_suffix}",
-                    ]
-                elif kw_low.startswith(verb_prefixes):
-                    candidates = _action_title_candidates(kw, kw_has_platform)
-                else:
-                    if action_intent_re.search(kw):
-                        candidates = _action_title_candidates(kw, kw_has_platform)
-                    else:
-                        # Noun phrase keywords like "HTML to PDF Converter"
-                        platform_suffix = self._platform_suffix_phrase(kw, platform_label)
-                        candidates = [
-                            kw if kw_has_platform else f"{kw} {platform_suffix}",
-                            f"{kw}: A Complete Tutorial" if kw_has_platform else f"{kw}: A Complete Tutorial {platform_suffix}",
-                            f"How to Convert {kw}" if kw_has_platform else f"How to Convert {kw} {platform_suffix}",
-                        ]
-            else:
-                if kw_low.startswith("how to "):
-                    candidates = [
-                        kw,
-                        f"{kw}: A Complete Tutorial",
-                        f"{kw} Guide",
-                    ]
-                elif kw_low.startswith(verb_prefixes):
-                    candidates = _action_title_candidates(kw, False)
-                else:
-                    if action_intent_re.search(kw):
-                        candidates = _action_title_candidates(kw, False)
-                    else:
-                        candidates = [
-                            kw,
-                            f"{kw}: A Complete Tutorial",
-                            f"How to Convert {kw}",
-                        ]
-            candidates = [_clean(c) for c in candidates]
-
-            preferred = candidates[idx]
-            if _in_range(preferred) and kw in preferred:
-                return preferred
-
-            in_range = [c for c in candidates if _in_range(c) and kw in c]
-            if in_range:
-                target = (MIN_LEN + MAX_LEN) // 2
-                return min(in_range, key=lambda x: abs(len(x) - target))
-
-            # Fallback shortening while preserving kw verbatim
-            title = preferred
-            title = re.sub(r"(?i)\s*:?\s*a\s+complete\s+tutorial\b", "", title)
-            title = re.sub(r"(?i)\s*:?\s*tutorial\b", "", title)
-            title = re.sub(r"(?i)\s*:?\s*guide\b", "", title)
-            title = _clean(title)
-
-            if len(title) > MAX_LEN:
-                title = candidates[0]
-
-            if len(title) > MAX_LEN:
-                title = kw if kw_has_platform else (_clean(f"{kw} {self._platform_suffix_phrase(kw, platform_label)}") if platform_label else kw)
-
-            if len(title) < MIN_LEN:
-                pad = " Guide"
-                if len(title) + len(pad) <= MAX_LEN:
-                    title = _clean(title + pad)
-
-            if kw not in title:
-                title = kw if kw_has_platform else (_clean(f"{kw} {self._platform_suffix_phrase(kw, platform_label)}") if platform_label else kw)
-
-            return title
-
-        def normalize_title(
-                title: str,
-                primary_keyword: str,
-                platform_label: Optional[str],
-                product: str,
-                include_product_in_title: bool,
-                min_len: Optional[int] = None,
-                max_len: Optional[int] = None
-        ) -> str:
-            t = " ".join((title or "").strip().split())
-            kw = " ".join((primary_keyword or "").strip().split())
-            pl = (platform_label or "").strip()
-            prod = (product or "").strip()
-
-            if not t:
-                return t
-
-            # 1) Fix spacing: "JPG:a" -> "JPG: a"
-            t = re.sub(r"\s*:\s*", ": ", t)
-            # Normalize Step-by-Step variations in TITLES too (not only outlines)
-            t = re.sub(r"(?i)\bstep\s*-\s*by\s*-\s*step\b", "Step-by-Step", t)
-            t = re.sub(r"(?i)\bstep\s+by\s+step\b", "Step-by-Step", t)
-
-            # Ban "Libraries" phrasing in titles (preferred: "Using C#")
-            t = re.sub(r"(?i)\busing\s+c#\s+libraries\b", "Using C#", t)
-            t = re.sub(r"(?i)\bc#\s+libraries\b", "C#", t)
-
-            # 2) Remove any parenthetical suffixes like "(GroupDocs.Conversion Cloud)"
-            # (keeps the left part, which typically contains keyword)
-            t = re.sub(r"\s*\([^)]*\)\s*$", "", t).strip()
-            t = _collapse_duplicate_platform_phrases(t, pl)
-
-            # Clean malformed platform/preposition fragments like ".NET with in .NET"
-            if pl:
-                platform_token_pattern = platform_variant_pattern(pl) or re.escape(pl)
-                platform_base = platform_base_display(pl)
-                if platform_base and platform_base != pl:
-                    t = re.sub(
-                        rf"(?i)\b(?:with|via|using|for|in)\s+{re.escape(platform_base)}\s+(?:in|via)\s+{re.escape(pl)}\b",
-                        f"in {pl}",
-                        t,
-                    ).strip()
-                    t = re.sub(
-                        rf"(?i)\b{re.escape(platform_base)}\s+(?:in|via)\s+{re.escape(pl)}\b",
-                        pl,
-                        t,
-                    ).strip()
-
-                t = re.sub(
-                    rf"(?i)\s+{platform_token_pattern}\s+(?:with|via|using|for|in)\s+in\s+{re.escape(pl)}\b",
-                    f" in {pl}",
-                    t,
-                ).strip()
-                t = re.sub(
-                    rf"(?i)\b(?:with|via|using|for)\s+in\s+{re.escape(pl)}\b",
-                    f"in {pl}",
-                    t,
-                ).strip()
-                t = re.sub(
-                    rf"(?i)\s+{platform_token_pattern}\s+(?:with|via|using|for|in)\b",
-                    "",
-                    t,
-                ).strip()
-                t = re.sub(r"\s{2,}", " ", t).strip(" -â€“â€”,:; ")
-
-            # 3) Enforce platform label, with a .NET/C# exception:
-            # If title already specifies C#, prefer "Using C#" (no trailing "in .NET").
-            if pl:
-                has_csharp = bool(re.search(r"(?i)\bC#\b", t))
-                has_platform_already = _mentions_platform_label(t, pl)
-                platform_suffix = self._platform_suffix_phrase(t, pl)
-
-                if pl == ".NET" and has_csharp:
-                    # Remove a trailing "in .NET" if present
-                    t = re.sub(r"(?i)\s*\bin\s+\.net\s*$", "", t).strip()
-                else:
-                    # Normal enforcement for other cases/platforms
-                    t = re.sub(rf"(?i)\s+(?:in|via)\s+{re.escape(pl)}\s+(?:in|via)\s+{re.escape(pl)}\b", f" in {pl}", t).strip()
-                    t = re.sub(r"(?i)\bin\s+[A-Za-z0-9\.\+#/ ]+$", f"in {pl}", t).strip()
-                    t = self._rewrite_nested_platform_phrase(t, pl)
-                    if not has_platform_already and not _mentions_platform_label(t, pl):
-                        t = f"{t} {platform_suffix}".strip()
-
-            # 4) Product mode (title only)
-            if not include_product_in_title and prod:
-                # Remove only the full product name variants, not tokens like "HTML"
-                variants = {prod, prod.replace(".", " "), prod.replace(" ", ".")}
-                for v in sorted(variants, key=len, reverse=True):
-                    t = re.sub(rf"(?i)(?<!\w){re.escape(v)}(?!\w)", "", t)
-                t = re.sub(r"\s{2,}", " ", t).strip(" -ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â,:; ")
-            elif prod:
-                variants = _safe_product_title_variants(prod)
-                for v in variants:
-                    t = re.sub(
-                        rf"(?i)(?<!\w){re.escape(v)}(?!\w)",
-                        prod,
-                        t,
-                    )
-                    t = re.sub(rf"(?i)([A-Za-z0-9])(?={re.escape(v)})", r"\1 ", t)
-                    if pl:
-                        t = re.sub(
-                            rf"(?i)\s+{re.escape(v)}\s+in\s+{re.escape(pl)}$",
-                            f" in {pl}",
-                            t,
-                        )
-                    t = re.sub(
-                        rf"(?i)(?<!\w){re.escape(v)}(?!\w)\s+(?<!\w){re.escape(v)}(?!\w)",
-                        prod,
-                        t,
-                    )
-                t = _collapse_duplicate_platform_phrases(t, pl)
-
-            # 5) Length clamp (40ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“60): remove filler first, keep kw verbatim
-            def _clean(x: str) -> str:
-                return re.sub(r"\s{2,}", " ", x).strip(" -ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â,:; ")
-
-            if pl:
-                platform_suffix = self._platform_suffix_phrase(kw, pl) if kw else f"in {pl}"
-                t = re.sub(
-                    rf"(?i)\b(?:in|for|via|using|with)\s+{re.escape(pl)}\s+"
-                    rf"(?:in|for|via|using|with)\s+{re.escape(pl)}\b",
-                    f"in {pl}",
-                    t,
-                ).strip()
-                t = self._rewrite_nested_platform_phrase(t, pl)
-
-            action_lead_re = re.compile(
-                r"(?i)^(convert|create|generate|merge|split|compress|extract|edit|render|export|import|watermark|sign|ocr|update|delete|remove|add|insert|replace|modify)\b"
-            )
-            if kw and action_lead_re.search(kw):
-                simple_title = kw if (not pl or _mentions_platform_label(kw, pl)) else _clean(f"{kw} {platform_suffix}")
-                if re.search(r"(?i)\b(how to|guide|tutorial)\b", t):
-                    t = simple_title
-                elif not include_product_in_title and prod and self._contains_product(t, self._product_variants(prod)):
-                    t = simple_title
-
-            t = refiner.to_title_case(t)
-            t = _clean(t)
-
-            # If too long, drop "A Complete Tutorial" phrase (case-insensitive)
-            if len(t) > max_len:
-                t2 = re.sub(r"(?i):?\s*a\s+complete\s+tutorial\b", "", t).strip()
-                t2 = _clean(t2)
-                # keep only if it still contains kw verbatim (if kw is expected)
-                if (not kw) or (kw and kw in t2):
-                    t = t2
-
-            # If still too long, prefer shortest core: "<kw> in <pl>"
-            if len(t) > max_len and kw and pl:
-                core = _clean(f"{kw} {platform_suffix}")
-                t = core
-
-            # If still too long (very long kw), last resort: keep kw + platform even if > max
-            if max_len is not None and len(t) > max_len:
-                if len(t) > max_len and kw:
-                    t = _clean(f"{kw} {platform_suffix}") if pl else kw
-
-            # If too short, add a short suffix (if room)
-            if min_len is not None and len(t) < min_len:
-                if len(t) < min_len:
-                    if kw and action_lead_re.search(kw):
-                        action_fallback = kw if (not pl or _mentions_platform_label(kw, pl)) else _clean(f"{kw} {platform_suffix}")
-                        if not re.search(r"(?i)^how to\b", action_fallback):
-                            how_to_title = _clean(f"How to {action_fallback}")
-                            if len(how_to_title) <= max_len:
-                                t = how_to_title
-                    if len(t) < min_len:
-                        suffix = " Guide"
-                        if len(t) + len(suffix) <= max_len:
-                            t = _clean(t + suffix)
-
-            return t
-
-        # -------------------------
-        # Safe product enforcement for titles
-        # IMPORTANT: In "product NOT in title" mode, do NOT remove the last token (e.g., HTML).
-        # -------------------------
-        def _safe_product_title_variants(prod: str) -> List[str]:
-            """
-            Only variants that represent the full product name, not the last token.
-            Example: Aspose.HTML -> ['Aspose.HTML', 'Aspose HTML', lowercase variants]
-            """
-            p = (prod or "").strip()
-            if not p:
-                return []
-            base = {p, p.replace(".", " "), p.replace(" ", ".")}
-            out = set()
-            for v in base:
-                if v.strip():
-                    out.add(v.strip())
-                    out.add(v.strip().lower())
-            return sorted(out, key=len, reverse=True)
-
-        def _remove_product_safely(title: str, prod: str) -> str:
-            t = (title or "").strip()
-            if not t or not prod:
-                return t
-            variants = _safe_product_title_variants(prod)
-            out = t
-            for v in variants:
-                pat = rf"(?i)(?<!\w){re.escape(v)}(?!\w)"
-                out = re.sub(pat, "", out)
-            out = re.sub(r"\(\s*\)", "", out)
-            out = re.sub(r"\[\s*\]", "", out)
-            out = re.sub(r"\s{2,}", " ", out).strip()
-            out = out.strip(" -ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â,:;")
-            return out
+        # Keyword, title and outline rules live in tools/keyword_rules.py,
+        # tools/title_rules.py and tools/outline_rules.py (audit C1).
 
         # -------------------------
         # Build payload
@@ -1257,7 +615,7 @@ class KeywordResearchAgent:
 
         for c in chosen:
             raw_keywords = [m.keyword for m in c.members]
-            selected_keywords = _select_keywords_for_cluster(raw_keywords, limit=12)
+            selected_keywords = keyword_rules.select_keywords_for_cluster(raw_keywords, limit=12)
             serp_derived = self._cluster_is_serp_derived(c)
             analyzed_keywords = (
                 self._analyze_cluster_keywords(
@@ -1326,16 +684,18 @@ class KeywordResearchAgent:
         if settings.DEBUG:
             logger.debug("System prompt for LLM:\n%s", system)
 
+        max_tokens = settings.LLM_SEED_TOPIC_MAX_TOKENS if seed_topic_clean else settings.LLM_TOPIC_MAX_TOKENS
         request_kwargs: Dict[str, Any] = {
             "model": self.model,
             "temperature": 0.2,
-            "max_tokens": 8192,
+            "max_tokens": max(256, int(max_tokens)),
             "messages": [
                 {"role": "system", "content": system},
                 {"role": "user", "content": json.dumps(payload)},
             ],
         }
-        if self._use_response_format:
+        used_json_mode = self._json_mode_enabled()
+        if used_json_mode:
             request_kwargs["response_format"] = {"type": "json_object"}
 
         txt = self._call_topic_llm(request_kwargs, metrics=metrics, attempt_label="")
@@ -1347,7 +707,11 @@ class KeywordResearchAgent:
                 "response_preview=%r",
                 self._preview_llm_output(txt),
             )
-            repair_kwargs = dict(request_kwargs)
+            if metrics is not None:
+                metrics.llm_json_repair_retries += 1
+            # Retry without response_format: if JSON mode produced this
+            # unparseable output, a plain call is the better second attempt.
+            repair_kwargs = {k: v for k, v in request_kwargs.items() if k != "response_format"}
             repair_messages = list(request_kwargs["messages"])
             repair_messages.extend(
                 [
@@ -1366,6 +730,10 @@ class KeywordResearchAgent:
             repair_kwargs["messages"] = repair_messages
             txt = self._call_topic_llm(repair_kwargs, metrics=metrics, attempt_label=" retry")
             data_obj = self._parse_topics_payload(txt)
+            if data_obj is not None and used_json_mode and self._json_mode_enabled():
+                self._disable_json_mode(
+                    "JSON-mode output was unparseable but a plain retry succeeded", metrics
+                )
             if data_obj is None:
                 logger.error(
                     "No JSON object found in LLM output after retry; returning no topics. "
@@ -1382,192 +750,23 @@ class KeywordResearchAgent:
         if not isinstance(topics_raw, list):
             logger.error("'topics' key missing or not a list; returning no topics.")
             return []
+        topics_raw, rejected_items = validate_topic_items(topics_raw)
+        if rejected_items:
+            logger.warning(
+                "Rejected %d LLM topic item(s) failing schema validation: %s",
+                len(rejected_items),
+                " | ".join(rejected_items[:5]),
+            )
+            if metrics is not None:
+                metrics.llm_topic_items_rejected += len(rejected_items)
         if seed_topic_clean:
             topics_raw = topics_raw[:1]
-
-        # -------------------------
-        # Deterministic outline post-processing
-        # -------------------------
-        def _dedupe_outline_product_mentions(text: str) -> str:
-            s = " ".join((text or "").strip().split())
-            if not s or not outline_library_name:
-                return s
-
-            full_variants = _safe_product_title_variants(outline_library_name)
-            reduced_variants = set()
-            for v in full_variants:
-                candidates = {
-                    re.sub(r"(?i)\s+(sdk|api)\s*$", "", v).strip(),
-                    re.sub(r"(?i)\s+(cloud\s+sdk|cloud\s+api)\s*$", "", v).strip(),
-                }
-                for candidate in candidates:
-                    if candidate and candidate.lower() != outline_library_name.lower():
-                        reduced_variants.add(candidate)
-
-            for full in full_variants:
-                pat = rf"(?i)(?<!\w){re.escape(full)}(?!\w)\s+(?<!\w){re.escape(full)}(?!\w)"
-                s = re.sub(pat, outline_library_name, s)
-
-            for reduced in sorted(reduced_variants, key=len, reverse=True):
-                pat = rf"(?i)(?<!\w){re.escape(reduced)}(?!\w)\s+(?<!\w){re.escape(outline_library_name)}(?!\w)"
-                s = re.sub(pat, outline_library_name, s)
-
-            return re.sub(r"\s{2,}", " ", s).strip()
-
-        def _collapse_duplicate_words(text: str) -> str:
-            parts = " ".join((text or "").strip().split()).split(" ")
-            if not parts:
-                return ""
-            out: List[str] = []
-            for part in parts:
-                if out and out[-1].lower() == part.lower():
-                    continue
-                out.append(part)
-            return " ".join(out).strip()
-
-        def _outline_semantic_key(text: str) -> str:
-            s = " ".join((text or "").strip().split()).lower()
-            if not s:
-                return ""
-            for token in sorted(_safe_product_title_variants(outline_library_name), key=len, reverse=True):
-                s = re.sub(rf"(?i)(?<!\w){re.escape(token)}(?!\w)", " ", s)
-            if platform_label:
-                pattern = platform_variant_pattern(platform_label)
-                if pattern:
-                    s = re.sub(rf"(?i)\b(?:in|for|with|via|using)\s+{pattern}\b", " ", s)
-                    s = re.sub(rf"(?i)\b{pattern}\b", " ", s)
-            s = re.sub(r"(?i)\bstep\s*-\s*by\s*-\s*step\b", "implementation", s)
-            s = re.sub(r"(?i)\bfeatures?\b", "feature", s)
-            s = re.sub(r"(?i)\bsetup\b", "installation", s)
-            s = re.sub(r"(?i)\busing\b", "use", s)
-            s = re.sub(r"(?i)\bimplementation\b", "implement", s)
-            s = re.sub(r"(?i)\bfor this task\b", " ", s)
-            s = re.sub(r"[^a-z0-9+#]+", " ", s)
-            stop = {
-                "a", "an", "and", "for", "in", "of", "the", "to", "with", "via", "using",
-                "use", "that", "this", "task",
-            }
-            tokens = [tok for tok in s.split() if tok and tok not in stop]
-            return " ".join(tokens)
-
-        def _normalize_outline_items(items: Any) -> List[str]:
-            if not isinstance(items, list):
-                return []
-            fixed: List[str] = []
-            for s in items:
-                if not isinstance(s, str):
-                    continue
-                s2 = " ".join(s.strip().split())
-                s2 = re.sub(r"(?i)\bthe\s+sdk\b", outline_library_name, s2)
-                s2 = re.sub(r"(?i)\bsdk\b", outline_library_name, s2)
-                s2 = re.sub(r"(?i)\bthe\s+library\b", outline_library_name, s2)
-                s2 = re.sub(r"(?i)\bthis\s+library\b", outline_library_name, s2)
-                s2 = re.sub(r"(?i)\bstep\s*-\s*by\s*-\s*step\b", "Step-by-Step", s2)
-                s2 = re.sub(r"(?i)\bstep\s*by\s*step\b", "Step-by-Step", s2)
-                s2 = re.sub(
-                    rf"(?i)^Using\s+{re.escape(outline_library_name)}\s+in\s+{re.escape(platform_label or '')}$",
-                    f"Using {outline_library_name} with {platform_label}" if platform_label else f"Using {outline_library_name}",
-                    s2,
-                )
-
-                # NEW: enforce spacing after colon (fixes "Step-by-Step:Save" -> "Step-by-Step: Save")
-                s2 = re.sub(r"\s*:\s*", ": ", s2)
-                s2 = _dedupe_outline_product_mentions(s2)
-                s2 = _collapse_duplicate_platform_phrases(s2, platform_label)
-                s2 = self._rewrite_nested_platform_phrase(s2, platform_label)
-                s2 = _collapse_duplicate_words(s2)
-
-                # NEW: collapse any double spaces introduced
-                s2 = re.sub(r"\s{2,}", " ", s2).strip()
-                if re.search(r"(?i)\buse\s+cases?\b", s2):
-                    continue
-                fixed.append(s2)
-            return fixed
-
-        def _outline_topic_lead(primary_kw: str) -> str:
-            kw = " ".join((primary_kw or "").strip().split())
-            if not kw:
-                return (
-                    f"Using {outline_library_name} with {platform_label}"
-                    if platform_label
-                    else f"Using {outline_library_name}"
-                )
-
-            lead = kw
-            if platform_label and not self._contains_platform_variant(lead, platform_label):
-                lead = f"{lead} {self._platform_suffix_phrase(lead, platform_label)}".strip()
-            lead = self._rewrite_nested_platform_phrase(lead, platform_label)
-            lead = f"{lead} with {outline_library_name}".strip()
-            lead = _collapse_duplicate_words(lead)
-            return refiner.to_sentence_case(lead)
-
-        def _force_first4_outline(outline: List[str], primary_kw: str) -> List[str]:
-            if platform_label:
-                base = [
-                    _outline_topic_lead(primary_kw),
-                    f"{outline_library_name} features that matter for this task",
-                    f"Installation and Setup in {platform_label}",
-                    f"Step-by-Step Implementation in {platform_label}",
-                ]
-            else:
-                base = [
-                    _outline_topic_lead(primary_kw),
-                    f"{outline_library_name} features that matter for this task",
-                    "Installation and Setup",
-                    "Step-by-Step Implementation",
-                ]
-            base = [_collapse_duplicate_words(s) for s in base]
-            base_keys = {_outline_semantic_key(s) for s in base}
-            rest = outline[4:] if len(outline) > 4 else []
-            filtered_rest: List[str] = []
-            seen_keys = set(base_keys)
-            for item in rest:
-                cleaned = _collapse_duplicate_words(item)
-                key = _outline_semantic_key(cleaned)
-                if not cleaned or not key or key in seen_keys:
-                    continue
-                filtered_rest.append(cleaned)
-                seen_keys.add(key)
-            outline2 = base + filtered_rest
-
-            fillers = [
-                "Configuration options and output quality",
-                "Handling CSS, fonts, images, and layout fidelity",
-                "Pagination, headers, footers, and page size control",
-                "Batch processing and performance tuning",
-                "Working with URLs, local files, and streams",
-                "Error handling and troubleshooting",
-                "Testing, validation, and regression checks",
-                "Security, sandboxing, and safe inputs",
-            ]
-            seen = set(x.lower() for x in outline2)
-            for f in fillers:
-                if len(outline2) >= 6:
-                    break
-                if f.lower() not in seen:
-                    outline2.append(f)
-                    seen.add(f.lower())
-
-            return outline2[:10]
-
-        def _default_target_persona() -> str:
-            if platform_label:
-                return f"{platform_label} developers"
-            return "Software developers"
-
-        def _default_angle(primary_kw: str) -> str:
-            kw = " ".join((primary_kw or "").strip().split())
-            if not kw:
-                return f"Practical developer guide for {product}"
-            if platform_label:
-                return f"How to {kw.lower()} with {product} in {platform_label}"
-            return f"How to {kw.lower()} with {product}"
 
         # -------------------------
         # Parse + HARD title enforcement
         # -------------------------
         out: List[TopicIdea] = []
-        invalid_count = 0
+        invalid_count = len(rejected_items)
 
         for t in topics_raw:
             if not isinstance(t, dict):
@@ -1584,28 +783,28 @@ class KeywordResearchAgent:
 
             # HARD: primary_keyword must be from the allowed keyword pool for that cluster
             if pk not in allowed_primary_keywords:
-                pk = _best_allowed_primary_keyword(allowed_primary_keywords)
+                pk = keyword_rules.best_allowed_primary_keyword(allowed_primary_keywords, seed_topic_clean)
                 t["primary_keyword"] = pk
                 if not pk:
                     invalid_count += 1
                     continue
-            if not _kw_is_complete(pk):
-                pk = _best_allowed_primary_keyword(allowed_primary_keywords)
+            if not keyword_rules.kw_is_complete(pk):
+                pk = keyword_rules.best_allowed_primary_keyword(allowed_primary_keywords, seed_topic_clean)
                 t["primary_keyword"] = pk
                 if not pk:
                     invalid_count += 1
                     continue
             pk = self._normalize_primary_keyword_phrase(pk, platform_label)
             t["primary_keyword"] = pk
-            if not pk or not _kw_is_complete(pk):
-                pk = self._normalize_primary_keyword_phrase(_best_allowed_primary_keyword(allowed_primary_keywords), platform_label)
+            if not pk or not keyword_rules.kw_is_complete(pk):
+                pk = self._normalize_primary_keyword_phrase(keyword_rules.best_allowed_primary_keyword(allowed_primary_keywords, seed_topic_clean), platform_label)
                 t["primary_keyword"] = pk
-                if not pk or not _kw_is_complete(pk):
+                if not pk or not keyword_rules.kw_is_complete(pk):
                     invalid_count += 1
                     continue
-            if _seed_topic_should_override_primary(seed_topic_clean, pk):
+            if keyword_rules.seed_topic_should_override_primary(seed_topic_clean, pk):
                 seed_pk = self._normalize_primary_keyword_phrase(seed_topic_clean, platform_label)
-                if seed_pk and _kw_is_complete(seed_pk):
+                if seed_pk and keyword_rules.kw_is_complete(seed_pk):
                     pk = seed_pk
                     t["primary_keyword"] = pk
 
@@ -1622,10 +821,10 @@ class KeywordResearchAgent:
             for key in ("core_seo_keywords", "long_tail_keywords", "context_keywords"):
                 vals = keyword_groups.get(key) or []
                 if isinstance(vals, list):
-                    refined_vals = [refiner.refine(_repair_truncated_keyword(v)) for v in vals if isinstance(v, str)]
+                    refined_vals = [refiner.refine(keyword_rules.clean_keyword_text(v)) for v in vals if isinstance(v, str)]
                     refined_vals = [
                         v for v in refined_vals
-                        if v and _kw_is_complete(v) and self._keyword_intent_key(v) != pk_intent_key and not self._contains_product(v, product_variants)
+                        if v and keyword_rules.kw_is_complete(v) and self._keyword_intent_key(v) != pk_intent_key and not self._contains_product(v, product_variants)
                     ]
                     keyword_groups[key] = self._dedupe_keep_order(refined_vals)
                 else:
@@ -1636,11 +835,11 @@ class KeywordResearchAgent:
             if not isinstance(supporting_keywords, list):
                 supporting_keywords = []
             supporting_keywords = [
-                refiner.refine(_repair_truncated_keyword(v)) for v in supporting_keywords if isinstance(v, str)
+                refiner.refine(keyword_rules.clean_keyword_text(v)) for v in supporting_keywords if isinstance(v, str)
             ]
             supporting_keywords = [
                 v for v in supporting_keywords
-                if v and _kw_is_complete(v) and self._keyword_intent_key(v) != pk_intent_key and not self._contains_product(v, product_variants)
+                if v and keyword_rules.kw_is_complete(v) and self._keyword_intent_key(v) != pk_intent_key and not self._contains_product(v, product_variants)
             ]
             supporting_keywords = self._dedupe_keep_order(supporting_keywords)
             if len(supporting_keywords) < 3:
@@ -1652,18 +851,24 @@ class KeywordResearchAgent:
                 supporting_keywords = self._dedupe_keep_order(
                     [
                         v for v in supporting_keywords
-                        if _kw_is_complete(v) and self._keyword_intent_key(v) != pk_intent_key and not self._contains_product(v, product_variants)
+                        if keyword_rules.kw_is_complete(v) and self._keyword_intent_key(v) != pk_intent_key and not self._contains_product(v, product_variants)
                     ]
                 )
             if len(supporting_keywords) < 3:
-                supporting_keywords = _fallback_supporting_keywords(pk, supporting_keywords + allowed_primary_keywords)
+                supporting_keywords = keyword_rules.fallback_supporting_keywords(
+                    pk,
+                    supporting_keywords + allowed_primary_keywords,
+                    platform_label=platform_label,
+                    seed_topic=seed_topic_clean,
+                )
             t["supporting_keywords"] = supporting_keywords[:5]
-            t["keyword_groups"] = _bucket_keyword_groups(
+            t["keyword_groups"] = keyword_rules.bucket_keyword_groups(
                 pk,
                 t["supporting_keywords"],
                 keyword_groups,
                 allowed_primary_keywords,
                 product_variants,
+                platform_label=platform_label,
             )
             analysis_pool = (
                 [pk]
@@ -1736,28 +941,28 @@ class KeywordResearchAgent:
 
             angle = t.get("angle")
             if not isinstance(angle, str) or not angle.strip():
-                t["angle"] = _default_angle(pk)
+                t["angle"] = outline_rules.default_angle(pk, product, platform_label)
             else:
                 t["angle"] = refiner.to_sentence_case(angle)
 
             persona = t.get("target_persona")
             if not isinstance(persona, str) or not persona.strip():
-                t["target_persona"] = _default_target_persona()
+                t["target_persona"] = outline_rules.default_target_persona(platform_label)
             else:
                 t["target_persona"] = " ".join(persona.strip().split())
 
             # HARD: build title from primary keyword (guarantees pk appears verbatim)
             # 1) HARD: build title from primary keyword
-            t["title"] = _build_title_from_primary(pk, cid)
+            t["title"] = title_rules.build_title_from_primary(pk, cid, platform_label)
 
             # 2) Apply product title mode (SAFE)
             if include_product_in_title:
                 t["title"] = self._ensure_product_in_title(t["title"], product)
             else:
-                t["title"] = _remove_product_safely(t["title"], product)
+                t["title"] = title_rules.remove_product_safely(t["title"], product)
 
             # 3) FINAL: normalize AFTER all edits (fixes :a, removes any trailing (...), enforces platform + length)
-            t["title"] = normalize_title(
+            t["title"] = title_rules.normalize_title(
                 title=t.get("title", ""),
                 primary_keyword=t.get("primary_keyword", ""),
                 platform_label=platform_label,
@@ -1768,7 +973,7 @@ class KeywordResearchAgent:
             )
             if include_product_in_title:
                 t["title"] = self._ensure_product_in_title(t["title"], product)
-            t["title"] = _collapse_duplicate_words(t["title"])
+            t["title"] = outline_rules.collapse_duplicate_words(t["title"])
             # 4) OPTIONAL: LLM second-pass polish (Agents SDK) with hard fallback
             polished = polish_title(
                 SeoTitlePolishRequest(
@@ -1792,10 +997,10 @@ class KeywordResearchAgent:
                 if include_product_in_title:
                     t["title"] = self._ensure_product_in_title(t["title"], product)
                 else:
-                    t["title"] = _remove_product_safely(t["title"], product)
+                    t["title"] = title_rules.remove_product_safely(t["title"], product)
 
                 # Re-normalize to enforce platform + length + colon spacing, etc.
-                t["title"] = normalize_title(
+                t["title"] = title_rules.normalize_title(
                     title=t.get("title", ""),
                     primary_keyword=t.get("primary_keyword", ""),
                     platform_label=platform_label,
@@ -1806,7 +1011,7 @@ class KeywordResearchAgent:
                 )
                 if include_product_in_title:
                     t["title"] = self._ensure_product_in_title(t["title"], product)
-                t["title"] = _collapse_duplicate_words(t["title"])
+                t["title"] = outline_rules.collapse_duplicate_words(t["title"])
 
             acceptance = finalize_topic_acceptance(
                 title=t.get("title", ""),
@@ -1817,7 +1022,7 @@ class KeywordResearchAgent:
                 t["primary_keyword"] = acceptance.primary_keyword
                 pk = acceptance.primary_keyword
             if acceptance.title and acceptance.title != t.get("title"):
-                t["title"] = normalize_title(
+                t["title"] = title_rules.normalize_title(
                     title=acceptance.title,
                     primary_keyword=t.get("primary_keyword", ""),
                     platform_label=platform_label,
@@ -1829,15 +1034,20 @@ class KeywordResearchAgent:
                 if include_product_in_title:
                     t["title"] = self._ensure_product_in_title(t["title"], product)
                 else:
-                    t["title"] = _remove_product_safely(t["title"], product)
-                t["title"] = _collapse_duplicate_words(t["title"])
+                    t["title"] = title_rules.remove_product_safely(t["title"], product)
+                t["title"] = outline_rules.collapse_duplicate_words(t["title"])
             if acceptance.notes:
                 t["editorial_notes"] = self._dedupe_keep_order(
                     list(t.get("editorial_notes") or []) + acceptance.notes
                 )[:6]
 
             # Outline enforcement
-            t["outline"] = _force_first4_outline(_normalize_outline_items(t.get("outline")), pk)
+            t["outline"] = outline_rules.force_first4_outline(
+                outline_rules.normalize_outline_items(t.get("outline"), outline_library_name, platform_label),
+                pk,
+                outline_library_name,
+                platform_label,
+            )
 
             try:
                 out.append(TopicIdea(**t))
@@ -1850,6 +1060,6 @@ class KeywordResearchAgent:
             "Parsed %d valid topics from LLM (invalid_entries=%d, total=%d)",
             len(out),
             invalid_count,
-            len(topics_raw),
+            len(topics_raw) + len(rejected_items),
         )
         return out

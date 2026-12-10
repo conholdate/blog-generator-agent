@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-08T16:17:46+00:00",
+  "generatedAt": "2026-12-09T18:45:28+00:00",
   "posts": {
     "https://blog.aspose.cloud/barcode/decode-barcodes-from-pdf-documents-with-asposebarcode-cloud-sdk-in-python/": {
       "brand": "aspose.cloud",
       "kind": "post",
       "since": "2026-11-21",
       "title": "Decode Barcodes from PDF Documents with Aspose.BarCode Cloud SDK in Python",
-      "updatedAt": "2026-12-08T16:17:40+00:00",
+      "updatedAt": "2026-12-09T18:45:28+00:00",
       "url": "https://blog.aspose.cloud/barcode/decode-barcodes-from-pdf-documents-with-asposebarcode-cloud-sdk-in-python/",
       "windows": {
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-05",
+          "end": "2026-12-06",
           "impressions": 4,
           "position": 10.5,
           "sessions": 8,
@@ -36,13 +36,13 @@
       "kind": "post",
       "since": "2026-11-19",
       "title": "Generate Custom QR Codes with Aspose.BarCode Cloud SDK in Python",
-      "updatedAt": "2026-12-08T16:17:40+00:00",
+      "updatedAt": "2026-12-09T18:45:28+00:00",
       "url": "https://blog.aspose.cloud/barcode/generate-custom-qr-codes-with-asposebarcode-cloud-sdk-in-python/",
       "windows": {
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-05",
+          "end": "2026-12-06",
           "impressions": 1,
           "position": 58.0,
           "sessions": 3,
@@ -66,13 +66,13 @@
       "kind": "post",
       "since": "2026-11-25",
       "title": "Export Excel Data to Word Documents Using Aspose.Cells Cloud SDK for .NET",
-      "updatedAt": "2026-12-08T16:17:46+00:00",
+      "updatedAt": "2026-12-09T18:45:23+00:00",
       "url": "https://blog.aspose.cloud/cells/export-excel-data-to-word-documents-using-asposecells-cloud-sdk-for-dotnet/",
       "windows": {
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-05",
+          "end": "2026-12-06",
           "impressions": 5,
           "position": 25.6,
           "sessions": 3,
@@ -116,13 +116,13 @@
       "kind": "post",
       "since": "2026-11-17",
       "title": "How to Unlock (Unprotect) Protected Excel Worksheets Using Aspose.Cells Cloud SDK for .NET",
-      "updatedAt": "2026-12-08T16:17:41+00:00",
+      "updatedAt": "2026-12-09T18:45:20+00:00",
       "url": "https://blog.aspose.cloud/cells/how-to-unlock-unprotect-protected-excel-worksheets-using-asposecells-cloud-sdk-for-dotnet/",
       "windows": {
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-05",
+          "end": "2026-12-06",
           "impressions": 8,
           "position": 7.5,
           "sessions": 3,
@@ -184,7 +184,7 @@
       "kind": "refresh",
       "since": "2026-12-07",
       "title": "Compress excel in csharp",
-      "updatedAt": "2026-12-08T16:17:46+00:00",
+      "updatedAt": "2026-12-09T18:45:28+00:00",
       "url": "https://blog.aspose.cloud/fa/cells/compress-excel-in-csharp/",
       "windows": {
         "before28": {
@@ -217,7 +217,7 @@
       "kind": "refresh",
       "since": "2026-12-05",
       "title": "Convert excel to txt in csharp",
-      "updatedAt": "2026-12-08T16:17:42+00:00",
+      "updatedAt": "2026-12-09T18:45:24+00:00",
       "url": "https://blog.aspose.cloud/fa/cells/convert-excel-to-txt-in-csharp/",
       "windows": {
         "before28": {
@@ -262,12 +262,12 @@
           ]
         },
         "d7": {
-          "clicks": 4,
+          "clicks": 8,
           "complete": false,
-          "end": "2026-12-05",
-          "impressions": 16,
-          "position": 2.9,
-          "sessions": 6,
+          "end": "2026-12-06",
+          "impressions": 27,
+          "position": 2.7,
+          "sessions": 7,
           "start": "2026-12-05",
           "topQueries": [
             {
@@ -277,16 +277,16 @@
               "query": "تبدیل اکسل به تکست"
             },
             {
-              "clicks": 1,
-              "impressions": 1,
+              "clicks": 2,
+              "impressions": 3,
               "position": 2,
-              "query": "تبدیل اکسل به نوت پد"
+              "query": "تبدیل فایل اکسل به تکست"
             },
             {
               "clicks": 1,
               "impressions": 1,
               "position": 2,
-              "query": "تبدیل فایل اکسل به تکست"
+              "query": "تبدیل اکسل به نوت پد"
             },
             {
               "clicks": 0,
@@ -298,20 +298,71 @@
         }
       }
     },
+    "https://blog.aspose.cloud/fa/cells/excel-to-csv-using-csharp/": {
+      "brand": "aspose.cloud",
+      "kind": "refresh",
+      "since": "2026-12-09",
+      "title": "Excel to csv using csharp",
+      "updatedAt": "2026-12-09T18:45:18+00:00",
+      "url": "https://blog.aspose.cloud/fa/cells/excel-to-csv-using-csharp/",
+      "windows": {
+        "before28": {
+          "clicks": 8,
+          "complete": true,
+          "end": "2026-12-08",
+          "impressions": 165,
+          "position": 7.6,
+          "sessions": 4,
+          "start": "2026-11-11",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 6,
+              "position": 8.2,
+              "query": "آموزش خروجی csv گرفتن در اکسل"
+            },
+            {
+              "clicks": 0,
+              "impressions": 4,
+              "position": 6.8,
+              "query": "ساخت فایل csv"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 9,
+              "query": "تبدیل فایل اکسل به csv"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 9.3,
+              "query": "خروجی csv"
+            },
+            {
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8.5,
+              "query": "تبدیل xlsx به csv"
+            }
+          ]
+        }
+      }
+    },
     "https://blog.aspose.cloud/imaging/add-text-and-image-watermarks-to-photos-in-java-with-asposeimaging-cloud-sdk/": {
       "brand": "aspose.cloud",
       "kind": "post",
       "since": "2026-11-26",
       "title": "Add Text and Image Watermarks to Photos in Java with Aspose.Imaging Cloud SDK",
-      "updatedAt": "2026-12-08T16:17:35+00:00",
+      "updatedAt": "2026-12-09T18:45:24+00:00",
       "url": "https://blog.aspose.cloud/imaging/add-text-and-image-watermarks-to-photos-in-java-with-asposeimaging-cloud-sdk/",
       "windows": {
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-05",
-          "impressions": 6,
-          "position": 25.2,
+          "end": "2026-12-06",
+          "impressions": 7,
+          "position": 22.4,
           "sessions": 5,
           "start": "2026-11-26",
           "topQueries": []
@@ -333,18 +384,24 @@
       "kind": "post",
       "since": "2026-11-14",
       "title": "Batch Resize Images in Java with Aspose.Imaging Cloud SDK - High‑Performance Bulk Processing",
-      "updatedAt": "2026-12-08T16:17:36+00:00",
+      "updatedAt": "2026-12-09T18:45:21+00:00",
       "url": "https://blog.aspose.cloud/imaging/batch-resize-images-in-java-with-asposeimaging-cloud-sdk-highperformance-bulk-processing/",
       "windows": {
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-05",
-          "impressions": 30,
-          "position": 22.8,
+          "end": "2026-12-06",
+          "impressions": 32,
+          "position": 22.7,
           "sessions": 6,
           "start": "2026-11-14",
           "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 26,
+              "query": "java resize image"
+            },
             {
               "clicks": 0,
               "impressions": 3,
@@ -356,12 +413,6 @@
               "impressions": 2,
               "position": 30,
               "query": "java image scaling"
-            },
-            {
-              "clicks": 0,
-              "impressions": 2,
-              "position": 25.5,
-              "query": "java resize image"
             },
             {
               "clicks": 0,
@@ -388,7 +439,7 @@
       "kind": "refresh",
       "since": "2026-11-21",
       "title": "crop image java",
-      "updatedAt": "2026-12-08T16:17:43+00:00",
+      "updatedAt": "2026-12-09T18:45:25+00:00",
       "url": "https://blog.aspose.cloud/imaging/crop-image-in-java/",
       "windows": {
         "before28": {
@@ -421,12 +472,12 @@
           ]
         },
         "d30": {
-          "clicks": 1,
+          "clicks": 2,
           "complete": false,
-          "end": "2026-12-05",
-          "impressions": 87,
-          "position": 10.1,
-          "sessions": 1,
+          "end": "2026-12-06",
+          "impressions": 95,
+          "position": 10.6,
+          "sessions": 3,
           "start": "2026-11-21",
           "topQueries": [
             {
@@ -437,7 +488,7 @@
             },
             {
               "clicks": 0,
-              "impressions": 2,
+              "impressions": 3,
               "position": 10,
               "query": "java crop"
             }
@@ -467,7 +518,7 @@
       "kind": "refresh",
       "since": "2026-11-13",
       "title": "java resize image",
-      "updatedAt": "2026-12-08T16:17:44+00:00",
+      "updatedAt": "2026-12-09T18:45:26+00:00",
       "url": "https://blog.aspose.cloud/imaging/resize-image-in-java/",
       "windows": {
         "before28": {
@@ -514,28 +565,28 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-05",
-          "impressions": 359,
-          "position": 17.5,
+          "end": "2026-12-06",
+          "impressions": 379,
+          "position": 17.1,
           "sessions": 2,
           "start": "2026-11-13",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 100,
-              "position": 17.6,
+              "impressions": 110,
+              "position": 17.0,
               "query": "java resize image"
             },
             {
               "clicks": 0,
-              "impressions": 50,
-              "position": 16.7,
+              "impressions": 51,
+              "position": 16.5,
               "query": "resize image java"
             },
             {
               "clicks": 0,
-              "impressions": 24,
-              "position": 11.5,
+              "impressions": 27,
+              "position": 10.9,
               "query": "resize image in java"
             },
             {
@@ -594,7 +645,7 @@
       "kind": "refresh",
       "since": "2026-11-25",
       "title": "convert pdf to pdf/a in python rest",
-      "updatedAt": "2026-12-08T16:17:37+00:00",
+      "updatedAt": "2026-12-09T18:45:19+00:00",
       "url": "https://blog.aspose.cloud/pdf/convert-pdf-to-pdf-a-using-python/",
       "windows": {
         "before28": {
@@ -623,16 +674,16 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-05",
-          "impressions": 35,
-          "position": 6.0,
-          "sessions": 1,
+          "end": "2026-12-06",
+          "impressions": 40,
+          "position": 5.8,
+          "sessions": 2,
           "start": "2026-11-25",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 28,
-              "position": 4.4,
+              "impressions": 33,
+              "position": 4.5,
               "query": "convert pdf to pdf/a in python rest"
             },
             {
@@ -673,7 +724,7 @@
       "kind": "refresh",
       "since": "2026-12-08",
       "title": "Compress excel in csharp",
-      "updatedAt": "2026-12-08T16:17:38+00:00",
+      "updatedAt": "2026-12-09T18:45:24+00:00",
       "url": "https://blog.aspose.cloud/pt/cells/compress-excel-in-csharp/",
       "windows": {
         "before28": {
@@ -724,7 +775,7 @@
       "kind": "refresh",
       "since": "2026-11-13",
       "title": ".net power point to pdf conversion sdk",
-      "updatedAt": "2026-12-08T16:17:45+00:00",
+      "updatedAt": "2026-12-09T18:45:27+00:00",
       "url": "https://blog.aspose.cloud/slides/convert-powerpoint-to-pdf-document-with-aspose-slides-cloud-sdk-for-net/",
       "windows": {
         "before28": {
@@ -753,15 +804,15 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-05",
-          "impressions": 94,
+          "end": "2026-12-06",
+          "impressions": 96,
           "position": 10.3,
           "sessions": 5,
           "start": "2026-11-13",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 49,
+              "impressions": 50,
               "position": 10.4,
               "query": ".net power point to pdf conversion sdk"
             },
@@ -815,7 +866,7 @@
       "kind": "refresh",
       "since": "2026-11-13",
       "title": "decrypt pdf",
-      "updatedAt": "2026-12-08T16:17:39+00:00",
+      "updatedAt": "2026-12-09T18:45:21+00:00",
       "url": "https://blog.aspose.cloud/total/encrypt-and-decrypt-pdf-files-with-curl/",
       "windows": {
         "before28": {
@@ -831,9 +882,9 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-05",
-          "impressions": 5,
-          "position": 31.8,
+          "end": "2026-12-06",
+          "impressions": 6,
+          "position": 27.2,
           "sessions": 4,
           "start": "2026-11-13",
           "topQueries": []
@@ -847,6 +898,57 @@
           "sessions": 2,
           "start": "2026-11-13",
           "topQueries": []
+        }
+      }
+    },
+    "https://blog.aspose.cloud/words/export-wordpress-posts-to-msword-documents/": {
+      "brand": "aspose.cloud",
+      "kind": "refresh",
+      "since": "2026-12-08",
+      "title": "Export wordpress posts to msword documents",
+      "updatedAt": "2026-12-09T18:45:22+00:00",
+      "url": "https://blog.aspose.cloud/words/export-wordpress-posts-to-msword-documents/",
+      "windows": {
+        "before28": {
+          "clicks": 9,
+          "complete": true,
+          "end": "2026-12-07",
+          "impressions": 283,
+          "position": 14.4,
+          "sessions": 9,
+          "start": "2026-11-10",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 13,
+              "position": 12.8,
+              "query": "export wordpress posts to word"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 23,
+              "query": "blogs import export free plugin"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 37,
+              "query": "import word document into wordpress"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 43.3,
+              "query": "wordpress export blog posts"
+            },
+            {
+              "clicks": 0,
+              "impressions": 2,
+              "position": 4,
+              "query": "wordpress to word"
+            }
+          ]
         }
       }
     }

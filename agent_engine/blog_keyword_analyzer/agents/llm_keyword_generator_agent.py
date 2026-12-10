@@ -14,7 +14,7 @@ from agents import (
     set_tracing_disabled,
 )
 
-from ..config import settings
+from ..config import llm_client_kwargs, settings
 from ..prompt_loader import load_prompt
 from agent_engine.blog_keyword_analyzer.tools.normalization import (
     normalize_display_text,
@@ -52,10 +52,7 @@ _ENDING_VERBS = {"add", "edit", "replace", "update", "convert", "render", "save"
 
 
 def _configure_agents_sdk() -> None:
-    client = AsyncOpenAI(
-        base_url=settings.PROFESSIONALIZE_BASE_URL,
-        api_key=settings.PROFESSIONALIZE_API_KEY,
-    )
+    client = AsyncOpenAI(**llm_client_kwargs())
     set_default_openai_client(client)
     set_default_openai_api("chat_completions")
     set_tracing_disabled(True)

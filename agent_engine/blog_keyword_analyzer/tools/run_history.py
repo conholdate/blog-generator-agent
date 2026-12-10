@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -28,6 +30,20 @@ def history_key(brand: str, product: str, platform: Optional[str]) -> str:
     return "|".join(parts)
 
 
+def resolve_history_path(template: str, brand_folder: str) -> Path:
+    """
+    Expand the KRA_RUN_HISTORY_PATH setting for one brand. A "{brand}"
+    placeholder is replaced with the brand's content folder name; a template
+    without it is used as-is (one shared file, the pre-per-brand behavior).
+    """
+    folder = (brand_folder or "unknown").strip() or "unknown"
+    # Never let a brand value escape its folder.
+    folder = folder.replace("/", "_").replace("\\", "_")
+    if folder in {".", ".."}:
+        folder = "unknown"
+    return Path(str(template).replace("{brand}", folder))
+
+
 def _read_history_file(history_path: Path) -> Dict[str, List[str]]:
     if not history_path.is_file():
         return {}
@@ -37,6 +53,30 @@ def _read_history_file(history_path: Path) -> Dict[str, List[str]]:
         logger.warning("Failed to read run history at %s: %s", history_path, exc)
         return {}
     return data if isinstance(data, dict) else {}
+
+
+def _write_history_file(history_path: Path, data: Dict[str, Any]) -> None:
+    """
+    Write atomically: a crash mid-write leaves the previous file intact
+    instead of a truncated one (which _read_history_file would read as {}
+    and thereby silently wipe all history).
+    """
+    history_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(
+        prefix=f".{history_path.name}.", suffix=".tmp", dir=str(history_path.parent)
+    )
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, indent=2)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp_name, history_path)
+    except BaseException:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
 
 
 def load_run_history(
@@ -91,8 +131,7 @@ def record_run_history(
                 seen.add(title)
         data[key] = existing[-_MAX_TITLES_PER_KEY:]
 
-        history_path.parent.mkdir(parents=True, exist_ok=True)
-        history_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        _write_history_file(history_path, data)
     except Exception as exc:
         logger.warning("Failed to record run history at %s: %s", history_path, exc)
 
@@ -126,8 +165,7 @@ def record_run_outcome(
         streaks[key] = streak
         data[_FAILURE_STREAK_NAMESPACE] = streaks
 
-        history_path.parent.mkdir(parents=True, exist_ok=True)
-        history_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        _write_history_file(history_path, data)
         return streak
     except Exception as exc:
         logger.warning("Failed to record run outcome at %s: %s", history_path, exc)
