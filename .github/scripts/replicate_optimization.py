@@ -199,34 +199,64 @@ def strip_comments(code: str) -> str:
 
 # ------------------------------------------------------------------ front matter
 
-TAGS_RE = re.compile(r"^tags:[ \t]*(\[.*\])[ \t]*$", re.M)
+# Hugo front matter writes tags either inline - tags: ['a', 'b'] - or as a
+# YAML block list (one "- a" line per tag, optionally quoted/indented).
+TAGS_INLINE_RE = re.compile(r"^tags:[ \t]*(\[.*\])[ \t]*$", re.M)
+TAGS_BLOCK_RE = re.compile(r"^tags:[ \t]*\n((?:[ \t]*-[ \t]+.*(?:\n|$))+)", re.M)
+
+
+def _unquote(v: str) -> str:
+    v = v.strip()
+    if len(v) >= 2 and v[0] == v[-1] and v[0] in "'\"":
+        return v[1:-1]
+    return v
+
+
+def _find_tags(fm: str):
+    """(tags, match, style) or (None, None, None)."""
+    m = TAGS_INLINE_RE.search(fm)
+    if m:
+        try:
+            v = ast.literal_eval(m.group(1))
+            if isinstance(v, list):
+                return [str(x) for x in v], m, "inline"
+        except (ValueError, SyntaxError):
+            return None, None, None
+    m = TAGS_BLOCK_RE.search(fm)
+    if m:
+        items = [_unquote(re.sub(r"^[ \t]*-[ \t]+", "", l)) for l in m.group(1).split("\n") if l.strip()]
+        return items, m, "block"
+    return None, None, None
 
 
 def parse_tags(fm: str) -> list[str] | None:
-    m = TAGS_RE.search(fm)
-    if not m:
-        return None
-    try:
-        v = ast.literal_eval(m.group(1))
-        return [str(x) for x in v] if isinstance(v, list) else None
-    except (ValueError, SyntaxError):
-        return None
+    return _find_tags(fm)[0]
 
 
 def apply_tags(src_before: str, src_after: str, tgt: str) -> tuple[str, str | None]:
-    b, a, t = parse_tags(src_before), parse_tags(src_after), parse_tags(tgt)
+    b, a = parse_tags(src_before), parse_tags(src_after)
+    t, m, style = _find_tags(tgt)
     if b is None or a is None or b == a:
         return tgt, None
     if t is None:
-        return tgt, "Tags not changed: the target file's tags line couldn't be read."
+        return tgt, "Tags not changed: the target file's tags couldn't be read."
     removed = {x.lower() for x in b} - {x.lower() for x in a}
     added = [x for x in a if x.lower() not in {y.lower() for y in b}]
     new = [x for x in t if x.lower() not in removed]
     new += [x for x in added if x.lower() not in {y.lower() for y in new}]
     if new == t:
         return tgt, None
-    line = "tags: [" + ", ".join(repr(x) for x in new) + "]"
-    return TAGS_RE.sub(lambda _m: line, tgt, count=1), None
+    if style == "inline":
+        block = "tags: [" + ", ".join(repr(x) for x in new) + "]"
+        return tgt[: m.start()] + block + tgt[m.end():], None
+    # Keep the target's own list layout (indent, quoting) for the lines.
+    first = next(l for l in m.group(1).split("\n") if l.strip())
+    indent = re.match(r"^([ \t]*)-", first).group(1)
+    quote = '"' if re.match(r'^[ \t]*-[ \t]+"', first) else ""
+    lines = "".join(f"{indent}- {quote}{x}{quote}\n" for x in new)
+    if not m.group(1).endswith("\n"):
+        lines = lines.rstrip("\n")
+    return tgt[: m.start(1)] + lines + tgt[m.end(1):], None
 
 
 META_KEYS = ("title", "seoTitle", "description", "summary")
