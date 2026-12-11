@@ -1,0 +1,1975 @@
+{
+  "case": "blogs_to_blogs",
+  "brand_key": "aspose",
+  "product_key": "cad",
+  "baseline_platform": "all",
+  "platforms": [
+    "java",
+    "net",
+    "python"
+  ],
+  "meta": {
+    "matching_mode": "key_exact",
+    "total_input_records": 125,
+    "records_after_filters": 98,
+    "excluded_release_update_records": 7,
+    "excluded_old_or_undated_records": 20,
+    "baseline_records": 98,
+    "total_cells": 177,
+    "matched_cells": 88,
+    "missing_cells": 89,
+    "match_rate": 0.4971751412429379,
+    "skipped_empty_keys": 0
+  },
+  "rows": [
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD to Raster",
+      "topic": "CF2 to BMP",
+      "key": "cf2-to-bmp",
+      "baseline_record_id": "blog::cad/2022-04-08-convert-cf2-to-bmp-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-04-08-convert-cf2-to-bmp-in-csharp/index.md",
+          "title": "Convert CF2 to BMP in C#",
+          "topic": "CF2 to BMP",
+          "url": "aspose.com/cad/convert-cf2-to-bmp-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD Formats",
+      "topic": "CF2 to DWF",
+      "key": "cf2-to-dwf",
+      "baseline_record_id": "blog::cad/2022-04-22-convert-cf2-to-dwf-dwfx-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-04-22-convert-cf2-to-dwf-dwfx-in-csharp/index.md",
+          "title": "Convert CF2 to DWF or DWFX in C#",
+          "topic": "CF2 to DWF or DWFX",
+          "url": "aspose.com/cad/convert-cf2-to-dwf-dwfx-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "Cad",
+      "sub_category": "File Conversion",
+      "topic": "CF2 to DXF",
+      "key": "cf2-to-dxf",
+      "baseline_record_id": "blog::cad/2022-04-19-convert-cf2-to-dxf-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-04-19-convert-cf2-to-dxf-in-csharp/index.md",
+          "title": "Convert CF2 to DXF in C#",
+          "topic": "CF2 to DXF",
+          "url": "aspose.com/cad/convert-cf2-to-dxf-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Formats",
+      "sub_category": "CAD Conversion",
+      "topic": "CF2 to FBX",
+      "key": "cf2-to-fbx",
+      "baseline_record_id": "blog::cad/2022-04-21-convert-cf2-to-fbx-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-04-21-convert-cf2-to-fbx-in-csharp/index.md",
+          "title": "Convert CF2 to FBX in C#",
+          "topic": "CF2 to FBX",
+          "url": "aspose.com/cad/convert-cf2-to-fbx-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "Cad",
+      "sub_category": "File Conversion",
+      "topic": "CF2 to OBJ",
+      "key": "cf2-to-obj",
+      "baseline_record_id": "blog::cad/2022-04-20-convert-cf2-to-obj-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-04-20-convert-cf2-to-obj-in-csharp/index.md",
+          "title": "Convert CF2 to OBJ in C#",
+          "topic": "CF2 to OBJ",
+          "url": "aspose.com/cad/convert-cf2-to-obj-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD to PDF",
+      "topic": "CFF to PDF",
+      "key": "cff-to-pdf",
+      "baseline_record_id": "blog::cad/2021-12-06-convert-cff-to-pdf-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-12-06-convert-cff-to-pdf-java/index.md",
+          "title": "Convert CFF to PDF in Java",
+          "topic": "CFF to PDF",
+          "url": "aspose.com/cad/convert-cff-to-pdf-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-01-06-convert-cff-to-pdf-csharp/index.md",
+          "title": "Convert CFF to PDF in C#",
+          "topic": "CFF to PDF",
+          "url": "aspose.com/cad/convert-cff-to-pdf-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "CAD",
+      "sub_category": "DXF Creation",
+      "topic": "Create polylines and hatched shapes in DXF",
+      "key": "create-polylines-and-hatched-shapes-in-dxf",
+      "baseline_record_id": "blog::cad/2026-11-13-create-polylines-and-hatched-shapes-in-dxf-using-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2026-11-13-create-polylines-and-hatched-shapes-in-dxf-using-csharp/index.md",
+          "title": "Create Polylines and Hatched Shapes in DXF Using C#",
+          "topic": "Create polylines and hatched shapes in DXF",
+          "url": "aspose.com/cad/create-polylines-and-hatched-shapes-in-dxf-using-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD Format Conversion",
+      "topic": "DAE to DWF",
+      "key": "dae-to-dwf",
+      "baseline_record_id": "blog::cad/2022-05-15-convert-collada-to-dwf-dwfx-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-05-15-convert-collada-to-dwf-dwfx-in-csharp/index.md",
+          "title": "Convert COLLADA to DWF or DWFX in C#",
+          "topic": "COLLADA to DWF or DWFX",
+          "url": "aspose.com/cad/convert-collada-to-dwf-dwfx-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD Formats",
+      "topic": "DAE to EMF",
+      "key": "dae-to-emf",
+      "baseline_record_id": "blog::cad/2022-05-06-convert-collada-to-emf-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-05-06-convert-collada-to-emf-in-csharp/index.md",
+          "title": "Convert COLLADA to EMF in C#",
+          "topic": "COLLADA to EMF",
+          "url": "aspose.com/cad/convert-collada-to-emf-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "Cad to Image",
+      "topic": "DGN drawings to PSD",
+      "key": "dgn-drawings-to-psd",
+      "baseline_record_id": "blog::cad/2026-11-12-convert-dgn-to-psd-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2026-11-12-convert-dgn-to-psd-in-csharp/index.md",
+          "title": "Convert DGN Drawings to PSD Using C#",
+          "topic": "DGN drawings to PSD",
+          "url": "aspose.com/cad/convert-dgn-to-psd-in-csharp/"
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD Formats",
+      "topic": "DGN to DWF",
+      "key": "dgn-to-dwf",
+      "baseline_record_id": "blog::cad/2022-09-24-convert-dgn-to-dwf-dwfx-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-09-24-convert-dgn-to-dwf-dwfx-in-csharp/index.md",
+          "title": "Convert DGN to DWF or DWFX in C#",
+          "topic": "DGN to DWF or DWFX",
+          "url": "aspose.com/cad/convert-dgn-to-dwf-dwfx-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "Cad",
+      "sub_category": "File Conversion",
+      "topic": "DGN to DXF",
+      "key": "dgn-to-dxf",
+      "baseline_record_id": "blog::cad/2025-06-19-convert-dgn-to-dxf-in-python-using-autocad-sdk/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2026-11-11-convert-dgn-to-dxf-csharp/index.md",
+          "title": "Convert DGN to DXF Using C#",
+          "topic": "DGN to DXF",
+          "url": "aspose.com/cad/convert-dgn-to-dxf-csharp/"
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2025-06-19-convert-dgn-to-dxf-in-python-using-autocad-sdk/index.md",
+          "title": "Convert DGN to DXF in Python using AutoCAD SDK",
+          "topic": "DGN to DXF using autocad SDK",
+          "url": "aspose.com/cad/convert-dgn-to-dxf-in-python-using-autocad-sdk/"
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "Cad to Image",
+      "topic": "DGN to JPG",
+      "key": "dgn-to-jpg",
+      "baseline_record_id": "blog::cad/2021-09-10-convert-dgn-to-png-jpeg-tiff-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-09-10-convert-dgn-to-png-jpeg-tiff-java/index.md",
+          "title": "Convert DGN to JPEG, PNG, or TIFF Image with Java",
+          "topic": "DGN to JPEG PNG or TIFF image",
+          "url": "aspose.com/cad/convert-dgn-to-png-jpeg-tiff-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-10-07-convert-dgn-to-png-jpeg-tiff-csharp/index.md",
+          "title": "Convert DGN to JPEG, PNG, or TIFF Image in C#",
+          "topic": "DGN to JPEG PNG or TIFF image",
+          "url": "aspose.com/cad/convert-dgn-to-png-jpeg-tiff-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "Conversion",
+      "sub_category": "Dgn To Pdf",
+      "topic": "DGN to PDF",
+      "key": "dgn-to-pdf",
+      "baseline_record_id": "blog::cad/2022-09-05-convert-dgn-to-pdf-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-10-05-convert-dgn-to-pdf-in-java/index.md",
+          "title": "Convert DGN to PDF in Java",
+          "topic": "DGN to PDF",
+          "url": "aspose.com/cad/convert-dgn-to-pdf-in-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-09-05-convert-dgn-to-pdf-in-csharp/index.md",
+          "title": "Convert DGN to PDF in C#",
+          "topic": "DGN to PDF",
+          "url": "aspose.com/cad/convert-dgn-to-pdf-in-csharp/"
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2025-06-25-convert-dgn-file-to-pdf-in-python-using-asposecad/index.md",
+          "title": "Convert DGN File to PDF in Python using Aspose.CAD",
+          "topic": "DGN to PDF using aspose CAD",
+          "url": "aspose.com/cad/convert-dgn-file-to-pdf-in-python/"
+        }
+      }
+    },
+    {
+      "category": "Conversion",
+      "sub_category": "Cad to Image",
+      "topic": "Drawing to photoshop",
+      "key": "drawing-to-photoshop",
+      "baseline_record_id": "blog::cad/2025-06-30-convert-drawing-to-photoshop-in-python/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2025-06-30-convert-drawing-to-photoshop-in-python/index.md",
+          "title": "Convert Drawing to Photoshop in Python",
+          "topic": "Drawing to photoshop",
+          "url": "aspose.com/cad/convert-drawing-to-photoshop-in-python/"
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD Format Conversion",
+      "topic": "DWF to DXF",
+      "key": "dwf-to-dxf",
+      "baseline_record_id": "blog::cad/2023-07-21-convert-dwf-to-dxf-in-python/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2023-07-21-convert-dwf-to-dxf-in-python/index.md",
+          "title": "Convert DWF to DXF in Python",
+          "topic": "DWF to DXF",
+          "url": "aspose.com/cad/convert-dwf-to-dxf-in-python/"
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "Dwf To Pdf",
+      "topic": "DWF to PDF",
+      "key": "dwf-to-pdf",
+      "baseline_record_id": "blog::cad/2021-11-18-convert-dwf-to-pdf-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-11-18-convert-dwf-to-pdf-java/index.md",
+          "title": "Convert DWF to PDF in Java",
+          "topic": "DWF to PDF",
+          "url": "aspose.com/cad/convert-dwf-to-pdf-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-12-17-convert-dwf-to-pdf-csharp/index.md",
+          "title": "Convert DWF to PDF File using C#",
+          "topic": "DWF to PDF",
+          "url": "aspose.com/cad/convert-dwf-to-pdf-csharp/"
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2023-06-02-convert-dwf-to-pdf-in-python/index.md",
+          "title": "Convert DWF to PDF in Python",
+          "topic": "DWF to PDF",
+          "url": "aspose.com/cad/convert-dwf-to-pdf-in-python/"
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "Dwf To Image",
+      "topic": "DWF to PNG",
+      "key": "dwf-to-png",
+      "baseline_record_id": "blog::cad/2021-12-30-convert-dwf-to-jpg-png-image-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-12-30-convert-dwf-to-jpg-png-image-java/index.md",
+          "title": "Convert DWF to PNG or JPG Image in Java",
+          "topic": "DWF to PNG or JPG image",
+          "url": "aspose.com/cad/convert-dwf-to-jpg-png-image-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-01-30-convert-dwf-to-png-jpg-image-csharp/index.md",
+          "title": "Convert DWF to PNG or JPG Image in C#",
+          "topic": "DWF to PNG or JPG image",
+          "url": "aspose.com/cad/convert-dwf-to-png-jpg-image-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "Cad",
+      "sub_category": "File Conversion",
+      "topic": "DWFX to OBJ",
+      "key": "dwfx-to-obj",
+      "baseline_record_id": "blog::cad/2022-04-29-convert-dwf-dwfx-obj-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-04-29-convert-dwf-dwfx-obj-java/index.md",
+          "title": "Convert DWF or DWFX to OBJ in Java",
+          "topic": "DWF or DWFX to OBJ",
+          "url": "aspose.com/cad/convert-dwf-dwfx-obj-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-05-29-convert-dwf-dwfx-to-obj-csharp/index.md",
+          "title": "Convert DWF or DWFX to OBJ in C#",
+          "topic": "DWF or DWFX to OBJ",
+          "url": "aspose.com/cad/convert-dwf-dwfx-to-obj-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "Cad To Svg",
+      "topic": "DWFX to SVG",
+      "key": "dwfx-to-svg",
+      "baseline_record_id": "blog::cad/2022-04-18-convert-dwf-dwfx-to-svg-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-04-18-convert-dwf-dwfx-to-svg-java/index.md",
+          "title": "Convert DWF or DWFX to SVG in Java",
+          "topic": "DWF or DWFX to SVG",
+          "url": "aspose.com/cad/convert-dwf-dwfx-to-svg-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-05-14-convert-dwf-dwfx-to-svg-csharp/index.md",
+          "title": "Convert DWF or DWFX to SVG in C#",
+          "topic": "DWF or DWFX to SVG",
+          "url": "aspose.com/cad/convert-dwf-dwfx-to-svg-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "Cad To Raster Image",
+      "topic": "DWG DXF cad to JPG PNG GIF image",
+      "key": "dwg-dxf-cad-to-jpg-png-gif-image",
+      "baseline_record_id": "blog::cad/2021-04-20-convert-dwg-dxf-cad-drawing-file-to-jpg-png-gif-image-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-04-20-convert-dwg-dxf-cad-drawing-file-to-jpg-png-gif-image-java/index.md",
+          "title": "Convert DWG/DXF CAD File to JPG, PNG, GIF Image with Java",
+          "topic": "DWG DXF CAD to JPG PNG GIF image",
+          "url": "aspose.com/cad/convert-dwg-dxf-cad-drawing-file-to-jpg-png-gif-image-java/"
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "DWG to DWF",
+      "topic": "DWG to DWF",
+      "key": "dwg-to-dwf",
+      "baseline_record_id": "blog::cad/2022-02-11-convert-dwg-to-dwf-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-02-11-convert-dwg-to-dwf-java/index.md",
+          "title": "Convert DWG to DWF in Java",
+          "topic": "DWG to DWF",
+          "url": "aspose.com/cad/convert-dwg-to-dwf-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-03-11-convert-dwg-to-dwf-csharp/index.md",
+          "title": "Convert DWG to DWF Programmatically in C#",
+          "topic": "DWG to DWF",
+          "url": "aspose.com/cad/convert-dwg-to-dwf-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "Dwg To Dxf",
+      "topic": "DWG to DXF",
+      "key": "dwg-to-dxf",
+      "baseline_record_id": "blog::cad/2021-11-27-dwg-to-dxf-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-11-27-dwg-to-dxf-java/index.md",
+          "title": "Convert DWG to DXF in Java",
+          "topic": "DWG to DXF",
+          "url": "aspose.com/cad/dwg-to-dxf-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-12-27-dwg-to-dxf-csharp/index.md",
+          "title": "Convert DWG to DXF in C#",
+          "topic": "DWG to DXF",
+          "url": "aspose.com/cad/dwg-to-dxf-csharp/"
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2023-09-04-convert-dwg-to-dxf-in-python/index.md",
+          "title": "Convert DWG to DXF in Python",
+          "topic": "DWG to DXF",
+          "url": "aspose.com/cad/convert-dwg-to-dxf-in-python/"
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "DWG to EMF or WMF",
+      "topic": "DWG to EMF",
+      "key": "dwg-to-emf",
+      "baseline_record_id": "blog::cad/2022-01-17-convert-dwg-to-emf-wmf-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-01-17-convert-dwg-to-emf-wmf-java/index.md",
+          "title": "Convert DWG to EMF or WMF in Java",
+          "topic": "DWG to EMF or WMF",
+          "url": "aspose.com/cad/convert-dwg-to-emf-wmf-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-02-17-convert-dwg-to-emf-wmf-csharp/index.md",
+          "title": "Convert DWG to EMF or WMF in C#",
+          "topic": "DWG to EMF or WMF",
+          "url": "aspose.com/cad/convert-dwg-to-emf-wmf-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD to 3D",
+      "topic": "DWG to FBX",
+      "key": "dwg-to-fbx",
+      "baseline_record_id": "blog::cad/2022-02-14-convert-dwg-to-fbx-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-02-14-convert-dwg-to-fbx-java/index.md",
+          "title": "Convert DWG to FBX in Java",
+          "topic": "DWG to FBX",
+          "url": "aspose.com/cad/convert-dwg-to-fbx-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-03-14-convert-dwg-to-fbx-csharp/index.md",
+          "title": "Convert DWG to FBX Programmatically in C#",
+          "topic": "DWG to FBX",
+          "url": "aspose.com/cad/convert-dwg-to-fbx-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "DWG to JPEG2000",
+      "topic": "DWG to jpeg2000",
+      "key": "dwg-to-jpeg2000",
+      "baseline_record_id": "blog::cad/2022-10-02-convert-dwg-to-jpeg2000-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-10-02-convert-dwg-to-jpeg2000-in-csharp/index.md",
+          "title": "Convert DWG to Jpeg2000 in C#",
+          "topic": "DWG to JPEG2000",
+          "url": "aspose.com/cad/convert-dwg-to-j2k-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "DWG to JPG",
+      "topic": "DWG to JPG",
+      "key": "dwg-to-jpg",
+      "baseline_record_id": "blog::cad/2024-04-02-convert-dwg-to-jpg-in-java-using-autocad-library/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2024-04-02-convert-dwg-to-jpg-in-java-using-autocad-library/index.md",
+          "title": "Convert DWG to JPG in Java using AutoCAD Library",
+          "topic": "DWG to JPG using autocad library",
+          "url": "aspose.com/cad/convert-dwg-to-jpg-in-java-using-autocad-library/"
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "Cad Formats",
+      "topic": "DWG to OBJ",
+      "key": "dwg-to-obj",
+      "baseline_record_id": "blog::cad/2022-02-25-convert-dwg-obj-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-03-31-convert-dwg-to-obj-java/index.md",
+          "title": "Convert DWG to OBJ in Java",
+          "topic": "DWG to OBJ",
+          "url": "aspose.com/cad/convert-dwg-to-obj-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-02-25-convert-dwg-obj-csharp/index.md",
+          "title": "Convert DWG to OBJ File in C#",
+          "topic": "DWG to OBJ",
+          "url": "aspose.com/cad/convert-dwg-obj-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD to PDF",
+      "topic": "DWG to PDF",
+      "key": "dwg-to-pdf",
+      "baseline_record_id": "blog::cad/2023-02-15-convert-dwg-to-pdf-online/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2024-05-13-convert-dwg-to-pdf-in-csharp/index.md",
+          "title": "Convert DWG to PDF in C# using an AutoCAD C# API",
+          "topic": "DWG to PDF using autocad API",
+          "url": "aspose.com/cad/convert-dwg-to-pdf-in-csharp/"
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2023-04-07-convert-dwg-to-pdf-in-python/index.md",
+          "title": "Convert DWG to PDF in Python",
+          "topic": "DWG to PDF",
+          "url": "aspose.com/cad/convert-dwg-to-pdf-in-python/"
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD to Image",
+      "topic": "DWG to PNG",
+      "key": "dwg-to-png",
+      "baseline_record_id": "blog::cad/2024-02-21-convert-dwg-to-png-in-java-dwg-to-png-converter/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2024-02-21-convert-dwg-to-png-in-java-dwg-to-png-converter/index.md",
+          "title": "Convert DWG to PNG in Java - DWG to PNG Converter",
+          "topic": "DWG to PNG DWG to PNG",
+          "url": "aspose.com/cad/convert-dwg-to-png-in-java-dwg-to-png-converter"
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "DWG to SVG",
+      "topic": "DWG to SVG",
+      "key": "dwg-to-svg",
+      "baseline_record_id": "blog::cad/2021-11-23-dwg-to-svg-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-11-23-dwg-to-svg-java/index.md",
+          "title": "Convert DWG to SVG in Java",
+          "topic": "DWG to SVG",
+          "url": "aspose.com/cad/dwg-to-svg-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-12-23-dwg-to-svg-csharp/index.md",
+          "title": "Convert DWG to SVG in C#",
+          "topic": "DWG to SVG",
+          "url": "aspose.com/cad/dwg-to-svg-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD Formats",
+      "topic": "DXF to FBX",
+      "key": "dxf-to-fbx",
+      "baseline_record_id": "blog::cad/2022-10-12-convert-dxf-to-fbx-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-10-12-convert-dxf-to-fbx-in-csharp/index.md",
+          "title": "Convert DXF to FBX in C#",
+          "topic": "DXF to FBX",
+          "url": "aspose.com/cad/convert-dxf-to-fbx-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD to Image",
+      "topic": "DXF to JPG",
+      "key": "dxf-to-jpg",
+      "baseline_record_id": "blog::cad/2025-02-24-convert-dxf-to-jpg-in-javascript/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2025-02-24-convert-dxf-to-jpg-in-javascript/index.md",
+          "title": "Convert DXF to JPG in JavaScript",
+          "topic": "DXF to JPG",
+          "url": "aspose.com/cad/convert-dxf-to-jpg-in-javascript/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "Conversion",
+      "sub_category": "CAD to PDF",
+      "topic": "DXF to PDF",
+      "key": "dxf-to-pdf",
+      "baseline_record_id": "blog::cad/2020-09-02-convert-autocad-dwg-dxf-to-pdf-using-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2020-11-13-convert-dwg-and-dxf-to-pdf-in-java/index.md",
+          "title": "Convert DWG and DXF Files to PDF using Java",
+          "topic": "DWG and DXF to PDF",
+          "url": "aspose.com/cad/convert-dwg-and-dxf-to-pdf-in-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2020-09-02-convert-autocad-dwg-dxf-to-pdf-using-csharp/index.md",
+          "title": "Convert CAD's DWG and DXF to PDF using C#",
+          "topic": "CAD s DWG and DXF to PDF",
+          "url": "aspose.com/cad/convert-autocad-dwg-dxf-to-pdf-using-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD to Image",
+      "topic": "DXF to PNG",
+      "key": "dxf-to-png",
+      "baseline_record_id": "blog::cad/2020-09-28-dwg-dxf-to-png-jpeg-bmp-tiff-gif-using-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2025-01-01-convert-dxf-to-png-in-java/index.md",
+          "title": "Convert DXF to PNG in Java",
+          "topic": "DXF to PNG",
+          "url": "aspose.com/cad/convert-dxf-to-png-in-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2020-09-28-dwg-dxf-to-png-jpeg-bmp-tiff-gif-using-csharp/index.md",
+          "title": "Convert DWG/DXF to PNG, JPEG, BMP, TIFF, and GIF Image in C#",
+          "topic": "DWG DXF to PNG JPEG BMP TIFF and GIF image",
+          "url": "aspose.com/cad/dwg-dxf-to-png-jpeg-bmp-tiff-gif-using-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "CAD",
+      "sub_category": "DXF to SVG",
+      "topic": "DXF to SVG",
+      "key": "dxf-to-svg",
+      "baseline_record_id": "blog::cad/2025-06-24-convert-dxf-file-to-svg-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2025-06-24-convert-dxf-file-to-svg-in-csharp/index.md",
+          "title": "Convert DXF File to SVG in C# - AutoCAD C# Example",
+          "topic": "DXF to SVG autocad example",
+          "url": "aspose.com/cad/convert-dxf-file-to-svg-in-csharp/"
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2026-11-10-convert-dxf-to-svg-python/index.md",
+          "title": "Convert DXF to SVG Using Python",
+          "topic": "DXF to SVG",
+          "url": "aspose.com/cad/convert-dxf-to-svg-python/"
+        }
+      }
+    },
+    {
+      "category": "Conversion",
+      "sub_category": "CAD to SVG",
+      "topic": "Export DGN as SVG",
+      "key": "export-dgn-as-svg",
+      "baseline_record_id": "blog::cad/2025-06-23-export-dgn-as-svg-in-python-using-asposecad/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2025-06-23-export-dgn-as-svg-in-python-using-asposecad/index.md",
+          "title": "Export DGN as SVG in Python using Aspose.CAD",
+          "topic": "Export DGN as SVG using aspose CAD",
+          "url": "aspose.com/cad/export-dgn-as-svg-in-python-using-asposecad/"
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "3D Model Conversion",
+      "topic": "FBX to OBJ",
+      "key": "fbx-to-obj",
+      "baseline_record_id": "blog::cad/2022-07-31-convert-fbx-to-obj-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-07-31-convert-fbx-to-obj-in-csharp/index.md",
+          "title": "Convert FBX to OBJ in C#",
+          "topic": "FBX to OBJ",
+          "url": "aspose.com/cad/convert-fbx-to-obj-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "Cad To Image",
+      "topic": "IFC to JPG",
+      "key": "ifc-to-jpg",
+      "baseline_record_id": "blog::cad/2021-10-02-convert-ifc-to-png-jpg-image-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-10-02-convert-ifc-to-png-jpg-image-java/index.md",
+          "title": "Convert IFC to JPG or PNG Image using Java",
+          "topic": "IFC to JPG or PNG image",
+          "url": "aspose.com/cad/convert-ifc-to-png-jpg-image-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-11-04-convert-ifc-png-jpg-image-csharp/index.md",
+          "title": "Convert IFC to JPG or PNG Image using C#",
+          "topic": "IFC to JPG or PNG image",
+          "url": "aspose.com/cad/convert-ifc-png-jpg-image-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "Conversion",
+      "sub_category": "CAD to PDF",
+      "topic": "IFC to PDF",
+      "key": "ifc-to-pdf",
+      "baseline_record_id": "blog::cad/2022-03-14-convert-ifc-to-pdf-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-03-14-convert-ifc-to-pdf-java/index.md",
+          "title": "Convert IFC to PDF in Java -  CAD API For Java Developers",
+          "topic": "IFC to PDF CAD API developers",
+          "url": "aspose.com/cad/convert-ifc-to-pdf-java/"
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD to Image",
+      "topic": "IFC to PNG",
+      "key": "ifc-to-png",
+      "baseline_record_id": "blog::cad/2022-02-05-convert-ifx-to-png-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-02-05-convert-ifx-to-png-in-csharp/index.md",
+          "title": "Convert IFC to PNG in C#",
+          "topic": "IFC to PNG",
+          "url": "aspose.com/cad/convert-ifc-to-png-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "Iges to Pdf",
+      "topic": "IGES to PDF",
+      "key": "iges-to-pdf",
+      "baseline_record_id": "blog::cad/2021-07-09-convert-iges-igs-file-to-pdf-programmatically-with-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-07-09-convert-iges-igs-file-to-pdf-programmatically-with-java/index.md",
+          "title": "Convert IGES File to PDF Programmatically with Java",
+          "topic": "IGES to PDF",
+          "url": "aspose.com/cad/convert-iges-igs-file-to-pdf-programmatically-with-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-09-08-convert-igs-iges-file-to-pdf-csharp/index.md",
+          "title": "Convert IGS IGES File to PDF Programmatically using C#",
+          "topic": "IGES to PDF",
+          "url": "aspose.com/cad/convert-igs-iges-file-to-pdf-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "3D Model Formats",
+      "topic": "OBJ to DXF",
+      "key": "obj-to-dxf",
+      "baseline_record_id": "blog::cad/2022-07-16-convert-obj-dxf-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-07-16-convert-obj-dxf-java/index.md",
+          "title": "Convert OBJ to DXF File in Java",
+          "topic": "OBJ to DXF",
+          "url": "aspose.com/cad/convert-obj-dxf-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-08-16-convert-obj-dxf-csharp/index.md",
+          "title": "Convert OBJ to DXF File Programmatically in C#",
+          "topic": "OBJ to DXF",
+          "url": "aspose.com/cad/convert-obj-dxf-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD Formats",
+      "topic": "OBJ to WMF",
+      "key": "obj-to-wmf",
+      "baseline_record_id": "blog::cad/2022-06-19-convert-obj-to-wmf-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-06-19-convert-obj-to-wmf-in-csharp/index.md",
+          "title": "Convert OBJ to WMF in C#",
+          "topic": "OBJ to WMF",
+          "url": "aspose.com/cad/convert-obj-to-wmf-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "PCL to PDF",
+      "topic": "PCL to PDF",
+      "key": "pcl-to-pdf",
+      "baseline_record_id": "blog::cad/2022-01-16-convert-pcl-pdf-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-01-16-convert-pcl-pdf-java/index.md",
+          "title": "Convert PCL to PDF Document in Java",
+          "topic": "PCL to PDF document",
+          "url": "aspose.com/cad/convert-pcl-pdf-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-02-15-convert-pcl-pdf-csharp/index.md",
+          "title": "Convert PCL to PDF File in C#",
+          "topic": "PCL to PDF",
+          "url": "aspose.com/cad/convert-pcl-pdf-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD Conversion",
+      "topic": "PLT to PDF",
+      "key": "plt-to-pdf",
+      "baseline_record_id": "blog::cad/2020-12-24-convert-plt-to-pdf-or-jpeg-image-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-01-26-convert-plt-pdf-image-jpg-png-java/index.md",
+          "title": "Convert PLT to PDF or Image Programmatically using Java",
+          "topic": "PLT to PDF or image",
+          "url": "aspose.com/cad/convert-plt-pdf-image-jpg-png-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2020-12-24-convert-plt-to-pdf-or-jpeg-image-csharp/index.md",
+          "title": "Convert PLT to PDF or JPEG Image Programmatically in C#",
+          "topic": "PLT to PDF or JPEG image",
+          "url": "aspose.com/cad/convert-plt-to-pdf-or-jpeg-image-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "CAD",
+      "sub_category": "Text Search",
+      "topic": "Search text in DWG",
+      "key": "search-text-in-dwg",
+      "baseline_record_id": "blog::cad/2026-11-05-search-text-in-dwg-python/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2026-11-05-search-text-in-dwg-python/index.md",
+          "title": "How to Search Text in DWG Files Using Python",
+          "topic": "Search text in DWG",
+          "url": "aspose.com/cad/search-text-in-dwg-python/"
+        }
+      }
+    },
+    {
+      "category": "CAD",
+      "sub_category": "Text Search",
+      "topic": "Search text in DWG drawing",
+      "key": "search-text-in-dwg-drawing",
+      "baseline_record_id": "blog::cad/2022-11-07-search-text-in-dwg-java/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-11-07-search-text-in-dwg-java/index.md",
+          "title": "Search Text in DWG Drawing using Java",
+          "topic": "Search text in DWG drawing",
+          "url": "aspose.com/cad/search-text-in-dwg-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-12-07-search-text-in-dwg-csharp/index.md",
+          "title": "Search Text in DWG Drawing File Programmatically in C#",
+          "topic": "Search text in DWG drawing",
+          "url": "aspose.com/cad/search-text-in-dwg-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "CAD Format Conversion",
+      "topic": "STL to DXF",
+      "key": "stl-to-dxf",
+      "baseline_record_id": "blog::cad/2023-10-17-convert-stl-to-dxf-in-python/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2023-10-17-convert-stl-to-dxf-in-python/index.md",
+          "title": "Convert STL to DXF in Python",
+          "topic": "STL to DXF",
+          "url": "aspose.com/cad/convert-stl-to-dxf-in-python/"
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "3D Format Conversion",
+      "topic": "STL to OBJ",
+      "key": "stl-to-obj",
+      "baseline_record_id": "blog::cad/2024-11-13-convert-stl-to-obj-in-python/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2024-11-13-convert-stl-to-obj-in-python/index.md",
+          "title": "Convert STL to OBJ in Python",
+          "topic": "STL to OBJ",
+          "url": "aspose.com/cad/convert-stl-to-obj-in-python/"
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "3D Model to PDF and PNG",
+      "topic": "STL to PDF",
+      "key": "stl-to-pdf",
+      "baseline_record_id": "blog::cad/2021-02-12-convert-stl-to-pdf-png-image-programmatically-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-03-15-convert-stl-pdf-png-image-java/index.md",
+          "title": "Convert STL to PDF or PNG Image Programmatically in Java",
+          "topic": "STL to PDF",
+          "url": "aspose.com/cad/convert-stl-pdf-png-image-java/"
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2021-02-12-convert-stl-to-pdf-png-image-programmatically-csharp/index.md",
+          "title": "Convert STL to PDF or PNG Image Programmatically in C#",
+          "topic": "STL to PDF",
+          "url": "aspose.com/cad/convert-stl-to-pdf-png-image-programmatically-csharp/"
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2024-11-15-programmatically-convert-stl-to-pdf-in-python/index.md",
+          "title": "Programmatically Convert STL to PDF in Python",
+          "topic": "STL to PDF",
+          "url": "aspose.com/cad/programmatically-convert-stl-to-pdf-in-python/"
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "3D Model to Vector Graphics",
+      "topic": "STL to SVG",
+      "key": "stl-to-svg",
+      "baseline_record_id": "blog::cad/2024-11-14-convert-stl-to-svg-in-python/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2024-11-14-convert-stl-to-svg-in-python/index.md",
+          "title": "Convert STL to SVG in Python",
+          "topic": "STL to SVG",
+          "url": "aspose.com/cad/convert-stl-to-svg-in-python/"
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "Svg To Bmp",
+      "topic": "SVG to BMP",
+      "key": "svg-to-bmp",
+      "baseline_record_id": "blog::cad/2024-11-07-convert-svg-to-bmp-in-python/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2024-11-07-convert-svg-to-bmp-in-python/index.md",
+          "title": "Convert SVG to BMP in Python",
+          "topic": "SVG to BMP",
+          "url": "aspose.com/cad/convert-svg-to-bmp-in-python/"
+        }
+      }
+    },
+    {
+      "category": "Graphics",
+      "sub_category": "File Conversion",
+      "topic": "SVG to GIF",
+      "key": "svg-to-gif",
+      "baseline_record_id": "blog::cad/2024-11-12-convert-svg-to-gif-in-python-programmatically/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2024-11-12-convert-svg-to-gif-in-python-programmatically/index.md",
+          "title": "Convert SVG to GIF in Python Programmatically",
+          "topic": "SVG to GIF",
+          "url": "aspose.com/cad/convert-svg-to-gif-in-python-programmatically/"
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "Cad Formats",
+      "topic": "SVG to OBJ",
+      "key": "svg-to-obj",
+      "baseline_record_id": "blog::cad/2022-07-07-convert-svg-to-obj-in-csharp/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-07-07-convert-svg-to-obj-in-csharp/index.md",
+          "title": "Convert SVG to OBJ in C#",
+          "topic": "SVG to OBJ",
+          "url": "aspose.com/cad/convert-svg-to-obj-in-csharp/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    },
+    {
+      "category": "File Conversion",
+      "sub_category": "Image to PDF",
+      "topic": "SVG to PDF",
+      "key": "svg-to-pdf",
+      "baseline_record_id": "blog::cad/2025-09-30-convert-svg-to-pdf-in-python/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2025-09-30-convert-svg-to-pdf-in-python/index.md",
+          "title": "Convert SVG to PDF in Python using Aspose.CAD",
+          "topic": "SVG to PDF",
+          "url": "aspose.com/cad/convert-svg-to-pdf-in-python/"
+        }
+      }
+    },
+    {
+      "category": "Image Processing",
+      "sub_category": "Vector to Raster Conversion",
+      "topic": "SVG to PNG",
+      "key": "svg-to-png",
+      "baseline_record_id": "blog::cad/2025-10-02-change-svg-to-png-in-python/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2025-10-02-change-svg-to-png-in-python/index.md",
+          "title": "Change SVG to PNG in Python",
+          "topic": "SVG to PNG",
+          "url": "aspose.com/cad/change-svg-to-png-in-python/"
+        }
+      }
+    },
+    {
+      "category": "CAD",
+      "sub_category": "Text Annotation",
+      "topic": "TXT to DWG",
+      "key": "txt-to-dwg",
+      "baseline_record_id": "blog::cad/2026-11-06-add-text-to-dwg-in-python/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "python": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2026-11-06-add-text-to-dwg-in-python/index.md",
+          "title": "How to Add Text to a DWG Drawing Using Python",
+          "topic": "Add text to DWG drawing",
+          "url": "aspose.com/cad/add-text-to-dwg-python/"
+        }
+      }
+    },
+    {
+      "category": "CAD",
+      "sub_category": "Viewer",
+      "topic": "Viewer of DWG based",
+      "key": "viewer-of-dwg-based",
+      "baseline_record_id": "blog::cad/2022-11-14-view-of-dwg-files-based-on-asp.net/index.md",
+      "coverage": {
+        "java": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        },
+        "net": {
+          "matched": true,
+          "score": 1.0,
+          "record_id": "blog::cad/2022-11-14-view-of-dwg-files-based-on-asp.net/index.md",
+          "title": "Viewer of DWG files based on ASP.NET",
+          "topic": "Viewer of DWG based",
+          "url": "aspose.com/cad/view-of-dwg-files-based-on-asp-net/"
+        },
+        "python": {
+          "matched": false,
+          "score": 0.0,
+          "record_id": null,
+          "title": null,
+          "topic": null,
+          "url": null
+        }
+      }
+    }
+  ],
+  "brand_name": "Aspose",
+  "product_name": "Aspose.CAD"
+}
