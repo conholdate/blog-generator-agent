@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Dict, Iterable
 
 from ..types import IndexRecord
+from .atomic import atomic_write
 
 log = logging.getLogger(__name__)
 
@@ -43,8 +44,9 @@ class JsonlIndexStore:
         return n
 
     def save(self) -> None:
-        self.jsonl_path.parent.mkdir(parents=True, exist_ok=True)
-        with self.jsonl_path.open("w", encoding="utf-8") as f:
+        def _write(f) -> None:
             for rec in self.records.values():
                 f.write(rec.model_dump_json() + "\n")
+
+        atomic_write(self.jsonl_path, _write)
         log.info("Saved index: %s records -> %s", len(self.records), self.jsonl_path)

@@ -12,6 +12,7 @@ from .settings import CoverageSettings
 from .agent import CoverageRunRequest, run_sync
 from .tools.logging_utils import get_logger
 from .tools.prerequisites import PrerequisiteError
+from .tools.similarity import DEFAULT_SEMANTIC_THRESHOLD
 
 logger = get_logger("cg-cover.cli")
 
@@ -38,14 +39,24 @@ def build_parser() -> argparse.ArgumentParser:
         "--case",
         required=True,
         choices=["docs_to_blogs", "docs_to_tutorials", "blogs_to_blogs"],
-        help=f"Coverage case. Supported: {'blogs_to_blogs, docs_to_blogs '}",
+        help="Coverage case.",
     )
     run.add_argument("--platform", required=False, help="Baseline platform (e.g., net)")
     run.add_argument("--threshold-strict", type=float, default=0.86)
     run.add_argument("--threshold-loose", type=float, default=0.80)
     run.add_argument("--top-k", type=int, default=5)
     run.add_argument("--platforms", default="", help="Optional comma-separated platform limit (blogs_to_blogs)")
-    run.add_argument("--no-embeddings", action="store_true", help="Use deterministic lexical matching only")
+    run.add_argument(
+        "--semantic-threshold",
+        type=float,
+        default=DEFAULT_SEMANTIC_THRESHOLD,
+        help="Cosine floor for the embedding stage of docs_* cases (default: %(default)s)",
+    )
+    run.add_argument(
+        "--no-embeddings",
+        action="store_true",
+        help="Skip the embedding stage and use lexical matching only (docs_* cases)",
+    )
     run.add_argument("--no-metrics", action="store_true", help="Disable metrics for this run")
 
     return p
@@ -137,6 +148,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         top_k=args.top_k,
         platforms=platforms,
         no_embeddings=bool(args.no_embeddings),
+        semantic_threshold=float(args.semantic_threshold),
     )
 
     logger.info(
@@ -163,6 +175,12 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 4
 
     logger.info("Coverage completed: out_dir=%s topics=%s", summary.get("out_dir"), summary.get("topics"))
+    sheets = summary.get("sheets_export") or {}
+    if sheets.get("status") == "failed":
+        # Coverage files were written, but the requested Sheets export did not land:
+        # exit non-zero so CI shows the run as failed instead of silently green.
+        logger.error("Google Sheets export failed: %s", sheets.get("reason"))
+        return 5
     return 0
 
 

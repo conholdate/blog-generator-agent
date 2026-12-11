@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime
 from dataclasses import dataclass
 from pathlib import Path
@@ -8,6 +9,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from urllib.parse import urlparse
 
 from agents import Agent, Runner, function_tool, handoff
+import openai
 from openai import OpenAI
 
 from .settings import Settings
@@ -63,6 +65,22 @@ def _outputs_root(s: Settings) -> Path:
 
 def _repos_root(s: Settings) -> Path:
     return _outputs_root(s) / "_repos"
+
+
+# Errors that will fail every file the same way: stop early instead of
+# marking hundreds of files as failed.
+_FATAL_ERRORS: tuple[type[BaseException], ...] = (
+    openai.AuthenticationError,
+    openai.PermissionDeniedError,
+    KeyboardInterrupt,
+)
+
+
+def _int_env(name: str, default: int) -> int:
+    try:
+        return max(0, int(os.getenv(name, "") or default))
+    except ValueError:
+        return default
 
 
 def _topic_embed_text(rec: IndexRecord) -> str:
@@ -312,6 +330,7 @@ def incremental_index_repo(
     )
 
     upserts: List[IndexRecord] = []
+    upserted_total = 0
     skipped: Dict[str, int] = {}
     ctx = HandlerContext(
         settings=s,
@@ -327,43 +346,79 @@ def incremental_index_repo(
     t_proc = perf_counter()
     log.info("Processing new/changed files: %d", len(new_or_changed))
 
+    failed_files: List[str] = []
+    consecutive_failures = 0
+    checkpoint_every = _int_env("INDEX_CHECKPOINT_EVERY", 25)
+    max_consecutive_failures = _int_env("INDEX_MAX_CONSECUTIVE_FAILURES", 5)
+
+    def _checkpoint(reason: str) -> None:
+        nonlocal upserted_total
+        upserted_total += store.upsert_many(upserts)
+        upserts.clear()
+        store.save()
+        state.save(state_path)
+        log.info("Checkpoint saved (%s): index_records=%d", reason, len(store.records))
+
     for i, (p, rp) in enumerate(new_or_changed, start=1):
-        parsed = parse_markdown(p)
+        # One bad file (parse error, LLM/embedding failure after retries) must not
+        # abort the whole run or discard the work already done. Its fingerprint is
+        # left unchanged so the next run retries it.
+        try:
+            parsed = parse_markdown(p)
+            fp_now = sha256_file(p)
 
-        # Always update fingerprint so we don't keep re-processing unchanged files
-        fp_now = sha256_file(p)
-        state.file_fingerprints[rp] = fp_now
+            raw_for_match = f"{parsed.title}\n{parsed.body[:2500]}"
+            include, reason = handler.should_include(
+                parsed=parsed,
+                raw_for_match=raw_for_match,
+                relpath=rp,
+                repo_target=repo_target,
+                brand=brand,
+                product=product,
+                ctx=ctx,
+                scan_base=scan_base,
+                base=base,
+            )
+            if not include:
+                skipped[reason] = skipped.get(reason, 0) + 1
+                state.file_fingerprints[rp] = fp_now
+                consecutive_failures = 0
+                continue
 
-        raw_for_match = f"{parsed.title}\n{parsed.body[:2500]}"
-        include, reason = handler.should_include(
-            parsed=parsed,
-            raw_for_match=raw_for_match,
-            relpath=rp,
-            repo_target=repo_target,
-            brand=brand,
-            product=product,
-            ctx=ctx,
-            scan_base=scan_base,
-            base=base,
-        )
-        if not include:
-            skipped[reason] = skipped.get(reason, 0) + 1
+            rec = handler.build_record(
+                parsed=parsed,
+                relpath=rp,
+                repo_target=repo_target,
+                brand=brand,
+                product=product,
+                ctx=ctx,
+            )
+
+            # Embed only new/changed records (cached)
+            key, _ = embedding_store.embed(_topic_embed_text(rec))
+            rec.embedding_key = key
+            rec.embedding_model = embedding_store.model
+            upserts.append(rec)
+            state.file_fingerprints[rp] = fp_now
+            consecutive_failures = 0
+        except _FATAL_ERRORS:
+            log.error("Fatal provider error while processing %s; saving progress and aborting.", rp)
+            _checkpoint("before abort")
+            raise
+        except Exception as exc:
+            failed_files.append(rp)
+            consecutive_failures += 1
+            log.warning("Failed to index %s (%s: %s); will retry next run.", rp, type(exc).__name__, exc)
+            if consecutive_failures >= max_consecutive_failures:
+                log.error("%d consecutive failures; saving progress and aborting.", consecutive_failures)
+                _checkpoint("before abort")
+                raise RuntimeError(
+                    f"Indexing aborted after {consecutive_failures} consecutive failures (last: {rp})"
+                ) from exc
             continue
 
-        rec = handler.build_record(
-            parsed=parsed,
-            relpath=rp,
-            repo_target=repo_target,
-            brand=brand,
-            product=product,
-            ctx=ctx,
-        )
-
-        # Embed only new/changed records (cached)
-        key, _ = embedding_store.embed(_topic_embed_text(rec))
-        rec.embedding_key = key
-        rec.embedding_model = embedding_store.model
-        upserts.append(rec)
+        if checkpoint_every and len(upserts) >= checkpoint_every:
+            _checkpoint(f"{i}/{len(new_or_changed)} files")
 
         # Progress log (each file can be expensive)
         if i == 1 or i % 50 == 0 or i == len(new_or_changed):
@@ -385,7 +440,9 @@ def incremental_index_repo(
             state.file_fingerprints.pop(rp, None)
         log.info("Applied deletions: requested=%d deleted=%d", len(deleted_ids), deleted_count)
 
-    upserted_count = store.upsert_many(upserts)
+    upserted_count = upserted_total + store.upsert_many(upserts)
+    if failed_files:
+        log.warning("Files that failed and will be retried next run: %d (%s)", len(failed_files), _preview(failed_files))
     store.save()
     state.save(state_path)
 
@@ -406,6 +463,7 @@ def incremental_index_repo(
         "records_upserted": upserted_count,
         "records_deleted": deleted_count,
         "skipped": skipped,
+        "files_failed": len(failed_files),
     }
 
 def execute_plan(plan: IndexPlan, *, s: Settings) -> Dict[str, Any]:
@@ -516,8 +574,9 @@ def execute_plan(plan: IndexPlan, *, s: Settings) -> Dict[str, Any]:
 
             results["details"][step] = step_result
 
-            skipped_map = step_result.get("skipped") or {}
-            failed = sum(int(v or 0) for v in skipped_map.values())
+            # Files excluded by product/scope rules are not failures; only real
+            # processing errors are (audit F-10).
+            failed = int(step_result.get("files_failed", 0) or 0)
             discovered = int(step_result.get("files_scanned", 0) or 0)
             succeeded = max(0, discovered - failed)
 
@@ -540,6 +599,8 @@ def execute_plan(plan: IndexPlan, *, s: Settings) -> Dict[str, Any]:
             int(step_result.get("records_deleted", 0) or 0),
             failed,
         )
+        if failed:
+            log.warning("Step %s finished with %d failed files (retried on next run).", step, failed)
 
     log.info("execute_plan finished: total_time=%.2f ms", (perf_counter() - t0) * 1000.0)
     return results

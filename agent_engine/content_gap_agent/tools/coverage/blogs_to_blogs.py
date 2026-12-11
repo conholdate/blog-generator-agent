@@ -279,17 +279,26 @@ def compute_blogs_to_blogs(
     baseline_platform_n = _normalize_platform_key(baseline_platform) if baseline_platform else ""
     baseline_label = baseline_platform_n or "all"
 
+    # "general" posts are platform-agnostic. They still contribute baseline topics,
+    # but "general" is not a platform anyone ports content to, so it is only a gap
+    # column when explicitly requested (baseline or platforms_limit). Otherwise every
+    # topic would be "missing on GENERAL" and nothing could ever be fully covered.
+    limit_keys = {_normalize_platform_key(p) for p in (platforms_limit or []) if p}
+    general_requested = include_general and (
+        baseline_platform_n == GENERAL_PLATFORM_KEY or GENERAL_PLATFORM_KEY in limit_keys
+    )
+
     # Determine platform universe
     if allowed_set is not None:
         ordered_allowed = [_normalize_platform_key(p) for p in (allowed_platforms or [])]
-        ordered_allowed = [p for p in ordered_allowed if p]
-        if include_general and GENERAL_PLATFORM_KEY not in ordered_allowed:
-            ordered_allowed.append(GENERAL_PLATFORM_KEY)
+        ordered_allowed = [p for p in ordered_allowed if p and p != GENERAL_PLATFORM_KEY]
         all_platforms = ordered_allowed
-    else:
-        all_platforms = inferred_platforms
-        if include_general and GENERAL_PLATFORM_KEY not in all_platforms:
+        if general_requested:
             all_platforms.append(GENERAL_PLATFORM_KEY)
+    else:
+        all_platforms = [p for p in inferred_platforms if p != GENERAL_PLATFORM_KEY]
+        if general_requested:
+            all_platforms = sorted(all_platforms + [GENERAL_PLATFORM_KEY])
 
     # Apply platforms_limit
     if platforms_limit:
@@ -322,6 +331,25 @@ def compute_blogs_to_blogs(
         len(grouped),
         skipped_empty_keys,
     )
+
+    # Index every candidate's keys once per platform: O(N) instead of recomputing
+    # record_gap_keys() for every topic x platform x candidate. setdefault keeps the
+    # first candidate in file order, matching the previous first-hit semantics.
+    t_index = perf_counter()
+    keys_by_record: Dict[str, List[str]] = {}
+    platform_key_index: Dict[str, Dict[str, IndexRecord]] = {}
+    for p in all_platforms:
+        index: Dict[str, IndexRecord] = {}
+        for c in platform_to_records.get(p, []):
+            cached = keys_by_record.get(c.id) if c.id else None
+            if cached is None:
+                cached = record_gap_keys(c)
+                if c.id:
+                    keys_by_record[c.id] = cached
+            for k in cached:
+                index.setdefault(k, c)
+        platform_key_index[p] = index
+    logger.info("Candidate key index built (%.2f ms)", (perf_counter() - t_index) * 1000.0)
 
     # Build rows
     rows: List[CoverageRow] = []
@@ -363,22 +391,16 @@ def compute_blogs_to_blogs(
             total_cells += 1
             best = {"matched": False, "score": 0.0, "record_id": None, "title": None, "topic": None, "url": None}
 
-            candidates = platform_to_records.get(p, [])
-            if not candidates:
-                row_cov[p] = best
-                continue
-
-            for c in candidates:
-                if key_norm in record_gap_keys(c):
-                    best = {
-                        "matched": True,
-                        "score": 1.0,
-                        "record_id": c.id,
-                        "title": c.title,
-                        "topic": c.topic,
-                        "url": c.url,
-                    }
-                    break
+            c = platform_key_index.get(p, {}).get(key_norm)
+            if c is not None:
+                best = {
+                    "matched": True,
+                    "score": 1.0,
+                    "record_id": c.id,
+                    "title": c.title,
+                    "topic": c.topic,
+                    "url": c.url,
+                }
 
             row_cov[p] = best
             if best["matched"]:

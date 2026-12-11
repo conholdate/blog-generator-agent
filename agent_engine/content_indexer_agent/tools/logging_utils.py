@@ -2,14 +2,8 @@ from __future__ import annotations
 
 import logging
 
+from agent_engine.common.logging_utils import get_logger as _get_logger
+
 
 def get_logger(name: str = "cg-index") -> logging.Logger:
-    logger = logging.getLogger(name)
-    if not logger.handlers:
-        handler = logging.StreamHandler()
-        fmt = "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
-        handler.setFormatter(logging.Formatter(fmt))
-        logger.addHandler(handler)
-        logger.setLevel(logging.INFO)
-        logger.propagate = False
-    return logger
+    return _get_logger(name)

@@ -7,7 +7,12 @@ from typing import Dict, List, Optional
 from ..io import IndexRecord, read_jsonl
 from ..logging_utils import get_logger
 from ..normalization import normalize_text
-from ..similarity import MatchConfig, best_lexical_record_match
+from ..similarity import (
+    DEFAULT_SEMANTIC_THRESHOLD,
+    MatchConfig,
+    best_record_match,
+    open_embedding_lookup,
+)
 from .base import CoverageResult, CoverageRow
 from .filters import is_release_update_record
 
@@ -42,6 +47,7 @@ def compute_docs_to_tutorials(
     threshold_loose: float = 0.80,
     top_k: int = 5,
     no_embeddings: bool = False,
+    semantic_threshold: float = DEFAULT_SEMANTIC_THRESHOLD,
 ) -> CoverageResult:
     """
     docs_to_tutorials (Step 1 lexical):
@@ -61,6 +67,7 @@ def compute_docs_to_tutorials(
         threshold_loose=threshold_loose,
         top_k=top_k,
         no_embeddings=no_embeddings,
+        semantic_threshold=semantic_threshold,
     ).normalized()
 
     indexes_root = outputs_product_root / "indexes"
@@ -128,6 +135,10 @@ def compute_docs_to_tutorials(
     # -----------------------------
     # Match docs topics -> tutorials topics
     # -----------------------------
+    embeddings = open_embedding_lookup(outputs_product_root, no_embeddings=match_config.no_embeddings)
+    semantic_enabled = embeddings is not None
+    baseline_vector_coverage = embeddings.coverage_ratio(baseline_items) if embeddings else 0.0
+    semantic_matches = 0
     t_match = perf_counter()
     rows: List[CoverageRow] = []
 
@@ -160,7 +171,7 @@ def compute_docs_to_tutorials(
 
         base_text = (d.topic or d.title or "").strip()
 
-        m = best_lexical_record_match(base_text, tutorial_records, config=match_config)
+        m = best_record_match(base_text, d, tutorial_records, config=match_config, embeddings=embeddings)
         if m.matched:
             best = {
                 "matched": True,
@@ -180,6 +191,8 @@ def compute_docs_to_tutorials(
 
         if bool(best["matched"]):
             matched_cells += 1
+            if m.match_type == "semantic":
+                semantic_matches += 1
 
         row_cov = {"tutorials": best}
 
@@ -203,6 +216,8 @@ def compute_docs_to_tutorials(
                 elapsed_ms,
             )
 
+    if embeddings is not None:
+        embeddings.close()
     match_ms = (perf_counter() - t_match) * 1000.0
     match_rate = (matched_cells / total_topics * 100.0) if total_topics else 0.0
     logger.info(
@@ -228,11 +243,15 @@ def compute_docs_to_tutorials(
         platforms=platforms_out,
         rows=rows,
         meta={
-            "matching_mode": "lexical_ranked",
+            "matching_mode": "lexical+semantic" if semantic_enabled else "lexical_ranked",
             "threshold_strict": match_config.threshold_strict,
             "threshold_loose": match_config.threshold_loose,
             "top_k": match_config.top_k,
             "no_embeddings": match_config.no_embeddings,
+            "semantic_enabled": semantic_enabled,
+            "semantic_threshold": match_config.semantic_threshold,
+            "semantic_matches": semantic_matches,
+            "baseline_vector_coverage": round(baseline_vector_coverage, 4),
             "docs_input_records": docs_total,
             "tutorial_input_records": tuts_total,
             "excluded_release_update_docs": docs_total - len(docs_records),

@@ -8,9 +8,14 @@ from typing import Dict, List, Optional
 from ..io import IndexRecord, read_jsonl
 from ..logging_utils import get_logger
 from ..normalization import normalize_text
-from ..similarity import MatchConfig, best_lexical_record_match
+from ..similarity import (
+    DEFAULT_SEMANTIC_THRESHOLD,
+    MatchConfig,
+    best_record_match,
+    open_embedding_lookup,
+)
 from .base import CoverageResult, CoverageRow
-from .blogs_to_blogs import infer_platforms
+from .blogs_to_blogs import GENERAL_PLATFORM_KEY, infer_platforms
 from .filters import is_release_update_record
 
 logger = get_logger("cg-cover.coverage.docs_to_blogs")
@@ -93,6 +98,7 @@ def compute_docs_to_blogs(
     threshold_loose: float = 0.80,
     top_k: int = 5,
     no_embeddings: bool = False,
+    semantic_threshold: float = DEFAULT_SEMANTIC_THRESHOLD,
 ) -> CoverageResult:
     """
     docs_to_blogs (Step 1 lexical):
@@ -115,6 +121,7 @@ def compute_docs_to_blogs(
         threshold_loose=threshold_loose,
         top_k=top_k,
         no_embeddings=no_embeddings,
+        semantic_threshold=semantic_threshold,
     ).normalized()
 
     indexes_root = outputs_product_root / "indexes"
@@ -199,13 +206,15 @@ def compute_docs_to_blogs(
             platform_to_blog_records[p2].append(r)
             all_platforms_set.add(p2)
 
-    platforms = sorted(all_platforms_set)
-
     limit_norm: List[str] = []
     if platforms_limit:
         limit_norm = [p for p in (normalize_text(x) for x in platforms_limit) if p]
         limit_set = set(limit_norm)
-        platforms = [p for p in platforms if p in limit_set]
+        platforms = [p for p in sorted(all_platforms_set) if p in limit_set]
+    else:
+        # "general" posts are platform-agnostic: they are not a platform anyone
+        # ports content to, so they are not a gap column unless explicitly requested.
+        platforms = sorted(p for p in all_platforms_set if p != GENERAL_PLATFORM_KEY)
 
     # A product with no blog posts yet (or a platforms_limit that matches no blog)
     # leaves zero platform columns. Zero columns means zero cells, which downstream
@@ -231,8 +240,12 @@ def compute_docs_to_blogs(
     )
 
     # -----------------------------
-    # Lexical match baseline docs topics to blog topics per platform
+    # Match baseline docs topics to blog topics per platform (lexical -> semantic)
     # -----------------------------
+    embeddings = open_embedding_lookup(outputs_product_root, no_embeddings=match_config.no_embeddings)
+    semantic_enabled = embeddings is not None
+    baseline_vector_coverage = embeddings.coverage_ratio(baseline_items) if embeddings else 0.0
+    semantic_matches = 0
     t_match = perf_counter()
     rows: List[CoverageRow] = []
 
@@ -276,7 +289,7 @@ def compute_docs_to_blogs(
                 row_cov[p] = best
                 continue
 
-            m = best_lexical_record_match(base_text, candidates, config=match_config)
+            m = best_record_match(base_text, d, candidates, config=match_config, embeddings=embeddings)
             if m.matched:
                 best = {
                     "matched": True,
@@ -296,6 +309,8 @@ def compute_docs_to_blogs(
 
             if bool(best["matched"]):
                 matched_cells += 1
+                if m.match_type == "semantic":
+                    semantic_matches += 1
 
             row_cov[p] = best
 
@@ -314,7 +329,12 @@ def compute_docs_to_blogs(
             elapsed_ms = (perf_counter() - t_match) * 1000.0
             logger.info("Matching progress: %d/%d topics processed (%.2f ms elapsed)", i, total_topics, elapsed_ms)
 
+    if embeddings is not None:
+        embeddings.close()
     match_ms = (perf_counter() - t_match) * 1000.0
+    logger.info(
+        "Matching complete (semantic_enabled=%s semantic_matches=%d)", semantic_enabled, semantic_matches
+    )
     logger.info(
         "Lexical matching complete: topics=%d total_cells=%d matched_cells=%d match_rate=%.2f%% (%.2f ms)",
         total_topics,
@@ -340,11 +360,15 @@ def compute_docs_to_blogs(
         platforms=list(platforms),
         rows=rows,
         meta={
-            "matching_mode": "lexical_ranked",
+            "matching_mode": "lexical+semantic" if semantic_enabled else "lexical_ranked",
             "threshold_strict": match_config.threshold_strict,
             "threshold_loose": match_config.threshold_loose,
             "top_k": match_config.top_k,
             "no_embeddings": match_config.no_embeddings,
+            "semantic_enabled": semantic_enabled,
+            "semantic_threshold": match_config.semantic_threshold,
+            "semantic_matches": semantic_matches,
+            "baseline_vector_coverage": round(baseline_vector_coverage, 4),
             "docs_input_records": docs_total,
             "blog_input_records": blog_total,
             "excluded_release_update_docs": docs_total - len(docs_records),

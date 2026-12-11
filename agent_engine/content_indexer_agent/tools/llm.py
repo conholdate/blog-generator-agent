@@ -2,15 +2,17 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import List, Tuple
+import os
+from typing import Any, Dict, List, Tuple
 
+import openai
 from openai import OpenAI
 from pydantic import BaseModel, Field, ValidationError
 
+from .retry import call_with_retries
 from .usage import UsageAccumulator
 
 log = logging.getLogger(__name__)
-
 
 class BlogClassifyOut(BaseModel):
     topic: str = Field(..., min_length=1)
@@ -19,31 +21,69 @@ class BlogClassifyOut(BaseModel):
     platforms: List[str] = Field(default_factory=list)
 
 
-def _extract_output_text(resp: object) -> str:
-    """
-    Works with openai-python Responses objects:
-    - resp.output_text (helper) if present
-    - else attempt to stitch output items
-    """
-    txt = getattr(resp, "output_text", None)
-    if isinstance(txt, str) and txt.strip():
-        return txt.strip()
+# OpenAI strict structured outputs require every property to be listed in
+# `required` and `additionalProperties: false`. The Pydantic schema leaves
+# `platforms` optional, which strict mode rejects, so the schema is explicit.
+STRICT_BLOG_SCHEMA: Dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "topic": {"type": "string"},
+        "category": {"type": "string"},
+        "sub_category": {"type": "string"},
+        "platforms": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["topic", "category", "sub_category", "platforms"],
+    "additionalProperties": False,
+}
 
-    # Best-effort fallback for older/newer response shapes
-    out = getattr(resp, "output", None)
-    if isinstance(out, list):
-        chunks: List[str] = []
-        for item in out:
-            content = getattr(item, "content", None)
-            if isinstance(content, list):
-                for c in content:
-                    if getattr(c, "type", None) == "output_text":
-                        chunks.append(getattr(c, "text", "") or "")
-        joined = "".join(chunks).strip()
-        if joined:
-            return joined
+# Provider capability memo: once a response format is rejected by the endpoint
+# it is not retried for every post (each rejected attempt was a wasted call).
+_UNSUPPORTED_FORMATS: set[str] = set()
 
-    raise ValueError("Could not extract output text from response object")
+
+def _temperature() -> float:
+    try:
+        return float(os.getenv("LLM_TEMPERATURE", "0") or 0)
+    except ValueError:
+        return 0.0
+
+
+def _message_content(resp: Any) -> str:
+    """Text of a Chat Completions response (the previous code read Responses-API fields here)."""
+    choices = getattr(resp, "choices", None) or []
+    if not choices:
+        raise ValueError("Chat completion has no choices")
+    content = getattr(getattr(choices[0], "message", None), "content", None)
+    if not isinstance(content, str) or not content.strip():
+        raise ValueError("Chat completion message has no content")
+    return content.strip()
+
+
+def _parse(raw: str) -> BlogClassifyOut:
+    text = raw.strip()
+    if text.startswith("```"):
+        text = text.strip("`")
+        text = text[text.find("{") :] if "{" in text else text
+    return BlogClassifyOut.model_validate(json.loads(text))
+
+
+def _is_format_rejection(exc: Exception) -> bool:
+    return isinstance(exc, (openai.BadRequestError, openai.NotFoundError, openai.UnprocessableEntityError))
+
+
+def _complete(client: OpenAI, *, model: str, messages: list, response_format: dict, usage: UsageAccumulator | None) -> Any:
+    resp = call_with_retries(
+        lambda: client.chat.completions.create(
+            model=model,
+            messages=messages,
+            response_format=response_format,
+            temperature=_temperature(),
+        ),
+        what=f"LLM classify ({response_format.get('type')})",
+    )
+    if usage is not None:
+        usage.record_response(resp)
+    return resp
 
 
 def classify_blog_with_llm(
@@ -61,12 +101,14 @@ def classify_blog_with_llm(
     """
     Returns: (topic, category, sub_category, platforms)
 
-    Uses Responses API structured outputs via:
-      1) client.responses.parse(..., text_format=BlogClassifyOut) if available
-      2) client.responses.create(..., text.format json_schema)
-      3) fallback: client.responses.create(..., text.format json_object) + JSON parse
+    One Chat Completions call per post in the normal case:
+      1) response_format=json_schema (strict) - skipped once the endpoint rejects it
+      2) response_format=json_object, only if (1) is unsupported or returns unparsable output
+      3) heuristic fallback (title, General/General, inferred platforms) - no hard fail
+    Transient errors (429/5xx/timeouts) are retried with backoff; temperature defaults to 0
+    so re-indexing produces stable topics.
     """
-    sys = (
+    sys_prompt = (
         "You are a taxonomy normalizer for product blog posts.\n"
         "Return a concise platform-agnostic topic (<= 12 words), category, sub_category, and platform list.\n"
         "The topic must be a short plain-language summary of what the blog is about.\n"
@@ -77,7 +119,8 @@ def classify_blog_with_llm(
         f"Allowed platforms: {allowed_platforms}\n"
         f"Inferred platforms (soft hint): {inferred_platforms}\n"
         "If no platform applies, return platforms=['general'].\n"
-        "Use title case for category and sub_category."
+        "Use title case for category and sub_category.\n"
+        "Respond with a JSON object with keys: topic, category, sub_category, platforms."
     )
     user = (
         f"TITLE:\n{title}\n\n"
@@ -85,84 +128,41 @@ def classify_blog_with_llm(
         f"URL:\n{url or ''}\n\n"
         f"EXCERPT:\n{excerpt}"
     )
-
-    input_msgs = [
-        {"role": "system", "content": sys},
+    messages = [
+        {"role": "system", "content": sys_prompt},
         {"role": "user", "content": user},
     ]
 
-    # 1) Preferred: responses.parse (Pydantic)
-    try:
-        parse_fn = getattr(getattr(client, "responses", None), "parse", None)
-        if callable(parse_fn):
-            resp = parse_fn(
-                model=model,
-                input=input_msgs,
-                text_format=BlogClassifyOut,
-            )
-            if usage is not None:
-                usage.record_response(resp)
-            parsed = getattr(resp, "output_parsed", None)
-            if isinstance(parsed, BlogClassifyOut):
-                platforms = parsed.platforms or []
-                if not platforms:
-                    platforms = ["general"]
-                return parsed.topic, parsed.category, parsed.sub_category, platforms
-    except Exception as e:
-        log.debug("responses.parse not available or failed; falling back. err=%s", e)
-
-    # 2) Structured Outputs with json_schema via text.format (Responses API)
-    schema = BlogClassifyOut.model_json_schema()
-
-    try:
-        # Chat Completions API
-        # NEW
-        resp = client.chat.completions.create(
-            model=model,
-            messages=input_msgs,
-            response_format={
+    formats: list[tuple[str, dict]] = [
+        (
+            "json_schema",
+            {
                 "type": "json_schema",
-                "json_schema": {
-                    "name": "blog_classification",
-                    "strict": True,
-                    "schema": schema,
-                },
+                "json_schema": {"name": "blog_classification", "strict": True, "schema": STRICT_BLOG_SCHEMA},
             },
-        )
-        if usage is not None:
-            usage.record_response(resp)
+        ),
+        ("json_object", {"type": "json_object"}),
+    ]
 
-        raw = _extract_output_text(resp)
-        data = json.loads(raw)
-        parsed = BlogClassifyOut.model_validate(data)
-        platforms = parsed.platforms or ["general"]
-        return parsed.topic, parsed.category, parsed.sub_category, platforms
-
-    except Exception as e_schema:
-        # 3) Fallback to JSON mode if model/provider doesn't support json_schema
-        log.debug("json_schema failed; falling back to json_object. err=%s", e_schema)
-
-        # NEW
-        resp = client.chat.completions.create(
-            model=model,
-            messages=input_msgs,
-            response_format={"type": "json_object"},
-        )
-        if usage is not None:
-            usage.record_response(resp)
-
-        raw = resp.choices[0].message.content or ""
-
-        # raw = _extract_output_text(raw)
-
-        # Try to parse JSON object
+    last_raw = ""
+    for name, response_format in formats:
+        if name in _UNSUPPORTED_FORMATS:
+            continue
         try:
-            data = json.loads(raw)
-            parsed = BlogClassifyOut.model_validate(data)
-            platforms = parsed.platforms or ["general"]
-            return parsed.topic, parsed.category, parsed.sub_category, platforms
-        except (json.JSONDecodeError, ValidationError) as e_json:
-            # Last resort: heuristic fallback (no hard fail)
-            log.warning("Could not parse structured output; using fallback. err=%s raw=%r", e_json, raw[:400])
-            plats = inferred_platforms or ["general"]
-            return title[:200], "General", "General", plats
+            resp = _complete(client, model=model, messages=messages, response_format=response_format, usage=usage)
+        except Exception as exc:
+            if _is_format_rejection(exc):
+                log.info("LLM endpoint rejected response_format=%s; not using it again this run. err=%s", name, exc)
+                _UNSUPPORTED_FORMATS.add(name)
+                continue
+            raise
+        try:
+            last_raw = _message_content(resp)
+            parsed = _parse(last_raw)
+        except (ValueError, json.JSONDecodeError, ValidationError) as exc:
+            log.debug("Unparsable %s output; trying next format. err=%s raw=%r", name, exc, last_raw[:200])
+            continue
+        return parsed.topic, parsed.category, parsed.sub_category, (parsed.platforms or ["general"])
+
+    log.warning("Could not obtain structured classification; using fallback. raw=%r", last_raw[:400])
+    return title[:200], "General", "General", (inferred_platforms or ["general"])

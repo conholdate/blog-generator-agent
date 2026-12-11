@@ -31,6 +31,7 @@ from .tools.coverage.docs_to_blogs import compute_docs_to_blogs
 from .tools.coverage.docs_to_tutorials import compute_docs_to_tutorials
 
 from .tools.metrics import MetricsSender, MetricsRun, new_run_id
+from .tools.similarity import DEFAULT_SEMANTIC_THRESHOLD
 
 log = get_logger("cg-cover.agent")
 
@@ -49,6 +50,7 @@ class CoverageRunRequest:
     top_k: int
     platforms: Optional[list[str]] = None
     no_embeddings: bool = False
+    semantic_threshold: float = DEFAULT_SEMANTIC_THRESHOLD
 
 
 def _product_root(settings: CoverageSettings, brand_key: str, product_key: str) -> Path:
@@ -115,6 +117,24 @@ def _compute_gap_stats(result: Any) -> Dict[str, int]:
         "topics_with_any_gap": topics_with_any_gap,
     }
 
+def _matching_mode_summary(req: "CoverageRunRequest", meta: Dict[str, Any]) -> str:
+    mode = str(meta.get("matching_mode") or "")
+    if mode == "key_exact":
+        return "Matching mode: canonical topic key equality (blogs_to_blogs)."
+    text = (
+        f"Matching mode: {mode or 'lexical_ranked'}; "
+        f"lexical strict={req.threshold_strict:.2f}, loose={req.threshold_loose:.2f}, top_k={req.top_k}"
+    )
+    if meta.get("semantic_enabled"):
+        text += (
+            f"; semantic cosine>={float(meta.get('semantic_threshold') or 0):.2f} "
+            f"({int(meta.get('semantic_matches') or 0)} semantic matches)"
+        )
+    else:
+        text += "; semantic stage off"
+    return text + "."
+
+
 def _to_sentence_case_with_upper_formats(topic: str) -> str:
     return normalize_sentence_text(str(topic or ""))
 
@@ -161,16 +181,17 @@ def _send_missing_topics_to_sheet(
     settings: CoverageSettings,
     req: CoverageRunRequest,
     coverage_json_path: Path,
-) -> None:
+) -> Dict[str, Any]:
+    """Returns {"status": "skipped"|"posted"|"failed", "reason": str, "rows": int}."""
     if os.getenv("CG_SKIP_SHEETS_AUTO_POST", "").strip().lower() in {"1", "true", "yes", "on"}:
         log.info("Skipping Google Sheets export: CG_SKIP_SHEETS_AUTO_POST is enabled.")
-        return
+        return {"status": "skipped", "reason": "CG_SKIP_SHEETS_AUTO_POST", "rows": 0}
 
     brand_cfg = resolve_sheet_config(settings, req.brand_key)
     webhook_url = str(brand_cfg.get("webhook_url") or "").strip()
     if not webhook_url:
         log.info("Skipping Google Sheets export: no TOPICS_SHEETS webhook configured for brand=%s", req.brand_key)
-        return
+        return {"status": "skipped", "reason": "no webhook configured", "rows": 0}
 
     token = str(brand_cfg.get("token") or "").strip()
     sheet_name = str(brand_cfg.get("sheet_name") or "All Missing Topics").strip() or "All Missing Topics"
@@ -184,22 +205,24 @@ def _send_missing_topics_to_sheet(
     payload = build_payload(
         coverage_json=coverage_json_path,
         sheet_name=sheet_name,
-        replace=False,
+        mode=str(brand_cfg.get("write_mode") or "").strip() or None,
     )
     write_payload(payload, output_json)
     log.info("Wrote Google Sheets payload: %s rows=%d", output_json, payload["meta"]["row_count"])
 
+    rows = int(payload["meta"]["row_count"])
     should_post, reason = should_post_payload(payload)
     if not should_post:
         log.info(reason)
-        return
+        return {"status": "skipped", "reason": reason, "rows": rows}
 
     status, text = post_payload(payload, webhook_url, token)
     ok, reason = is_successful_sheet_response(status, text)
     if not ok:
-        log.warning(reason)
-        return
+        log.error("Google Sheets export FAILED for brand=%s product=%s: %s", req.brand_key, req.product_key, reason)
+        return {"status": "failed", "reason": reason, "rows": rows}
     log.info("Google Sheets POST succeeded for brand=%s product=%s: %s", req.brand_key, req.product_key, text[:500])
+    return {"status": "posted", "reason": "", "rows": rows}
 
 
 def run_coverage(settings: CoverageSettings, req: CoverageRunRequest) -> Dict[str, Any]:
@@ -288,6 +311,7 @@ def run_coverage(settings: CoverageSettings, req: CoverageRunRequest) -> Dict[st
                 "top_k": req.top_k,
                 "platforms_limit": req.platforms or [],
                 "no_embeddings": req.no_embeddings,
+                "semantic_threshold": req.semantic_threshold,
                 "outputs_product_root": str(outputs_product_root),
                 "out_dir": str(out_dir),
             },
@@ -342,6 +366,7 @@ def run_coverage(settings: CoverageSettings, req: CoverageRunRequest) -> Dict[st
                     threshold_loose=req.threshold_loose,
                     top_k=req.top_k,
                     no_embeddings=req.no_embeddings,
+                    semantic_threshold=req.semantic_threshold,
                 )
                 platforms = list(result.platforms)
                 headers = ["Category", "Subcategory", "Topic"] + platforms
@@ -362,6 +387,7 @@ def run_coverage(settings: CoverageSettings, req: CoverageRunRequest) -> Dict[st
                     threshold_loose=req.threshold_loose,
                     top_k=req.top_k,
                     no_embeddings=req.no_embeddings,
+                    semantic_threshold=req.semantic_threshold,
                 )
                 platforms = list(result.platforms)
                 headers = ["Category", "Subcategory", "Topic"] + platforms
@@ -410,11 +436,7 @@ def run_coverage(settings: CoverageSettings, req: CoverageRunRequest) -> Dict[st
                 f"Fully covered across all platforms: {stats['fully_covered_topics']}",
                 f"Topics with gaps (missing at least one platform): {stats['topics_with_any_gap']}",
                 f"Missing topic×platform pairs: {stats['missing_pairs']}",
-                (
-                    "Matching mode: deterministic lexical ranking; "
-                    f"strict={req.threshold_strict:.2f}, loose={req.threshold_loose:.2f}, top_k={req.top_k}, "
-                    f"no_embeddings={req.no_embeddings}."
-                ),
+                _matching_mode_summary(req, result_meta),
             ]
 
 
@@ -455,11 +477,12 @@ def run_coverage(settings: CoverageSettings, req: CoverageRunRequest) -> Dict[st
             )
             write_text(missing_topics_path, missing_topics_md)
             log.info("Wrote missing topics markdown: %s", missing_topics_path)
-            _send_missing_topics_to_sheet(
+            sheets_export = _send_missing_topics_to_sheet(
                 settings=settings,
                 req=req,
                 coverage_json_path=coverage_json_path,
             )
+            m1.extra["sheets_export"] = sheets_export
 
             # Metrics counts for Coverage Map
             coverage_discovered = int(stats["total_topics"])
@@ -559,6 +582,7 @@ def run_coverage(settings: CoverageSettings, req: CoverageRunRequest) -> Dict[st
             },
             "coverage_stats": stats,
             "coverage_meta": result_meta,
+            "sheets_export": sheets_export,
         }
 
     except Exception:

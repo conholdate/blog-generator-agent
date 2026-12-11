@@ -5,6 +5,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict
 
+from .atomic import atomic_write
+
 
 @dataclass
 class RepoState:
@@ -22,12 +24,9 @@ class RepoState:
         )
 
     def save(self, path: Path) -> None:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(
-            json.dumps(
-                {"repo_head": self.repo_head, "file_fingerprints": self.file_fingerprints},
-                indent=2,
-                ensure_ascii=False,
-            ),
-            encoding="utf-8",
+        payload = json.dumps(
+            {"repo_head": self.repo_head, "file_fingerprints": self.file_fingerprints},
+            indent=2,
+            ensure_ascii=False,
         )
+        atomic_write(path, lambda fh: fh.write(payload))

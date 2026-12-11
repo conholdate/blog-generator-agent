@@ -7,7 +7,17 @@ from typing import Any
 from urllib.parse import urlparse
 
 import requests
+from .logging_utils import get_logger
 from .normalization import canonical_topic_key, normalize_topic_display
+
+log = get_logger("cg-cover.sheets")
+
+# Write modes understood by integrations/*.gs. "upsert" (script version >= 2)
+# matches rows on KEY_HEADER_KEYS and refreshes only the platform columns, so
+# re-running a product neither duplicates topics nor resets their Status.
+SHEET_WRITE_MODES = ("upsert", "append", "replace")
+DEFAULT_SHEET_WRITE_MODE = "upsert"
+KEY_HEADER_KEYS = ["brand_key", "product_name", "baseline_platform", "topic"]
 
 BASE_HEADER_KEYS = [
     "brand_key",
@@ -300,11 +310,21 @@ def _extract_rows(coverage_path: Path) -> tuple[list[dict[str, Any]], list[str]]
     return list(extracted_by_topic.values()), platform_keys
 
 
+def resolve_write_mode(*, replace: bool = False, mode: str | None = None) -> str:
+    if mode:
+        normalized = str(mode).strip().lower()
+        if normalized not in SHEET_WRITE_MODES:
+            raise ValueError(f"Unsupported sheet write mode '{mode}'. Use one of: {', '.join(SHEET_WRITE_MODES)}")
+        return normalized
+    return "replace" if replace else DEFAULT_SHEET_WRITE_MODE
+
+
 def build_payload(
     *,
     coverage_json: Path,
     sheet_name: str,
-    replace: bool,
+    replace: bool = False,
+    mode: str | None = None,
 ) -> dict[str, Any]:
     all_rows, platform_keys = _extract_rows(coverage_json)
     sources = [str(coverage_json)]
@@ -321,8 +341,10 @@ def build_payload(
 
     return {
         "sheet_name": sheet_name,
-        "mode": "replace" if replace else "append",
+        "mode": resolve_write_mode(replace=replace, mode=mode),
         "headers": headers,
+        "key_headers": [HEADER_LABELS[key] for key in KEY_HEADER_KEYS],
+        "update_headers": [platform.upper() for platform in platform_keys],
         "rows": [[row.get(key, "") for key in header_keys] for row in all_rows],
         "meta": {
             "source_count": len(sources),
@@ -343,8 +365,8 @@ def should_post_payload(payload: dict[str, Any]) -> tuple[bool, str]:
     mode = str(payload.get("mode") or "").strip().lower()
     meta = payload.get("meta") or {}
     row_count = int(meta.get("row_count") or 0)
-    if mode == "append" and row_count == 0:
-        return False, "Skipping POST for empty append payload."
+    if mode in {"append", "upsert"} and row_count == 0:
+        return False, f"Skipping POST for empty {mode} payload."
     return True, ""
 
 
@@ -410,10 +432,45 @@ def _sheet_post_timeout_seconds() -> float:
     return max(1.0, timeout)
 
 
+def fetch_webhook_modes(url: str, timeout_seconds: float = 30.0) -> list[str] | None:
+    """Ask the Apps Script web app (doGet) which write modes it supports. None if unknown."""
+    try:
+        resp = requests.get(url, timeout=timeout_seconds, allow_redirects=True)
+        data = resp.json()
+    except (requests.RequestException, ValueError):
+        return None
+    modes = data.get("modes") if isinstance(data, dict) else None
+    if not isinstance(modes, list):
+        return None
+    return [str(m).strip().lower() for m in modes]
+
+
+def negotiate_write_mode(payload: dict[str, Any], url: str) -> dict[str, Any]:
+    """
+    Older deployments (script version 1) do not know "upsert" and would
+    overwrite rows from row 2 down. Only send "upsert" to a deployment that
+    advertises it; otherwise fall back to "append" with a loud warning.
+    """
+    if str(payload.get("mode") or "").lower() != "upsert":
+        return payload
+    modes = fetch_webhook_modes(url)
+    if modes is not None and "upsert" in modes:
+        return payload
+    log.warning(
+        "Google Sheets web app does not advertise 'upsert' (modes=%s). Falling back to 'append', "
+        "which DUPLICATES existing topics. Redeploy integrations/*.gs (script version 2) to enable upsert.",
+        modes,
+    )
+    return {**payload, "mode": "append"}
+
+
 def post_payload(payload: dict[str, Any], url: str, token: str | None, timeout_seconds: float | None = None) -> tuple[int, str]:
     valid_url, validation_error = validate_sheets_webhook_url(url)
     if not valid_url:
         return 0, validation_error
+
+    payload = negotiate_write_mode(payload, url)
+    log.info("Google Sheets write mode: %s", payload.get("mode"))
 
     query: dict[str, str] = {}
     if token:
