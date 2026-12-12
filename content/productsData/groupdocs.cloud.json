@@ -251,7 +251,7 @@
     "APIReferenceURL": "https://reference.groupdocs.cloud/conversion/",
     "FreeAppsURL": "https://products.groupdocs.app/conversion/family",
     "ForumsURL": "https://forum.groupdocs.cloud/c/conversion/11",
-    "InstallCommand": "<dependency>\n<groupId>com.groupdocs</groupId>\n<artifactId>groupdocs-conversion-cloud</artifactId>\n<version>26.8</version>\n</dependency>",
+    "InstallCommand": "<dependency>\n<groupId>com.groupdocs</groupId>\n<artifactId>groupdocs-conversion-cloud</artifactId>\n<version>26.12</version>\n</dependency>",
     "urlPrefix": "conversion",
     "license":"https://purchase.groupdocs.cloud/temporary-license/"
   },
