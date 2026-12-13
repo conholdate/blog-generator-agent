@@ -157,14 +157,19 @@
    "source": "https://api.groupdocs.cloud/v2.0/conversion/swagger/spec",
    "referenceUrl": "https://reference.groupdocs.cloud/conversion/",
    "version": "v2.0",
-   "hash": "954c80a0b833b962",
+   "hash": "e59046c6cd214e3d",
    "featureCount": 9,
    "formats": [
     "csv",
     "doc",
     "docx",
+    "eml",
+    "emlx",
     "html",
     "jpg",
+    "mht",
+    "mhtml",
+    "msg",
     "pdf",
     "png",
     "ppt",
@@ -172,12 +177,14 @@
     "psd",
     "raw",
     "rtf",
+    "svg",
+    "svgz",
     "xls",
     "xlsx",
     "xml",
     "xps"
    ],
-   "updatedAt": "2026-11-12"
+   "updatedAt": "2026-12-13"
   },
   "editor": {
    "displayName": "GroupDocs.Editor Cloud SDK",
@@ -553,6 +560,12 @@
    "metadata",
    "parser"
   ],
+  "eml": [
+   "conversion"
+  ],
+  "emlx": [
+   "conversion"
+  ],
   "epub": [
    "rewriter",
    "viewer"
@@ -615,6 +628,12 @@
    "rewriter",
    "translation"
   ],
+  "mht": [
+   "conversion"
+  ],
+  "mhtml": [
+   "conversion"
+  ],
   "mix": [
    "merger"
   ],
@@ -639,6 +658,9 @@
   "mpg": [
    "rewriter",
    "translation"
+  ],
+  "msg": [
+   "conversion"
   ],
   "ocr": [
    "rewriter"
@@ -745,9 +767,13 @@
   ],
   "svg": [
    "annotation",
+   "conversion",
    "rewriter",
    "translation",
    "viewer"
+  ],
+  "svgz": [
+   "conversion"
   ],
   "tiff": [
    "rewriter",
