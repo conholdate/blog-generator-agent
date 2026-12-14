@@ -1215,7 +1215,7 @@
       },
       "Direct": {
         "priorSessions": 1657,
-        "sessions": 1914
+        "sessions": 1919
       },
       "Organic Search": {
         "priorSessions": 108,
@@ -1231,7 +1231,7 @@
       },
       "Unassigned": {
         "priorSessions": 92,
-        "sessions": 103
+        "sessions": 104
       }
     },
     "ctrAnomalies": [
@@ -2044,7 +2044,7 @@
     "gscRawPriorImpressions": 188839,
     "organicPriorSessions": 1550,
     "organicSessions": 1355,
-    "refreshedAt": "2026-12-14T22:00:57.041364+00:00",
+    "refreshedAt": "2026-12-14T22:03:44.596808+00:00",
     "risingQueries": [
       {
         "growthPercent": 11400.0,
@@ -8973,7 +8973,7 @@
     "gscRawPriorImpressions": 4221099,
     "organicPriorSessions": 60674,
     "organicSessions": 48720,
-    "refreshedAt": "2026-12-14T22:01:25.313747+00:00",
+    "refreshedAt": "2026-12-14T22:04:05.124941+00:00",
     "risingQueries": [
       {
         "growthPercent": 37028.6,
@@ -9996,7 +9996,7 @@
     "gscRawPriorImpressions": 303,
     "organicPriorSessions": 2,
     "organicSessions": 6,
-    "refreshedAt": "2026-12-14T22:01:34.779818+00:00",
+    "refreshedAt": "2026-12-14T22:04:11.150773+00:00",
     "risingQueries": [],
     "socialTraffic": {
       "campaign": "blogcaster",
@@ -12005,7 +12005,7 @@
     "gscRawPriorImpressions": 378647,
     "organicPriorSessions": 7962,
     "organicSessions": 7127,
-    "refreshedAt": "2026-12-14T22:01:45.383807+00:00",
+    "refreshedAt": "2026-12-14T22:04:19.009412+00:00",
     "risingQueries": [
       {
         "growthPercent": 4900.0,
@@ -14705,7 +14705,7 @@
     "gscRawPriorImpressions": 274832,
     "organicPriorSessions": 1505,
     "organicSessions": 1626,
-    "refreshedAt": "2026-12-14T22:00:39.202015+00:00",
+    "refreshedAt": "2026-12-14T22:03:33.596723+00:00",
     "risingQueries": [
       {
         "growthPercent": 5400.0,
