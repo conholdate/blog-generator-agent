@@ -28,7 +28,7 @@
     "APIReferenceURL" : "https://reference.aspose.com/cells/java/",
     "FreeAppsURL" : "https://products.aspose.app/cells",
     "ForumsURL" : "https://forum.aspose.com/c/cells/9",
-    "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-cells</artifactId>\n<version>26.11</version>\n</dependency>",
+    "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-cells</artifactId>\n<version>26.12</version>\n</dependency>",
     "urlPrefix" : "cells",
     "license":"https://purchase.aspose.com/temporary-license/",
     "pricing": "https://purchase.aspose.com/pricing/cells/family/"
@@ -1490,7 +1490,7 @@
   "APIReferenceURL" : "https://reference.aspose.com/total/java/",
   "FreeAppsURL" : "https://products.aspose.app/total",
   "ForumsURL" : "https://forum.aspose.com/c/total/7",
-  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-total</artifactId>\n<version>26.10</version>\n</dependency>",
+  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-total</artifactId>\n<version>26.11</version>\n</dependency>",
   "urlPrefix" : "total",
   "license":"https://purchase.aspose.com/temporary-license/",
   "pricing": "https://purchase.aspose.com/pricing/total/family/"
@@ -2204,7 +2204,7 @@
   "APIReferenceURL" : "https://reference.aspose.com/diagram/java/",
   "FreeAppsURL" : "https://products.aspose.app/diagram",
   "ForumsURL" : "https://forum.aspose.com/c/diagram/17",
-  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-diagram</artifactId>\n<version>26.11</version>\n</dependency>",
+  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-diagram</artifactId>\n<version>26.12</version>\n</dependency>",
   "urlPrefix" : "diagram",
   "license":"https://purchase.aspose.com/temporary-license/",
   "pricing": "https://purchase.aspose.com/pricing/diagram/family/"
