@@ -259,6 +259,26 @@ def apply_tags(src_before: str, src_after: str, tgt: str) -> tuple[str, str | No
     return tgt[: m.start(1)] + lines + tgt[m.end(1):], None
 
 
+def set_lastmod(fm: str, day: str) -> str:
+    """lastmod = day: replace an existing lastmod, else add it after date:."""
+    if re.search(r"^lastmod:.*$", fm, re.M):
+        return re.sub(r"^lastmod:.*$", f"lastmod: {day}", fm, count=1, flags=re.M)
+    if re.search(r"^date:.*$", fm, re.M):
+        return re.sub(r"^(date:.*)$", rf"\1\nlastmod: {day}", fm, count=1, flags=re.M)
+    return re.sub(r"\n---\n$", f"\nlastmod: {day}\n---\n", fm)
+
+
+def check_refs(result: str, src_after: str, tgt_before: str, src_before: str, warnings: list[str]) -> None:
+    """Whole-file check of reference links against the source."""
+    uses, defs = set(ref_uses(result)), ref_defs(result)
+    missing = sorted(uses - set(defs), key=int)
+    if missing:
+        warnings.append(f"Reference links used but not defined: {', '.join('[' + n + ']' for n in missing)}")
+    if sorted(ref_uses(tgt_before)) == sorted(ref_uses(src_before)) and sorted(ref_uses(result)) != sorted(ref_uses(src_after)):
+        warnings.append("Reference links [n] differ from the source's - check for a sentence the source deleted "
+                        "that is still here (its link would now point to the wrong URL).")
+
+
 META_KEYS = ("title", "seoTitle", "description", "summary")
 
 
@@ -276,9 +296,12 @@ You get:
 - TARGET: the same section in the target language, as it is now.
 
 Produce the TARGET section with the same edits applied. Rules:
-1. Change only what changed between SOURCE BEFORE and SOURCE AFTER. Everything else in TARGET stays exactly as it is, word for word.
+1. Change only what changed between SOURCE BEFORE and SOURCE AFTER. Everything else in TARGET stays exactly as it is, word for word, and in the same place.
+   - Whatever was DELETED in SOURCE AFTER (sentences, paragraphs, list items, images, links) must be deleted from TARGET too - find its translation in TARGET and remove it. Never keep it, never move it elsewhere.
+   - Whatever was ADDED goes in the same position as in SOURCE AFTER. Whatever was MOVED moves the same way.
+   - Reference-style links ([text][n]): use exactly the same reference numbers, in the same places, as SOURCE AFTER - the numbers may have been renumbered.
 2. New or changed prose must be written in natural, fluent {target_name}. Never leave text in {source_name}.
-3. Code blocks: copy the code from SOURCE AFTER exactly - same lines, identifiers, strings, URLs, flags, indentation. Only translate the text of code comments into {target_name}. Keep the ``` fences.
+3. Code blocks: copy the code from SOURCE AFTER exactly - same lines, identifiers, strings, URLs, flags, indentation. Only translate the text of code comments into {target_name}. Copy the ``` fence lines exactly as in SOURCE AFTER (don't add or remove a language name).
 4. Keep the TARGET's own heading line (the line starting with "## ") exactly as it is.
 5. Links to blog.{brand}: where SOURCE AFTER links to /{source_prefix}..., link to the same page under /{target_prefix}... instead. Translate the link text. Other links: copy as in SOURCE AFTER.
 6. Images and figure shortcodes: keep src, width and height as in SOURCE AFTER; translate alt and caption text.
@@ -320,7 +343,21 @@ def extract(text: str) -> str | None:
     return "\n".join(lines).strip("\n")
 
 
-def check_section(out: str, src_after: str, tgt_heading: str, source_lang: str, target_lang: str, tgt_before: str) -> str | None:
+REF_USE_RE = re.compile(r"\]\[(\d+)\]")
+REF_DEF_RE = re.compile(r"^\s*\[(\d+)\]:\s*(\S+)", re.M)
+
+
+def ref_uses(text: str) -> list[str]:
+    """Reference-link numbers used in the prose, in order ([text][n])."""
+    return REF_USE_RE.findall(FENCE_RE.sub("", text))
+
+
+def ref_defs(text: str) -> dict[str, str]:
+    return dict(REF_DEF_RE.findall(text))
+
+
+def check_section(out: str, src_after: str, tgt_heading: str, source_lang: str, target_lang: str, tgt_before: str,
+                  src_before: str = "") -> str | None:
     """Problem with the LLM's section, or None."""
     if out.count("```") % 2:
         return "unbalanced ``` code fences"
@@ -333,6 +370,14 @@ def check_section(out: str, src_after: str, tgt_heading: str, source_lang: str, 
             return f"code block {i} differs from the source: {' | '.join(diff[2:6])[:300]}"
     if tgt_heading and out.split("\n", 1)[0].strip() != tgt_heading.strip():
         return "heading line was changed"
+    # When the target used the same reference links as the source did, it must
+    # end up with the same ones as the source now has (a sentence the source
+    # deleted, kept in the target, shows up here as a stale [n]).
+    if src_before and sorted(ref_uses(tgt_before)) == sorted(ref_uses(src_before)):
+        want_refs, got_refs = sorted(ref_uses(src_after)), sorted(ref_uses(out))
+        if want_refs != got_refs:
+            return (f"reference links [n] used are {got_refs} but the source now uses {want_refs} - "
+                    "delete what the source deleted and use the source's numbers")
     prose = FENCE_RE.sub("", out)
     for pattern, langs in SCRIPTS.values():
         if source_lang in langs and target_lang not in langs:
@@ -356,7 +401,7 @@ def replicate_section(client, model, ctx: dict, src_b: str, src_a: str, tgt: str
             continue
         if heading and not out.startswith("## "):
             out = heading + "\n" + out  # model dropped the heading: put the target's back
-        problem = check_section(out, src_a, heading, ctx["source_lang"], ctx["target_lang"], tgt)
+        problem = check_section(out, src_a, heading, ctx["source_lang"], ctx["target_lang"], tgt, src_b)
         if not problem:
             return out
         print(f"   check failed: {problem}")
@@ -483,10 +528,17 @@ def run(job: dict, repo: Repo, dry_out: str | None = None) -> dict:
     result_text = new_fm + "\n".join(new_sections)
     if want["links"] or want["content"]:
         result_text = fix_links(result_text, tgt_text, job["brand"], job["targetLang"], warnings)
+    check_refs(result_text, src_after, tgt_text, src_before, warnings)
 
     if norm(result_text) == norm(tgt_text):
         return {"status": "nothing", "message": "The target already has these changes (or every changed part was switched off).",
                 "skipped": skipped, "warnings": warnings}
+
+    # The target is being optimized today: date it so, like the source was.
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    fm_r, body_r = split_front_matter(result_text)
+    result_text = set_lastmod(fm_r, today) + body_r
+    done.append(f"lastmod {today}")
 
     if dry_out:
         with open(dry_out, "w", encoding="utf-8") as f:
