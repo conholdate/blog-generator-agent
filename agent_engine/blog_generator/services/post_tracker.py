@@ -156,15 +156,51 @@ def _gsc_metrics(service, site_url: str, url: str, start: date, end: date) -> di
     }
 
 
-def _window(ga4, property_id, gsc, site_url, url, start: date, end: date, complete: bool) -> dict:
-    metrics = _gsc_metrics(gsc, site_url, url, start, end)
-    metrics["sessions"] = _ga4_sessions(ga4, property_id, url, start, end) if property_id else None
+def _merge_metrics(parts: list[dict]) -> dict:
+    """Adds up one window's numbers for several addresses of the same page."""
+    if len(parts) == 1:
+        return parts[0]
+    clicks = sum(p["clicks"] for p in parts)
+    impressions = sum(p["impressions"] for p in parts)
+    weighted = sum((p["position"] or 0) * p["impressions"] for p in parts)
+    queries: dict[str, dict] = {}
+    for p in parts:
+        for q in p["topQueries"]:
+            m = queries.setdefault(q["query"], {"query": q["query"], "impressions": 0, "clicks": 0, "_w": 0.0})
+            m["impressions"] += q["impressions"]
+            m["clicks"] += q["clicks"]
+            m["_w"] += q["position"] * q["impressions"]
+    top = sorted(queries.values(), key=lambda q: q["impressions"], reverse=True)[:TOP_QUERIES]
+    for q in top:
+        q["position"] = round(q.pop("_w") / q["impressions"], 1) if q["impressions"] else 0.0
+    sessions = [p["sessions"] for p in parts if p.get("sessions") is not None]
+    return {
+        "clicks": clicks,
+        "impressions": impressions,
+        "position": round(weighted / impressions, 1) if impressions else None,
+        "topQueries": top,
+        "sessions": sum(sessions) if sessions else None,
+    }
+
+
+def _window(ga4, property_id, gsc, site_url, urls: list[str], start: date, end: date, complete: bool) -> dict:
+    """One window's numbers. A moved page passes its old and new address:
+    before the move only the old one has data, after it mostly the new one."""
+    parts = []
+    for url in urls:
+        m = _gsc_metrics(gsc, site_url, url, start, end)
+        m["sessions"] = _ga4_sessions(ga4, property_id, url, start, end) if property_id else None
+        parts.append(m)
+    metrics = _merge_metrics(parts)
     metrics.update({"start": start.isoformat(), "end": end.isoformat(), "complete": complete})
     return metrics
 
 
 def _track_one(entry: dict, previous: dict, ga4, property_id: str | None, gsc, today: date) -> dict:
     url = entry["url"]
+    # A page moved (301) after it was marked keeps its old URL as the key;
+    # its new address is counted too.
+    urls = [url] + ([entry["movedTo"]] if entry.get("movedTo") and entry["movedTo"] != url else [])
     since = date.fromisoformat(str(entry["since"])[:10])
     last_data_day = today - timedelta(days=gsc_selector.GSC_DATA_LAG_DAYS)
     site_url = f"https://{urlparse(url).netloc}/"
@@ -172,7 +208,7 @@ def _track_one(entry: dict, previous: dict, ga4, property_id: str | None, gsc, t
 
     if entry.get("kind") == "refresh" and not (windows.get("before28") or {}).get("complete"):
         windows["before28"] = _window(
-            ga4, property_id, gsc, site_url, url, since - timedelta(days=BEFORE_DAYS), since - timedelta(days=1), True
+            ga4, property_id, gsc, site_url, urls, since - timedelta(days=BEFORE_DAYS), since - timedelta(days=1), True
         )
 
     for days in WINDOWS:
@@ -183,7 +219,7 @@ def _track_one(entry: dict, previous: dict, ga4, property_id: str | None, gsc, t
         end = min(window_end, last_data_day)
         if end < since:
             break  # no data for this post yet
-        windows[key] = _window(ga4, property_id, gsc, site_url, url, since, end, window_end <= last_data_day)
+        windows[key] = _window(ga4, property_id, gsc, site_url, urls, since, end, window_end <= last_data_day)
         if not windows[key]["complete"]:
             break  # only the current window is fetched as "so far"
 
@@ -193,6 +229,7 @@ def _track_one(entry: dict, previous: dict, ga4, property_id: str | None, gsc, t
         "kind": entry.get("kind", "post"),
         "title": entry.get("title", ""),
         "since": since.isoformat(),
+        **({"movedTo": urls[1]} if len(urls) > 1 else {}),
         "windows": windows,
         "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
