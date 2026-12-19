@@ -538,5 +538,91 @@
       "blog.idrsolutions.com",
       "medium.com"
     ]
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:35.146505+00:00",
+    "query": "grayscale image",
+    "page": "https://blog.aspose.cloud/imaging/grayscale-image-in-java/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:35.146505+00:00",
+    "query": "jpeg merge online",
+    "page": "https://blog.aspose.cloud/imaging/merge-jpeg-images-online-free-api-to-merge-images-in-csharp/",
+    "hasOverview": true,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": [
+      "smallpdf.com",
+      "jpgjoiner.com",
+      "www.adobe.com",
+      "combinejpg.com",
+      "imageonline.co",
+      "mergejpg.com",
+      "pagedone.io",
+      "www.jpgconverters.com"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:35.146505+00:00",
+    "query": "java resize image",
+    "page": "https://blog.aspose.cloud/imaging/resize-image-in-java/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:35.146505+00:00",
+    "query": "fbx to obj",
+    "page": "https://blog.aspose.cloud/3d/fbx-to-obj-in-csharp/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:35.146505+00:00",
+    "query": ".net power point to pdf conversion sdk",
+    "page": "https://blog.aspose.cloud/slides/convert-powerpoint-to-pdf-document-with-aspose-slides-cloud-sdk-for-net/",
+    "hasOverview": true,
+    "cited": true,
+    "citedUrl": "https://blog.aspose.cloud/slides/convert-powerpoint-to-pdf-document-with-aspose-slides-cloud-sdk-for-net/",
+    "position": 4,
+    "otherDomains": [
+      "help.syncfusion.com",
+      "www.nuget.org",
+      "docs.apryse.com",
+      "www.reddit.com",
+      "github.com"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:35.146505+00:00",
+    "query": "crop image java",
+    "page": "https://blog.aspose.cloud/imaging/crop-image-in-java/",
+    "hasOverview": true,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": [
+      "blog.idrsolutions.com",
+      "medium.com",
+      "www.geeksforgeeks.org",
+      "stackoverflow.com"
+    ]
   }
 ]
