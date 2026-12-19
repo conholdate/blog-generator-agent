@@ -928,7 +928,7 @@
   "APIReferenceURL" : "https://reference.aspose.com/slides/java/",
   "FreeAppsURL" : "https://products.aspose.app/slides",
   "ForumsURL" : "https://forum.aspose.com/c/slides/11",
-  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-slides</artifactId>\n<version>26.11</version>\n</dependency>",
+  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-slides</artifactId>\n<version>26.12</version>\n</dependency>",
   "urlPrefix" : "slides",
   "license":"https://purchase.aspose.com/temporary-license/",
   "pricing": "https://purchase.aspose.com/pricing/slides/family/"
@@ -1234,7 +1234,7 @@
   "APIReferenceURL" : "https://reference.aspose.com/email/java/",
   "FreeAppsURL" : "https://products.aspose.app/email",
   "ForumsURL" : "https://forum.aspose.com/c/email/12",
-  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-email</artifactId>\n<version>26.10</version>\n</dependency>",
+  "InstallCommand" : "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-email</artifactId>\n<version>26.11</version>\n</dependency>",
   "urlPrefix" : "email",
   "license":"https://purchase.aspose.com/temporary-license/",
   "pricing": "https://purchase.aspose.com/pricing/email/family/"
@@ -2868,6 +2868,23 @@
   "FreeAppsURL": "https://products.aspose.app/css",
   "ForumsURL": "https://forum.aspose.com/c/css/55",
   "InstallCommand": "dotnet add package Aspose.CSS",
+  "urlPrefix": "css",
+  "license": "https://purchase.aspose.com/temporary-license/",
+  "pricing": "https://purchase.aspose.com/pricing/css/family/"
+},
+{
+  "ProductName": "Aspose.CSS for Java",
+  "Category": "Aspose.CSS Product Family",
+  "ProgrammingLanguage": "Java",
+  "ProductURL": "https://products.aspose.com/css/java/",
+  "DownloadURL": "https://releases.aspose.com/css/java/",
+  "ExternalDownloadURL": "",
+  "DocumentationURL": "https://docs.aspose.com/css/java/",
+  "BlogsURL": "",
+  "APIReferenceURL": "https://reference.aspose.com/css/java/",
+  "FreeAppsURL": "https://products.aspose.app/css",
+  "ForumsURL": "https://forum.aspose.com/c/css/55",
+  "InstallCommand": "<repository>\n  <id>AsposeJavaAPI</id>\n  <name>Aspose Java API</name>\n  <url>https://repository.aspose.com/repo/</url>\n</repository>\n<dependency>\n<groupId>com.aspose</groupId>\n<artifactId>aspose-css</artifactId>\n<version>26.12.1</version>\n</dependency>",
   "urlPrefix": "css",
   "license": "https://purchase.aspose.com/temporary-license/",
   "pricing": "https://purchase.aspose.com/pricing/css/family/"
