@@ -34,10 +34,10 @@
     "urlPrefix": "page",
     "product": "Aspose.Page for .NET",
     "platform": ".NET",
-    "repository": null,
+    "repository": "aspose-page/agentic-net-examples",
     "branch": "main",
-    "status": "not_found",
-    "last_verified": "2026-08-28"
+    "status": "verified",
+    "last_verified": "2026-12-19"
   },
   {
     "brand": "aspose.com",
@@ -234,10 +234,10 @@
     "urlPrefix": "pub",
     "product": "Aspose.PUB for .NET",
     "platform": ".NET",
-    "repository": null,
+    "repository": "aspose-pub/agentic-net-examples",
     "branch": "main",
-    "status": "not_found",
-    "last_verified": "2026-08-28"
+    "status": "verified",
+    "last_verified": "2026-12-19"
   },
   {
     "brand": "aspose.com",
