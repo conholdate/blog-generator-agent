@@ -164,6 +164,23 @@ def align(src: list[dict], tgt: list[dict]) -> dict[str, int]:
     return out
 
 
+def reorder_sections(texts: list[str], src_after: list[dict], where: dict[str, int]) -> tuple[list[str], bool]:
+    """Put the target sections that match a source section into the source's new
+    order. They swap among the slots they already occupy; unmatched target sections
+    stay where they are. Each slot keeps its own surrounding blank lines, so a section
+    moved off the end of the file still gets separated from the next one."""
+    slots = sorted(where[s["key"]] for s in src_after if s["key"] in where)
+    order = [where[s["key"]] for s in src_after if s["key"] in where]
+    if order == slots:
+        return texts, False
+    out = list(texts)
+    for slot, i in zip(slots, order):
+        lead = re.match(r"^\n*", texts[slot]).group(0)
+        trail = re.search(r"\n*$", texts[slot]).group(0)
+        out[slot] = lead + texts[i].strip("\n") + trail
+    return out, True
+
+
 def norm(t: str) -> str:
     return "\n".join(l.rstrip() for l in t.strip().split("\n"))
 
@@ -469,8 +486,13 @@ def run(job: dict, repo: Repo, dry_out: str | None = None) -> dict:
     sb, sa, st = sections(body_b), sections(body_a), sections(body_t)
     warnings: list[str] = []
 
-    if [s["key"] for s in sb] != [s["key"] for s in sa]:
-        raise RuntimeError("The source commit added, removed or reordered sections - replicate that by hand.")
+    keys_b, keys_a = [s["key"] for s in sb], [s["key"] for s in sa]
+    reordered = keys_b != keys_a
+    # A pure reorder (same sections, new order) is replicated by moving the target's
+    # sections; matched by anchor, so it works across languages. Sections without an
+    # anchor get positional keys, so moving one shows up as add/remove and is refused.
+    if reordered and (sorted(keys_b) != sorted(keys_a) or len(set(keys_a)) != len(keys_a)):
+        raise RuntimeError("The source commit added or removed sections - replicate that by hand.")
     where = align(sa, st)
     ctx = {"source_lang": job["sourceLang"], "target_lang": job["targetLang"],
            "source_name": LANG_NAMES.get(job["sourceLang"], job["sourceLang"]),
@@ -479,7 +501,8 @@ def run(job: dict, repo: Repo, dry_out: str | None = None) -> dict:
            "source_prefix": "" if job["sourceLang"] == "en" else job["sourceLang"] + "/",
            "target_prefix": "" if job["targetLang"] == "en" else job["targetLang"] + "/"}
 
-    changed = [(b, a) for b, a in zip(sb, sa) if norm(b["text"]) != norm(a["text"])]
+    by_key_b = {s["key"]: s for s in sb}
+    changed = [(by_key_b[a["key"]], a) for a in sa if norm(by_key_b[a["key"]]["text"]) != norm(a["text"])]
     todo, skipped = [], []
     for b, a in changed:
         kind = section_kind(b["text"], a["text"])
@@ -509,6 +532,13 @@ def run(job: dict, repo: Repo, dry_out: str | None = None) -> dict:
         trail = re.search(r"\n*$", st[i]["text"]).group(0)
         new_sections[i] = lead + out + trail
         done.append(label)
+
+    if reordered:
+        new_sections, moved = reorder_sections(new_sections, sa, where)
+        if moved:
+            done.append("Section order")
+        elif sum(s["key"] in where for s in sa if not s["key"].startswith("_")) < 2:
+            warnings.append("The source reordered sections but the target's sections could not be matched - order left as is.")
 
     new_fm = fm_t
     if want["tags"]:
