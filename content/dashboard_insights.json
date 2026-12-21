@@ -199,7 +199,7 @@
         "ga4": {
           "postCount": 34,
           "priorSessions": 229,
-          "sessions": 159
+          "sessions": 160
         },
         "gscOpportunities": []
       },
@@ -465,7 +465,7 @@
         "ga4": {
           "postCount": 28,
           "priorSessions": 155,
-          "sessions": 178
+          "sessions": 179
         },
         "gscOpportunities": [
           {
@@ -784,7 +784,7 @@
         "ga4": {
           "postCount": 9,
           "priorSessions": 18,
-          "sessions": 16
+          "sessions": 17
         },
         "gscOpportunities": [
           {
@@ -1142,9 +1142,9 @@
       },
       "aspose.cloud|Aspose.Words|Go": {
         "ga4": {
-          "postCount": 8,
+          "postCount": 9,
           "priorSessions": 16,
-          "sessions": 23
+          "sessions": 24
         },
         "gscOpportunities": []
       },
@@ -1183,9 +1183,9 @@
       },
       "aspose.cloud|Aspose.Words|Python": {
         "ga4": {
-          "postCount": 30,
+          "postCount": 31,
           "priorSessions": 79,
-          "sessions": 86
+          "sessions": 87
         },
         "gscOpportunities": [
           {
@@ -1289,9 +1289,9 @@
       },
       "aspose.cloud|total|general": {
         "ga4": {
-          "postCount": 67,
+          "postCount": 68,
           "priorSessions": 105,
-          "sessions": 101
+          "sessions": 102
         },
         "gscOpportunities": []
       }
@@ -1299,11 +1299,11 @@
     "channels": {
       "Direct": {
         "priorSessions": 1957,
-        "sessions": 3166
+        "sessions": 3192
       },
       "Organic Search": {
         "priorSessions": 105,
-        "sessions": 101
+        "sessions": 104
       },
       "Organic Social": {
         "priorSessions": 7,
@@ -1315,7 +1315,7 @@
       },
       "Unassigned": {
         "priorSessions": 100,
-        "sessions": 150
+        "sessions": 151
       }
     },
     "ctrAnomalies": [
@@ -2127,8 +2127,8 @@
     "gscRawPriorClicks": 2445,
     "gscRawPriorImpressions": 188835,
     "organicPriorSessions": 1568,
-    "organicSessions": 1309,
-    "refreshedAt": "2026-12-21T09:36:27.880979+00:00",
+    "organicSessions": 1312,
+    "refreshedAt": "2026-12-21T12:40:14.046650+00:00",
     "risingQueries": [
       {
         "growthPercent": 14400.0,
@@ -3167,7 +3167,7 @@
         "ga4": {
           "postCount": 49,
           "priorSessions": 117,
-          "sessions": 391
+          "sessions": 392
         },
         "gscOpportunities": [
           {
@@ -3190,9 +3190,9 @@
       },
       "aspose.com|Aspose.3D|Java": {
         "ga4": {
-          "postCount": 24,
+          "postCount": 23,
           "priorSessions": 71,
-          "sessions": 205
+          "sessions": 200
         },
         "gscOpportunities": []
       },
@@ -3200,7 +3200,7 @@
         "ga4": {
           "postCount": 27,
           "priorSessions": 343,
-          "sessions": 499
+          "sessions": 500
         },
         "gscOpportunities": [
           {
@@ -3384,17 +3384,17 @@
       },
       "aspose.com|Aspose.BarCode|JasperReports": {
         "ga4": {
-          "postCount": 10,
+          "postCount": 9,
           "priorSessions": 10,
-          "sessions": 60
+          "sessions": 55
         },
         "gscOpportunities": []
       },
       "aspose.com|Aspose.BarCode|Java": {
         "ga4": {
-          "postCount": 36,
+          "postCount": 35,
           "priorSessions": 99,
-          "sessions": 306
+          "sessions": 301
         },
         "gscOpportunities": []
       },
@@ -3581,7 +3581,7 @@
         "ga4": {
           "postCount": 31,
           "priorSessions": 81,
-          "sessions": 386
+          "sessions": 387
         },
         "gscOpportunities": []
       },
@@ -3595,9 +3595,9 @@
       },
       "aspose.com|Aspose.CAD|Python": {
         "ga4": {
-          "postCount": 23,
-          "priorSessions": 220,
-          "sessions": 429
+          "postCount": 22,
+          "priorSessions": 215,
+          "sessions": 425
         },
         "gscOpportunities": [
           {
@@ -3646,7 +3646,7 @@
         "ga4": {
           "postCount": 181,
           "priorSessions": 527,
-          "sessions": 1462
+          "sessions": 1472
         },
         "gscOpportunities": [
           {
@@ -3701,9 +3701,9 @@
       },
       "aspose.com|Aspose.Cells|Java": {
         "ga4": {
-          "postCount": 120,
+          "postCount": 119,
           "priorSessions": 324,
-          "sessions": 885
+          "sessions": 880
         },
         "gscOpportunities": []
       },
@@ -3744,7 +3744,7 @@
         "ga4": {
           "postCount": 70,
           "priorSessions": 456,
-          "sessions": 912
+          "sessions": 918
         },
         "gscOpportunities": [
           {
@@ -3809,7 +3809,7 @@
         "ga4": {
           "postCount": 23,
           "priorSessions": 428,
-          "sessions": 348
+          "sessions": 343
         },
         "gscOpportunities": [
           {
@@ -3883,7 +3883,7 @@
         "ga4": {
           "postCount": 32,
           "priorSessions": 142,
-          "sessions": 316
+          "sessions": 311
         },
         "gscOpportunities": []
       },
@@ -3899,7 +3899,7 @@
         "ga4": {
           "postCount": 36,
           "priorSessions": 707,
-          "sessions": 855
+          "sessions": 861
         },
         "gscOpportunities": [
           {
@@ -4132,7 +4132,7 @@
         "ga4": {
           "postCount": 22,
           "priorSessions": 117,
-          "sessions": 260
+          "sessions": 256
         },
         "gscOpportunities": [
           {
@@ -4149,7 +4149,7 @@
         "ga4": {
           "postCount": 11,
           "priorSessions": 1561,
-          "sessions": 715
+          "sessions": 716
         },
         "gscOpportunities": [
           {
@@ -4647,15 +4647,15 @@
         "ga4": {
           "postCount": 2,
           "priorSessions": 0,
-          "sessions": 10
+          "sessions": 15
         },
         "gscOpportunities": []
       },
       "aspose.com|Aspose.Email|C++": {
         "ga4": {
-          "postCount": 1,
-          "priorSessions": 0,
-          "sessions": 10
+          "postCount": 2,
+          "priorSessions": 5,
+          "sessions": 15
         },
         "gscOpportunities": []
       },
@@ -4663,7 +4663,7 @@
         "ga4": {
           "postCount": 47,
           "priorSessions": 124,
-          "sessions": 330
+          "sessions": 336
         },
         "gscOpportunities": []
       },
@@ -4704,7 +4704,7 @@
         "ga4": {
           "postCount": 17,
           "priorSessions": 351,
-          "sessions": 663
+          "sessions": 669
         },
         "gscOpportunities": [
           {
@@ -4963,7 +4963,7 @@
         "ga4": {
           "postCount": 28,
           "priorSessions": 196,
-          "sessions": 290
+          "sessions": 291
         },
         "gscOpportunities": []
       },
@@ -4971,7 +4971,7 @@
         "ga4": {
           "postCount": 13,
           "priorSessions": 1436,
-          "sessions": 902
+          "sessions": 904
         },
         "gscOpportunities": [
           {
@@ -5146,9 +5146,9 @@
       },
       "aspose.com|Aspose.HTML|.NET": {
         "ga4": {
-          "postCount": 41,
-          "priorSessions": 153,
-          "sessions": 340
+          "postCount": 42,
+          "priorSessions": 162,
+          "sessions": 345
         },
         "gscOpportunities": [
           {
@@ -5253,9 +5253,9 @@
       },
       "aspose.com|Aspose.Imaging|.NET": {
         "ga4": {
-          "postCount": 55,
+          "postCount": 56,
           "priorSessions": 204,
-          "sessions": 480
+          "sessions": 491
         },
         "gscOpportunities": [
           {
@@ -5361,7 +5361,7 @@
         "ga4": {
           "postCount": 6,
           "priorSessions": 55,
-          "sessions": 65
+          "sessions": 66
         },
         "gscOpportunities": [
           {
@@ -5755,7 +5755,7 @@
         "ga4": {
           "postCount": 33,
           "priorSessions": 163,
-          "sessions": 345
+          "sessions": 346
         },
         "gscOpportunities": [
           {
@@ -5780,7 +5780,7 @@
         "ga4": {
           "postCount": 26,
           "priorSessions": 81,
-          "sessions": 291
+          "sessions": 286
         },
         "gscOpportunities": [
           {
@@ -5813,7 +5813,7 @@
         "ga4": {
           "postCount": 2,
           "priorSessions": 9,
-          "sessions": 35
+          "sessions": 30
         },
         "gscOpportunities": []
       },
@@ -5837,7 +5837,7 @@
         "ga4": {
           "postCount": 12,
           "priorSessions": 71,
-          "sessions": 165
+          "sessions": 161
         },
         "gscOpportunities": [
           {
@@ -5943,7 +5943,7 @@
         "ga4": {
           "postCount": 11,
           "priorSessions": 111,
-          "sessions": 141
+          "sessions": 121
         },
         "gscOpportunities": [
           {
@@ -5990,9 +5990,9 @@
       },
       "aspose.com|Aspose.PDF|.NET": {
         "ga4": {
-          "postCount": 139,
-          "priorSessions": 480,
-          "sessions": 1251
+          "postCount": 140,
+          "priorSessions": 489,
+          "sessions": 1258
         },
         "gscOpportunities": [
           {
@@ -6208,8 +6208,8 @@
       },
       "aspose.com|Aspose.PDF|Java": {
         "ga4": {
-          "postCount": 88,
-          "priorSessions": 256,
+          "postCount": 89,
+          "priorSessions": 261,
           "sessions": 690
         },
         "gscOpportunities": [
@@ -6259,7 +6259,7 @@
         "ga4": {
           "postCount": 38,
           "priorSessions": 526,
-          "sessions": 507
+          "sessions": 504
         },
         "gscOpportunities": [
           {
@@ -6322,9 +6322,9 @@
       },
       "aspose.com|Aspose.PDF|general": {
         "ga4": {
-          "postCount": 22,
+          "postCount": 21,
           "priorSessions": 247,
-          "sessions": 332
+          "sessions": 328
         },
         "gscOpportunities": [
           {
@@ -6398,7 +6398,7 @@
         "ga4": {
           "postCount": 17,
           "priorSessions": 38,
-          "sessions": 236
+          "sessions": 237
         },
         "gscOpportunities": []
       },
@@ -6406,7 +6406,7 @@
         "ga4": {
           "postCount": 28,
           "priorSessions": 242,
-          "sessions": 342
+          "sessions": 337
         },
         "gscOpportunities": [
           {
@@ -6504,7 +6504,7 @@
         "ga4": {
           "postCount": 14,
           "priorSessions": 200,
-          "sessions": 262
+          "sessions": 257
         },
         "gscOpportunities": [
           {
@@ -6822,7 +6822,7 @@
         "ga4": {
           "postCount": 28,
           "priorSessions": 85,
-          "sessions": 241
+          "sessions": 246
         },
         "gscOpportunities": [
           {
@@ -6855,7 +6855,7 @@
         "ga4": {
           "postCount": 22,
           "priorSessions": 137,
-          "sessions": 241
+          "sessions": 242
         },
         "gscOpportunities": [
           {
@@ -7008,7 +7008,7 @@
         "ga4": {
           "postCount": 74,
           "priorSessions": 237,
-          "sessions": 525
+          "sessions": 520
         },
         "gscOpportunities": [
           {
@@ -7063,9 +7063,9 @@
       },
       "aspose.com|Aspose.Slides|Java": {
         "ga4": {
-          "postCount": 85,
+          "postCount": 84,
           "priorSessions": 198,
-          "sessions": 760
+          "sessions": 766
         },
         "gscOpportunities": []
       },
@@ -7259,7 +7259,7 @@
         "ga4": {
           "postCount": 25,
           "priorSessions": 66,
-          "sessions": 212
+          "sessions": 207
         },
         "gscOpportunities": []
       },
@@ -7275,7 +7275,7 @@
         "ga4": {
           "postCount": 16,
           "priorSessions": 144,
-          "sessions": 303
+          "sessions": 299
         },
         "gscOpportunities": [
           {
@@ -7300,7 +7300,7 @@
         "ga4": {
           "postCount": 14,
           "priorSessions": 234,
-          "sessions": 222
+          "sessions": 223
         },
         "gscOpportunities": [
           {
@@ -7341,7 +7341,7 @@
         "ga4": {
           "postCount": 8,
           "priorSessions": 29,
-          "sessions": 65
+          "sessions": 60
         },
         "gscOpportunities": [
           {
@@ -7358,7 +7358,7 @@
         "ga4": {
           "postCount": 13,
           "priorSessions": 88,
-          "sessions": 125
+          "sessions": 131
         },
         "gscOpportunities": [
           {
@@ -7439,7 +7439,7 @@
         "ga4": {
           "postCount": 60,
           "priorSessions": 115,
-          "sessions": 415
+          "sessions": 416
         },
         "gscOpportunities": [
           {
@@ -7503,9 +7503,9 @@
       },
       "aspose.com|Aspose.Total|Reporting Services": {
         "ga4": {
-          "postCount": 8,
-          "priorSessions": 5,
-          "sessions": 45
+          "postCount": 7,
+          "priorSessions": 0,
+          "sessions": 40
         },
         "gscOpportunities": []
       },
@@ -7521,7 +7521,7 @@
         "ga4": {
           "postCount": 125,
           "priorSessions": 473,
-          "sessions": 1008
+          "sessions": 1013
         },
         "gscOpportunities": [
           {
@@ -7594,7 +7594,7 @@
         "ga4": {
           "postCount": 112,
           "priorSessions": 367,
-          "sessions": 1057
+          "sessions": 1064
         },
         "gscOpportunities": [
           {
@@ -7619,7 +7619,7 @@
         "ga4": {
           "postCount": 17,
           "priorSessions": 33,
-          "sessions": 180
+          "sessions": 181
         },
         "gscOpportunities": [
           {
@@ -7644,7 +7644,7 @@
         "ga4": {
           "postCount": 90,
           "priorSessions": 456,
-          "sessions": 783
+          "sessions": 778
         },
         "gscOpportunities": []
       },
@@ -7668,7 +7668,7 @@
         "ga4": {
           "postCount": 58,
           "priorSessions": 371,
-          "sessions": 856
+          "sessions": 858
         },
         "gscOpportunities": [
           {
@@ -7733,7 +7733,7 @@
         "ga4": {
           "postCount": 106,
           "priorSessions": 625,
-          "sessions": 1062
+          "sessions": 1072
         },
         "gscOpportunities": [
           {
@@ -7806,7 +7806,7 @@
         "ga4": {
           "postCount": 20,
           "priorSessions": 96,
-          "sessions": 165
+          "sessions": 160
         },
         "gscOpportunities": [
           {
@@ -7872,7 +7872,7 @@
         "ga4": {
           "postCount": 26,
           "priorSessions": 490,
-          "sessions": 724
+          "sessions": 725
         },
         "gscOpportunities": [
           {
@@ -8281,7 +8281,7 @@
       },
       "Direct": {
         "priorSessions": 16199,
-        "sessions": 14242
+        "sessions": 14557
       },
       "Email": {
         "priorSessions": 1,
@@ -8289,7 +8289,7 @@
       },
       "Organic Search": {
         "priorSessions": 3425,
-        "sessions": 2605
+        "sessions": 2689
       },
       "Organic Social": {
         "priorSessions": 12,
@@ -8297,15 +8297,15 @@
       },
       "Paid Search": {
         "priorSessions": 4,
-        "sessions": 5
+        "sessions": 6
       },
       "Referral": {
         "priorSessions": 228,
-        "sessions": 179
+        "sessions": 186
       },
       "Unassigned": {
         "priorSessions": 3181,
-        "sessions": 3246
+        "sessions": 3302
       }
     },
     "ctrAnomalies": [
@@ -8762,16 +8762,16 @@
     ],
     "decliningPosts": [
       {
-        "changePercent": -58.3,
+        "changePercent": -58.2,
         "priorSessions": 1424,
-        "sessions": 594,
+        "sessions": 595,
         "title": "Free Online Ruler - A Digital Solution for Accurate Measurements",
         "url": "https://blog.aspose.com/drawing/online-ruler-cm-scale/"
       },
       {
-        "changePercent": -32.7,
+        "changePercent": -33.5,
         "priorSessions": 1071,
-        "sessions": 721,
+        "sessions": 712,
         "title": "Convert KML to SHP Online - Free Converter",
         "url": "https://blog.aspose.com/gis/convert-kml-to-shp-online/"
       },
@@ -8944,6 +8944,13 @@
         "url": "https://blog.aspose.com/aspose.blog/"
       },
       {
+        "changePercent": -53.7,
+        "priorSessions": 54,
+        "sessions": 25,
+        "title": "Convert Publisher to Excel",
+        "url": "https://blog.aspose.com/pub/convert-publisher-to-excel/"
+      },
+      {
         "changePercent": -84.4,
         "priorSessions": 32,
         "sessions": 5,
@@ -8977,13 +8984,6 @@
         "sessions": 10,
         "title": "Arabic OCR Online: Unleash the Best Arabic OCR Free Tool",
         "url": "https://blog.aspose.com/ocr/best-arabic-ocr-online-free/"
-      },
-      {
-        "changePercent": -44.4,
-        "priorSessions": 54,
-        "sessions": 30,
-        "title": "Convert Publisher to Excel",
-        "url": "https://blog.aspose.com/pub/convert-publisher-to-excel/"
       },
       {
         "changePercent": -68.8,
@@ -9117,8 +9117,8 @@
     "gscRawPriorClicks": 74066,
     "gscRawPriorImpressions": 4091441,
     "organicPriorSessions": 59324,
-    "organicSessions": 46630,
-    "refreshedAt": "2026-12-21T09:36:54.446099+00:00",
+    "organicSessions": 46666,
+    "refreshedAt": "2026-12-21T12:40:37.327087+00:00",
     "risingQueries": [
       {
         "growthPercent": 37028.6,
@@ -10141,7 +10141,7 @@
     "gscRawPriorImpressions": 316,
     "organicPriorSessions": 3,
     "organicSessions": 7,
-    "refreshedAt": "2026-12-21T09:37:00.121039+00:00",
+    "refreshedAt": "2026-12-21T12:40:47.877952+00:00",
     "risingQueries": [],
     "socialTraffic": {
       "campaign": "blogcaster",
@@ -10383,7 +10383,7 @@
         "ga4": {
           "postCount": 221,
           "priorSessions": 720,
-          "sessions": 1371
+          "sessions": 1372
         },
         "gscOpportunities": [
           {
@@ -10528,7 +10528,7 @@
         "ga4": {
           "postCount": 104,
           "priorSessions": 1525,
-          "sessions": 1556
+          "sessions": 1557
         },
         "gscOpportunities": [
           {
@@ -11405,7 +11405,7 @@
       },
       "Direct": {
         "priorSessions": 719,
-        "sessions": 700
+        "sessions": 719
       },
       "Display": {
         "priorSessions": 2,
@@ -11413,7 +11413,7 @@
       },
       "Organic Search": {
         "priorSessions": 507,
-        "sessions": 289
+        "sessions": 297
       },
       "Organic Social": {
         "priorSessions": 7,
@@ -11425,7 +11425,7 @@
       },
       "Unassigned": {
         "priorSessions": 40,
-        "sessions": 22
+        "sessions": 25
       }
     },
     "ctrAnomalies": [
@@ -12237,8 +12237,8 @@
     "gscRawPriorClicks": 6067,
     "gscRawPriorImpressions": 369817,
     "organicPriorSessions": 7787,
-    "organicSessions": 6746,
-    "refreshedAt": "2026-12-21T09:37:11.891758+00:00",
+    "organicSessions": 6753,
+    "refreshedAt": "2026-12-21T12:40:58.943117+00:00",
     "risingQueries": [
       {
         "growthPercent": 4900.0,
@@ -14026,7 +14026,7 @@
         "ga4": {
           "postCount": 22,
           "priorSessions": 55,
-          "sessions": 118
+          "sessions": 119
         },
         "gscOpportunities": [
           {
@@ -14157,7 +14157,7 @@
         "ga4": {
           "postCount": 11,
           "priorSessions": 40,
-          "sessions": 62
+          "sessions": 63
         },
         "gscOpportunities": []
       },
@@ -14306,11 +14306,11 @@
       },
       "Direct": {
         "priorSessions": 5938,
-        "sessions": 1312
+        "sessions": 1338
       },
       "Organic Search": {
         "priorSessions": 134,
-        "sessions": 64
+        "sessions": 68
       },
       "Organic Social": {
         "priorSessions": 8,
@@ -14322,7 +14322,7 @@
       },
       "Unassigned": {
         "priorSessions": 79,
-        "sessions": 48
+        "sessions": 49
       }
     },
     "ctrAnomalies": [
@@ -15026,8 +15026,8 @@
     "gscRawPriorClicks": 2020,
     "gscRawPriorImpressions": 265552,
     "organicPriorSessions": 1424,
-    "organicSessions": 1574,
-    "refreshedAt": "2026-12-21T09:36:15.992315+00:00",
+    "organicSessions": 1578,
+    "refreshedAt": "2026-12-21T12:39:57.194096+00:00",
     "risingQueries": [
       {
         "growthPercent": 5400.0,
