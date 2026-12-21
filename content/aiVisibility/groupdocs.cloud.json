@@ -447,5 +447,96 @@
     "citedUrl": null,
     "position": null,
     "otherDomains": []
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:35.579943+00:00",
+    "query": "zip to jpg",
+    "page": "https://blog.groupdocs.cloud/conversion/zip-to-jpg-online/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:35.579943+00:00",
+    "query": "split documents",
+    "page": "https://blog.groupdocs.cloud/merger/split-pdf-documents-using-rest-api-in-node-js/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:35.579943+00:00",
+    "query": "rar to pdf",
+    "page": "https://blog.groupdocs.cloud/conversion/convert-zip-or-rar-to-pdf-using-a-file-converter/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:35.579943+00:00",
+    "query": "xml to pdf conversion sdk",
+    "page": "https://blog.groupdocs.cloud/conversion/convert-xml-to-pdf-file-in-java-using-rest-api/",
+    "hasOverview": true,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": [
+      "apryse.com",
+      "www.youtube.com",
+      "www.coolutils.com",
+      "stackoverflow.com",
+      "www.nutrient.io",
+      "www.pdf-tools.com"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:35.579943+00:00",
+    "query": "pptx merger",
+    "page": "https://blog.groupdocs.cloud/merger/merge-powerpoint-pptpptx-files-online-using-rest-api-in-csharp/",
+    "hasOverview": true,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": [
+      "products.conholdate.app",
+      "www.okdosoft.com",
+      "www.justanswer.com",
+      "www.youtube.com",
+      "slidesgo.com",
+      "slidemodel.com",
+      "blog.aspose.com",
+      "reference.groupdocs.com"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:35.579943+00:00",
+    "query": "pdf annotation in php",
+    "page": "https://blog.groupdocs.cloud/annotation/annotate-pdf-documents-using-rest-api-in-php/",
+    "hasOverview": true,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": [
+      "tcpdf.org",
+      "manuals.setasign.com",
+      "demos.setasign.com",
+      "www.cs.ub.bw",
+      "phpmanual.web.fc2.com",
+      "www.youtube.com",
+      "bio.mq.edu.au",
+      "stackoverflow.com"
+    ]
   }
 ]

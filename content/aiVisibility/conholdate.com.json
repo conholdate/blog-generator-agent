@@ -417,5 +417,77 @@
     "citedUrl": null,
     "position": null,
     "otherDomains": []
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:28.200431+00:00",
+    "query": "zip to jpg converter",
+    "page": "https://blog.conholdate.com/total/convert-zip-to-jpg-online/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:28.200431+00:00",
+    "query": "latex viewer",
+    "page": "https://blog.conholdate.com/total/online-latex-viewer/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:28.200431+00:00",
+    "query": "c# sign pdf",
+    "page": "https://blog.conholdate.com/total/digitally-sign-pdf-with-qr-code-in-csharp/",
+    "hasOverview": true,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": [
+      "learn.microsoft.com",
+      "www.c-sharpcorner.com",
+      "www.textcontrol.com",
+      "resources.signnow.com",
+      "www.youtube.com"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:28.200431+00:00",
+    "query": "pdf to base64",
+    "page": "https://blog.conholdate.com/total/convert-pdf-to-base64-online/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:28.200431+00:00",
+    "query": "visio viewer online",
+    "page": "https://blog.conholdate.com/total/online-visio-viewer/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19T14:51:28.200431+00:00",
+    "query": "glb to fbx",
+    "page": "https://blog.conholdate.com/total/convert-glb-to-fbx-online/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
   }
 ]
