@@ -355,7 +355,8 @@ def extract(text: str) -> str | None:
     if not m:
         return None
     # The model sometimes echoes the input's wrapper lines - drop them.
-    junk = re.compile(r"^\s*(<<<|>>>|<<<SECTION|SECTION>>>|</?[A-Za-z]*|\[/?[A-Z][A-Z ]*\])\s*$")
+    # Includes broken markers like ">>" or "SECTION>>" (a lone ">" is a real blockquote line).
+    junk = re.compile(r"^\s*(<{2,}|>{2,}|<*SECTION>*|</?[A-Za-z]*|\[/?[A-Z][A-Z ]*\])\s*$")
     lines = [l for l in m.group(1).split("\n") if not junk.match(l) or not l.strip()]
     return "\n".join(lines).strip("\n")
 

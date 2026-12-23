@@ -232,7 +232,7 @@ def build_post_context(fm: FrontmatterBlock, sections: list[Section], lines: lis
 
 _KIND_RE = re.compile(r'KIND:\s*(DETERMINISTIC|GENERATIVE|REJECT)', re.IGNORECASE)
 _OP_RE = re.compile(
-    r'OPERATION:\s*(remove_section|rename_heading|replace_text|add_tag|remove_tag|set_field|rewrite_section|NONE)',
+    r'OPERATION:\s*(add_section|remove_section|rename_heading|replace_text|add_tag|remove_tag|set_field|rewrite_section|NONE)',
     re.IGNORECASE,
 )
 _SECTION_IDX_RE = re.compile(r'SECTION_INDEX:\s*(\d+|NONE)', re.IGNORECASE)
@@ -240,6 +240,7 @@ _FIELD_RE = re.compile(r'FIELD_NAME:\s*(.+)', re.IGNORECASE)
 _OLD_TEXT_RE = re.compile(r'OLD_TEXT:\s*(.+)', re.IGNORECASE)
 _NEW_TEXT_RE = re.compile(r'NEW_TEXT:\s*(.+)', re.IGNORECASE)
 _REASON_RE = re.compile(r'REASON:\s*(.+)', re.IGNORECASE)
+_POSITION_RE = re.compile(r'POSITION:\s*(AFTER|BEFORE)', re.IGNORECASE)
 
 
 def _build_classify_prompt(instruction: str, sections: list[Section], fm_fields: list[str]) -> str:
@@ -256,13 +257,14 @@ Sections (reference ONLY by the bracketed index, never by typing out the heading
 Frontmatter fields: {field_list}
 
 Operations:
+- add_section: add ONE new section (heading + content) to the post. SECTION_INDEX is the existing section it goes next to, and POSITION says whether it goes AFTER that section (default) or BEFORE it; if the instruction names no place, pick the section whose topic it most naturally follows (for a general section like FAQs, put it BEFORE the conclusion). If the instruction gives the exact new heading, put it in NEW_TEXT, otherwise NEW_TEXT: NONE. Always KIND: GENERATIVE - the system writes the content itself.
 - remove_section: delete a named section entirely. Needs SECTION_INDEX.
 - rename_heading: change only a section's heading title. Needs SECTION_INDEX. If the instruction gives (or clearly implies) the exact new title, also give NEW_TEXT and set KIND: DETERMINISTIC. If the instruction asks to reword/rewrite/improve/change the heading WITHOUT giving exact new wording, set NEW_TEXT: NONE and KIND: GENERATIVE - the system will generate an appropriate new heading itself. Do NOT reject just because exact wording is missing.
 - replace_text: replace one EXACT quoted/specific piece of text with another, anywhere in the body. Needs OLD_TEXT and NEW_TEXT. Only use this when the instruction gives or clearly implies an exact string, not a vague description.
 - add_tag / remove_tag: add or remove one tag from frontmatter tags. Needs NEW_TEXT (the tag).
 - set_field: change ONE frontmatter field to an exact new value (short scalar values only - not the body, not a multi-line field). Needs FIELD_NAME and NEW_TEXT.
 - rewrite_section: reword/shorten/expand/improve ONE section's content (not its heading). Also use it for an edit to a single item INSIDE one section - e.g. removing, adding or rewording one question in an FAQ section, one list item, or one paragraph - since that item is not a section of its own; set KIND: GENERATIVE with the SECTION_INDEX of the section that contains it. Do NOT reject those just because the item has no heading of its own. Needs SECTION_INDEX. If the instruction targets a frontmatter field's wording (e.g. "make the description catchier"), use FIELD_NAME instead of SECTION_INDEX.
-- REJECT: use OPERATION: NONE. Use this whenever the instruction touches more than one section/field, asks for something structural like reordering sections, is too vague to map to exactly one target, or names a section/field that doesn't appear in the lists above.
+- REJECT: use OPERATION: NONE. Use this whenever the instruction touches more than one section/field, asks for something structural like reordering or merging sections, asks to add more than one new section at once, is too vague to map to exactly one target, or names a section/field that doesn't appear in the lists above.
 
 When REJECTing, your REASON must end with ONE concrete example instruction that WOULD be accepted instead - naming an exact heading or field from the lists above, not a placeholder. If the instruction named several targets, pick just the first one for the example (e.g. an instruction spanning three headings: "Try instead: apply this to one heading at a time, e.g. \\"Convert the heading '<exact heading from the list>' to title case.\\""). This is guidance text shown directly to the human who wrote the instruction, not something the system parses - it must be a plain, ready-to-paste instruction they could send right back.
 
@@ -270,11 +272,12 @@ Instruction: {instruction}
 
 Respond in EXACTLY this format and nothing else, one line per field, using NONE for anything that doesn't apply:
 KIND: DETERMINISTIC or GENERATIVE or REJECT
-OPERATION: remove_section or rename_heading or replace_text or add_tag or remove_tag or set_field or rewrite_section or NONE
+OPERATION: add_section or remove_section or rename_heading or replace_text or add_tag or remove_tag or set_field or rewrite_section or NONE
 SECTION_INDEX: <integer from the list above, or NONE>
 FIELD_NAME: <one field name from the list above, or NONE>
 OLD_TEXT: <exact text for replace_text, or NONE>
 NEW_TEXT: <replacement text / new heading / new field value / tag name, or NONE>
+POSITION: <AFTER or BEFORE, for add_section only, otherwise NONE>
 REASON: <one sentence explaining the decision; if REJECT, end with the concrete example described above>"""
 
 
@@ -297,7 +300,7 @@ def _parse_classification(text: str) -> dict:
 
     if not kind_m:
         return {"kind": "reject", "operation": None, "section_index": None,
-                "field_name": None, "old_text": None, "new_text": None,
+                "field_name": None, "old_text": None, "new_text": None, "position": None,
                 "reason": "Classifier response could not be parsed."}
 
     idx_val = _clean(idx_m)
@@ -316,6 +319,7 @@ def _parse_classification(text: str) -> dict:
         "old_text": _clean(old_m, none_ok=True) if old_m else None,
         "new_text": _clean(new_m, none_ok=True) if new_m else None,
         "reason": _clean(reason_m, none_ok=False) or "",
+        "position": (lambda m: m.group(1).lower() if m else "after")(_POSITION_RE.search(text)),
     }
 
 
@@ -361,7 +365,7 @@ def _validate_classification(cls: dict, sections: list[Section], fm_fields: list
         return None  # already reject / unparseable - nothing to validate
 
     op = cls["operation"]
-    if op in ("remove_section", "rename_heading", "rewrite_section") or (op is None and cls["section_index"] is not None):
+    if op in ("add_section", "remove_section", "rename_heading", "rewrite_section") or (op is None and cls["section_index"] is not None):
         idx = cls["section_index"]
         if idx is None:
             return f"Operation '{op}' requires a section but none was given."
@@ -375,6 +379,11 @@ def _validate_classification(cls: dict, sections: list[Section], fm_fields: list
             return f"Operation '{op}' requires a frontmatter field name but none was given."
         if field not in fm_fields:
             return f"Frontmatter field '{field}' does not exist (valid fields: {', '.join(fm_fields)})."
+
+    if op == "add_section" and cls.get("position") == "before":
+        target = next((s for s in sections if s.index == cls["section_index"]), None)
+        if target is not None and target.level == 0:
+            return "A new section can't go before the intro - it has to come after it."
 
     if op == "replace_text" and not cls["old_text"]:
         return "replace_text requires OLD_TEXT but none was given."
@@ -669,6 +678,79 @@ async def generate_new_heading(section: Section, instruction: str, post_context:
     return new_heading, usage
 
 
+def _anchor_slug(title: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]+", "-", title).strip("-")
+
+
+async def add_section(lines: list[str], anchor: Section, position: str, instruction: str,
+                      title: Optional[str] = None, post_context: str = "") -> tuple[list[str], int, int, str, dict]:
+    """Writes ONE new section and inserts it right after `anchor` (after its
+    subsections too) or right before it. Same split as the other generative
+    ops: the LLM writes the content, code decides where it lands. The new
+    heading takes the anchor's level (H2 next to the intro), and gets a
+    {#anchor} when the neighbouring heading has one, like the rest of the post.
+    Returns (new_lines, insert_at, inserted_count, heading_text, usage)."""
+    level = anchor.level if anchor.level > 0 else 2
+    insert_at = anchor.line_start if position == "before" else anchor.line_end
+
+    context_block = (
+        f"POST CONTEXT (reference only, to keep the new section on-topic and "
+        f"consistent with the rest of the post's voice/terminology - do NOT copy "
+        f"or repeat this block):\n{post_context}\n\n"
+    ) if post_context else ""
+    title_rule = (f"The heading MUST be exactly: {title}\n" if title else
+                  "Choose a short, specific heading for it.\n")
+    prompt = (
+        "You are adding ONE new section to an existing published-quality blog post. "
+        "Write it per the requested change below. Return the section in exactly this "
+        "shape and nothing else: the first line is 'TITLE: <heading text>' (no '#', no "
+        "quotes), then a blank line, then the section body in markdown. No other headings "
+        "at the same level, no preamble, no explanation, no code fences wrapping the "
+        "whole output, no horizontal rules. Do not invent product features, API names "
+        "or links that are not in the post context or the request.\n"
+        f"{title_rule}\n"
+        f"{context_block}"
+        f"The new section goes {'before' if position == 'before' else 'after'} the "
+        f"section titled: {anchor.heading_text}\n\n"
+        f"REQUESTED CHANGE:\n{instruction}"
+    )
+    result_text, usage = await _complete_with_retry(prompt, temperature=0.4, max_tokens=4000, label="revise-section-add")
+    if result_text is None:
+        raise SectionEditError(f"LLM call failed while writing the new section: {usage.get('error', 'unknown error')}")
+
+    out = result_text.strip("\n").split("\n")
+    first = out[0].strip() if out else ""
+    m = re.match(r"^(?:TITLE:\s*|#{1,6}\s+)(.+)$", first, re.IGNORECASE)
+    if m:
+        generated_title, body = m.group(1), out[1:]
+    else:
+        generated_title, body = None, out
+    heading_text = (title or generated_title or "").strip().strip("`\"'").lstrip("#").strip()
+    heading_text = re.sub(r"\s*\{#[\w-]+\}\s*$", "", heading_text)
+    if not heading_text:
+        raise SectionEditError("LLM did not return a heading for the new section.")
+
+    cleaned = repair_code_fences("\n".join(body))
+    cleaned = clean_ai_generated_markdown(cleaned, verbose=False)
+    cleaned = validate_markdown_links(cleaned, verbose=False)
+    cleaned = strip_snippet_markers(cleaned)
+    cleaned = cleaned.strip("\n")
+    if not cleaned.strip():
+        raise SectionEditError("LLM returned an empty body for the new section.")
+
+    neighbour = _HEADING_LINE_RE.match(lines[anchor.line_start]) if anchor.level > 0 else None
+    neighbour_has_anchor = bool(neighbour and neighbour.group(4))
+    slug = _anchor_slug(heading_text)
+    anchor_suffix = f" {{#{slug}}}" if slug and neighbour_has_anchor else ""
+    block = [f"{'#' * level} {heading_text}{anchor_suffix}", ""] + cleaned.split("\n") + [""]
+    if insert_at > 0 and lines[insert_at - 1].strip():
+        block = [""] + block
+    if insert_at == len(lines) and lines and lines[-1] != "":
+        block = block[:-1]  # file had no trailing newline - don't add one
+    new_lines = lines[:insert_at] + block + lines[insert_at:]
+    return new_lines, insert_at, len(block), heading_text, usage
+
+
 # ─────────────────────────────────────────────────────────────────────────
 # Diffing - a visible flag for the human reviewer (step 5), not a hard
 # gate. Reports how many lines changed OUTSIDE the range the edit claimed
@@ -750,7 +832,18 @@ async def classify_and_apply(raw: str, instruction: str) -> dict:
     post_context = build_post_context(fm, sections, lines)
 
     try:
-        if op == "remove_section":
+        if op == "add_section":
+            position = cls.get("position") or "after"
+            new_lines, insert_at, count, heading_text, call_usage = await add_section(
+                lines, section, position, instruction, cls["new_text"], post_context)
+            for k in ("input_tokens", "output_tokens", "total_tokens"):
+                usage_total[k] = usage_total.get(k, 0) + call_usage.get(k, 0)
+            # Old-document range around the insertion point; the +/-1 absorbs
+            # difflib pairing the inserted blank line with a neighbouring one.
+            protected_start, protected_end = max(0, insert_at - 1), insert_at + count + 1
+            target_desc = (f"new section {heading_text!r} "
+                           f"({position} section [{section.index}] {section.heading_text!r})")
+        elif op == "remove_section":
             new_lines = remove_section(lines, section)
             # The whole removed range is the EXPECTED change (that's the
             # point of the operation) - it must count as "inside the

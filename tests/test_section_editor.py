@@ -539,3 +539,84 @@ def test_classify_and_apply_generative_rewrite_receives_post_context(monkeypatch
 
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))
+
+
+# ─────────────────────────────────────────────────────────────────────────
+# add_section - a new heading + generated body inserted next to one section
+# ─────────────────────────────────────────────────────────────────────────
+
+def _add_section_llm(index, position, new_text, body_reply, captured=None):
+    async def fake_complete(prompt, temperature=0.6, max_tokens=4000, **kwargs):
+        if captured is not None:
+            captured.append(prompt)
+        if "You are routing a single human edit instruction" in prompt:
+            return (
+                f"KIND: GENERATIVE\nOPERATION: add_section\nSECTION_INDEX: {index}\n"
+                f"FIELD_NAME: NONE\nOLD_TEXT: NONE\nNEW_TEXT: {new_text}\nPOSITION: {position}\n"
+                "REASON: add a section"
+            ), {"input_tokens": 5, "output_tokens": 5, "total_tokens": 10}
+        return body_reply, {"input_tokens": 5, "output_tokens": 5, "total_tokens": 10}
+    return fake_complete
+
+
+def _index_of(sections, heading):
+    return next(s.index for s in sections if s.heading_text == heading)
+
+
+def test_add_section_before_named_section_inserts_only_that_block(monkeypatch):
+    import utils.section_editor as se
+    raw, lines, fm, sections = parsed_fixture()
+    faq = _index_of(sections, "FAQs")
+    captured = []
+    monkeypatch.setattr(se.llm_service, "complete", _add_section_llm(
+        faq, "BEFORE", "NONE", "TITLE: Troubleshooting Common Errors\n\nCheck your credentials first.", captured))
+
+    report = asyncio.run(se.classify_and_apply(raw, "add a troubleshooting section before the FAQs"))
+
+    assert report["kind"] == "generative" and report["changed"] is True
+    assert report["lines_changed_outside_section"] == 0
+    out = report["content"]
+    assert "\n\n## Troubleshooting Common Errors\n\nCheck your credentials first.\n\n## FAQs" in out
+    # Removing the inserted block gives back the original document exactly.
+    assert out.replace("## Troubleshooting Common Errors\n\nCheck your credentials first.\n\n", "", 1) == raw
+    # The writer call sees headings as context, never other sections' bodies.
+    assert "thread‑safe" not in captured[-1] and "BarcodeApi" not in captured[-1]
+
+
+def test_add_section_after_last_section_keeps_clean_eof(monkeypatch):
+    import utils.section_editor as se
+    raw, lines, fm, sections = parsed_fixture()
+    last = sections[-1].index
+    monkeypatch.setattr(se.llm_service, "complete", _add_section_llm(
+        last, "AFTER", "NONE", "## Next Steps\n\nTry the other formats."))
+
+    report = asyncio.run(se.classify_and_apply(raw, "add a next steps section at the end"))
+
+    out = report["content"]
+    assert out.rstrip("\n").endswith("## Next Steps\n\nTry the other formats.")
+    assert out.endswith("\n") == raw.endswith("\n")
+    assert out.count("## Next Steps") == 1
+
+
+def test_add_section_uses_exact_title_from_instruction(monkeypatch):
+    import utils.section_editor as se
+    raw, lines, fm, sections = parsed_fixture()
+    conclusion = _index_of(sections, "Conclusion")
+    monkeypatch.setattr(se.llm_service, "complete", _add_section_llm(
+        conclusion, "BEFORE", "Best Practices", "TITLE: Some Other Title\n\nKeep files small."))
+
+    report = asyncio.run(se.classify_and_apply(raw, "add a section 'Best Practices' before the conclusion"))
+
+    assert "## Best Practices\n\nKeep files small.\n\n## Conclusion" in report["content"]
+    assert "Some Other Title" not in report["content"]
+
+
+def test_add_section_before_intro_is_rejected(monkeypatch):
+    import utils.section_editor as se
+    raw, lines, fm, sections = parsed_fixture()
+    assert sections[0].level == 0
+    monkeypatch.setattr(se.llm_service, "complete", _add_section_llm(0, "BEFORE", "NONE", "unused"))
+
+    report = asyncio.run(se.classify_and_apply(raw, "add a section at the very top"))
+
+    assert report["kind"] == "reject" and report["content"] == raw
