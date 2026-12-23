@@ -62,7 +62,7 @@
         "ga4": {
           "postCount": 8,
           "priorSessions": 73,
-          "sessions": 43
+          "sessions": 45
         },
         "gscOpportunities": []
       },
@@ -86,7 +86,7 @@
         "ga4": {
           "postCount": 7,
           "priorSessions": 18,
-          "sessions": 27
+          "sessions": 28
         },
         "gscOpportunities": []
       },
@@ -465,7 +465,7 @@
         "ga4": {
           "postCount": 28,
           "priorSessions": 156,
-          "sessions": 175
+          "sessions": 176
         },
         "gscOpportunities": [
           {
@@ -1211,7 +1211,7 @@
         "ga4": {
           "postCount": 23,
           "priorSessions": 63,
-          "sessions": 65
+          "sessions": 66
         },
         "gscOpportunities": []
       },
@@ -1235,7 +1235,7 @@
         "ga4": {
           "postCount": 24,
           "priorSessions": 38,
-          "sessions": 47
+          "sessions": 48
         },
         "gscOpportunities": []
       },
@@ -1281,9 +1281,9 @@
       },
       "aspose.cloud|total|general": {
         "ga4": {
-          "postCount": 71,
+          "postCount": 76,
           "priorSessions": 99,
-          "sessions": 105
+          "sessions": 110
         },
         "gscOpportunities": []
       }
@@ -1291,11 +1291,11 @@
     "channels": {
       "Direct": {
         "priorSessions": 2062,
-        "sessions": 3290
+        "sessions": 3379
       },
       "Organic Search": {
         "priorSessions": 121,
-        "sessions": 75
+        "sessions": 76
       },
       "Organic Social": {
         "priorSessions": 9,
@@ -1303,11 +1303,11 @@
       },
       "Referral": {
         "priorSessions": 33,
-        "sessions": 31
+        "sessions": 32
       },
       "Unassigned": {
         "priorSessions": 108,
-        "sessions": 146
+        "sessions": 148
       }
     },
     "ctrAnomalies": [
@@ -1778,18 +1778,11 @@
         "url": "https://blog.aspose.cloud/cells/convert-excel-to-csv-in-java/"
       },
       {
-        "changePercent": -34.4,
+        "changePercent": -33.3,
         "priorSessions": 90,
-        "sessions": 59,
+        "sessions": 60,
         "title": "Grayscale Image in Java. Convert Image into Black and White",
         "url": "https://blog.aspose.cloud/imaging/grayscale-image-in-java/"
-      },
-      {
-        "changePercent": -84.6,
-        "priorSessions": 26,
-        "sessions": 4,
-        "title": "Convert 3D to PDF, GLB to PDF, FBX to PDF, FBX to STL, PDF 3D",
-        "url": "https://blog.aspose.cloud/3d/convert-glb-to-pdf-using-python.-convert-fbx-to-pdf-using-python/"
       },
       {
         "changePercent": -77.8,
@@ -1797,6 +1790,13 @@
         "sessions": 6,
         "title": "Step-by-Step CSV to XLSX Conversion Example in Java",
         "url": "https://blog.aspose.cloud/html/step-by-step-csv-to-xlsx-conversion-example-in-java/"
+      },
+      {
+        "changePercent": -80.8,
+        "priorSessions": 26,
+        "sessions": 5,
+        "title": "Convert 3D to PDF, GLB to PDF, FBX to PDF, FBX to STL, PDF 3D",
+        "url": "https://blog.aspose.cloud/3d/convert-glb-to-pdf-using-python.-convert-fbx-to-pdf-using-python/"
       },
       {
         "changePercent": -48.0,
@@ -2119,8 +2119,8 @@
     "gscRawPriorClicks": 2446,
     "gscRawPriorImpressions": 187912,
     "organicPriorSessions": 1578,
-    "organicSessions": 1269,
-    "refreshedAt": "2026-12-23T08:03:22.206923+00:00",
+    "organicSessions": 1271,
+    "refreshedAt": "2026-12-23T12:00:58.641706+00:00",
     "risingQueries": [
       {
         "growthPercent": 14400.0,
@@ -3184,7 +3184,7 @@
         "ga4": {
           "postCount": 25,
           "priorSessions": 81,
-          "sessions": 210
+          "sessions": 205
         },
         "gscOpportunities": []
       },
@@ -3192,7 +3192,7 @@
         "ga4": {
           "postCount": 28,
           "priorSessions": 316,
-          "sessions": 511
+          "sessions": 506
         },
         "gscOpportunities": [
           {
@@ -3384,9 +3384,9 @@
       },
       "aspose.com|Aspose.BarCode|Java": {
         "ga4": {
-          "postCount": 37,
-          "priorSessions": 95,
-          "sessions": 320
+          "postCount": 36,
+          "priorSessions": 90,
+          "sessions": 316
         },
         "gscOpportunities": []
       },
@@ -3408,9 +3408,9 @@
       },
       "aspose.com|Aspose.BarCode|Python": {
         "ga4": {
-          "postCount": 29,
+          "postCount": 28,
           "priorSessions": 308,
-          "sessions": 305
+          "sessions": 300
         },
         "gscOpportunities": [
           {
@@ -3620,7 +3620,7 @@
       },
       "aspose.com|Aspose.Cells|.NET": {
         "ga4": {
-          "postCount": 180,
+          "postCount": 181,
           "priorSessions": 566,
           "sessions": 1450
         },
@@ -3653,9 +3653,9 @@
       },
       "aspose.com|Aspose.Cells|C++": {
         "ga4": {
-          "postCount": 20,
+          "postCount": 21,
           "priorSessions": 92,
-          "sessions": 155
+          "sessions": 160
         },
         "gscOpportunities": []
       },
@@ -3669,9 +3669,9 @@
       },
       "aspose.com|Aspose.Cells|JasperReports": {
         "ga4": {
-          "postCount": 1,
+          "postCount": 2,
           "priorSessions": 0,
-          "sessions": 5
+          "sessions": 10
         },
         "gscOpportunities": []
       },
@@ -3679,7 +3679,7 @@
         "ga4": {
           "postCount": 119,
           "priorSessions": 295,
-          "sessions": 895
+          "sessions": 890
         },
         "gscOpportunities": []
       },
@@ -3710,8 +3710,8 @@
       },
       "aspose.com|Aspose.Cells|Python": {
         "ga4": {
-          "postCount": 70,
-          "priorSessions": 451,
+          "postCount": 69,
+          "priorSessions": 442,
           "sessions": 921
         },
         "gscOpportunities": [
@@ -3818,7 +3818,7 @@
         "ga4": {
           "postCount": 54,
           "priorSessions": 169,
-          "sessions": 480
+          "sessions": 475
         },
         "gscOpportunities": [
           {
@@ -3859,7 +3859,7 @@
         "ga4": {
           "postCount": 32,
           "priorSessions": 137,
-          "sessions": 320
+          "sessions": 315
         },
         "gscOpportunities": []
       },
@@ -4109,7 +4109,7 @@
         "ga4": {
           "postCount": 11,
           "priorSessions": 1544,
-          "sessions": 715
+          "sessions": 721
         },
         "gscOpportunities": [
           {
@@ -4629,9 +4629,9 @@
       },
       "aspose.com|Aspose.Email|Java": {
         "ga4": {
-          "postCount": 48,
+          "postCount": 49,
           "priorSessions": 124,
-          "sessions": 345
+          "sessions": 350
         },
         "gscOpportunities": []
       },
@@ -4647,7 +4647,7 @@
         "ga4": {
           "postCount": 16,
           "priorSessions": 77,
-          "sessions": 150
+          "sessions": 155
         },
         "gscOpportunities": [
           {
@@ -4672,7 +4672,7 @@
         "ga4": {
           "postCount": 17,
           "priorSessions": 333,
-          "sessions": 700
+          "sessions": 706
         },
         "gscOpportunities": [
           {
@@ -4770,7 +4770,7 @@
         "ga4": {
           "postCount": 6,
           "priorSessions": 42,
-          "sessions": 85
+          "sessions": 86
         },
         "gscOpportunities": [
           {
@@ -4931,7 +4931,7 @@
         "ga4": {
           "postCount": 14,
           "priorSessions": 1412,
-          "sessions": 876
+          "sessions": 872
         },
         "gscOpportunities": [
           {
@@ -5221,9 +5221,9 @@
       },
       "aspose.com|Aspose.Imaging|.NET": {
         "ga4": {
-          "postCount": 55,
+          "postCount": 54,
           "priorSessions": 190,
-          "sessions": 495
+          "sessions": 490
         },
         "gscOpportunities": [
           {
@@ -5329,7 +5329,7 @@
         "ga4": {
           "postCount": 6,
           "priorSessions": 55,
-          "sessions": 70
+          "sessions": 75
         },
         "gscOpportunities": [
           {
@@ -5721,9 +5721,9 @@
       },
       "aspose.com|Aspose.Note|Java": {
         "ga4": {
-          "postCount": 34,
+          "postCount": 33,
           "priorSessions": 163,
-          "sessions": 355
+          "sessions": 350
         },
         "gscOpportunities": [
           {
@@ -5870,7 +5870,7 @@
         "ga4": {
           "postCount": 7,
           "priorSessions": 164,
-          "sessions": 75
+          "sessions": 70
         },
         "gscOpportunities": [
           {
@@ -5909,9 +5909,9 @@
       },
       "aspose.com|Aspose.OMR|.NET": {
         "ga4": {
-          "postCount": 8,
+          "postCount": 7,
           "priorSessions": 33,
-          "sessions": 65
+          "sessions": 60
         },
         "gscOpportunities": []
       },
@@ -5919,7 +5919,7 @@
         "ga4": {
           "postCount": 11,
           "priorSessions": 111,
-          "sessions": 146
+          "sessions": 141
         },
         "gscOpportunities": [
           {
@@ -5968,7 +5968,7 @@
         "ga4": {
           "postCount": 143,
           "priorSessions": 515,
-          "sessions": 1280
+          "sessions": 1285
         },
         "gscOpportunities": [
           {
@@ -6137,7 +6137,7 @@
         "ga4": {
           "postCount": 25,
           "priorSessions": 34,
-          "sessions": 250
+          "sessions": 245
         },
         "gscOpportunities": [
           {
@@ -6316,7 +6316,7 @@
         "ga4": {
           "postCount": 23,
           "priorSessions": 244,
-          "sessions": 346
+          "sessions": 341
         },
         "gscOpportunities": [
           {
@@ -6398,7 +6398,7 @@
         "ga4": {
           "postCount": 28,
           "priorSessions": 242,
-          "sessions": 356
+          "sessions": 361
         },
         "gscOpportunities": [
           {
@@ -6463,7 +6463,7 @@
         "ga4": {
           "postCount": 10,
           "priorSessions": 10,
-          "sessions": 80
+          "sessions": 85
         },
         "gscOpportunities": [
           {
@@ -6496,7 +6496,7 @@
         "ga4": {
           "postCount": 14,
           "priorSessions": 215,
-          "sessions": 241
+          "sessions": 247
         },
         "gscOpportunities": [
           {
@@ -7089,7 +7089,7 @@
         "ga4": {
           "postCount": 36,
           "priorSessions": 277,
-          "sessions": 480
+          "sessions": 485
         },
         "gscOpportunities": []
       },
@@ -7113,7 +7113,7 @@
         "ga4": {
           "postCount": 29,
           "priorSessions": 184,
-          "sessions": 341
+          "sessions": 342
         },
         "gscOpportunities": [
           {
@@ -7520,7 +7520,7 @@
         "ga4": {
           "postCount": 129,
           "priorSessions": 482,
-          "sessions": 1056
+          "sessions": 1051
         },
         "gscOpportunities": [
           {
@@ -7641,9 +7641,9 @@
       },
       "aspose.com|Aspose.Words|Java": {
         "ga4": {
-          "postCount": 90,
+          "postCount": 89,
           "priorSessions": 467,
-          "sessions": 791
+          "sessions": 786
         },
         "gscOpportunities": []
       },
@@ -7667,7 +7667,7 @@
         "ga4": {
           "postCount": 59,
           "priorSessions": 375,
-          "sessions": 860
+          "sessions": 855
         },
         "gscOpportunities": [
           {
@@ -7730,9 +7730,9 @@
       },
       "aspose.com|Aspose.Words|general": {
         "ga4": {
-          "postCount": 105,
-          "priorSessions": 611,
-          "sessions": 1052
+          "postCount": 106,
+          "priorSessions": 616,
+          "sessions": 1067
         },
         "gscOpportunities": [
           {
@@ -7846,7 +7846,7 @@
         "ga4": {
           "postCount": 12,
           "priorSessions": 38,
-          "sessions": 135
+          "sessions": 130
         },
         "gscOpportunities": [
           {
@@ -7871,7 +7871,7 @@
         "ga4": {
           "postCount": 26,
           "priorSessions": 491,
-          "sessions": 739
+          "sessions": 735
         },
         "gscOpportunities": [
           {
@@ -8280,7 +8280,7 @@
       },
       "Direct": {
         "priorSessions": 16853,
-        "sessions": 13950
+        "sessions": 14271
       },
       "Email": {
         "priorSessions": 0,
@@ -8288,7 +8288,7 @@
       },
       "Organic Search": {
         "priorSessions": 3495,
-        "sessions": 2298
+        "sessions": 2384
       },
       "Organic Social": {
         "priorSessions": 3,
@@ -8300,11 +8300,11 @@
       },
       "Referral": {
         "priorSessions": 211,
-        "sessions": 189
+        "sessions": 194
       },
       "Unassigned": {
         "priorSessions": 3222,
-        "sessions": 3360
+        "sessions": 3439
       }
     },
     "ctrAnomalies": [
@@ -8761,16 +8761,16 @@
     ],
     "decliningPosts": [
       {
-        "changePercent": -57.7,
+        "changePercent": -57.3,
         "priorSessions": 1406,
-        "sessions": 595,
+        "sessions": 601,
         "title": "Free Online Ruler - A Digital Solution for Accurate Measurements",
         "url": "https://blog.aspose.com/drawing/online-ruler-cm-scale/"
       },
       {
-        "changePercent": -33.8,
+        "changePercent": -34.2,
         "priorSessions": 1037,
-        "sessions": 686,
+        "sessions": 682,
         "title": "Convert KML to SHP Online - Free Converter",
         "url": "https://blog.aspose.com/gis/convert-kml-to-shp-online/"
       },
@@ -8866,18 +8866,18 @@
         "url": "https://blog.aspose.com/pdf/create-pdf-booklet-in-python/"
       },
       {
+        "changePercent": -74.0,
+        "priorSessions": 77,
+        "sessions": 20,
+        "title": "Convert PDF to Excel Online",
+        "url": "https://blog.aspose.com/pdf/convert-pdf-to-excel-online/"
+      },
+      {
         "changePercent": -46.5,
         "priorSessions": 114,
         "sessions": 61,
         "title": "Unlock Password Protected RAR - Online & Free",
         "url": "https://blog.aspose.com/zip/unlock-rar-online/"
-      },
-      {
-        "changePercent": -67.5,
-        "priorSessions": 77,
-        "sessions": 25,
-        "title": "Convert PDF to Excel Online",
-        "url": "https://blog.aspose.com/pdf/convert-pdf-to-excel-online/"
       },
       {
         "changePercent": -81.8,
@@ -8941,13 +8941,6 @@
         "sessions": 15,
         "title": "",
         "url": "https://blog.aspose.com/aspose.blog/"
-      },
-      {
-        "changePercent": -11.2,
-        "priorSessions": 250,
-        "sessions": 222,
-        "title": "Remove Watermark from Word Online",
-        "url": "https://blog.aspose.com/words/remove-watermark-from-word-online/"
       },
       {
         "changePercent": -24.6,
@@ -9027,6 +9020,13 @@
         "url": "https://blog.aspose.com/tex/convert-latex-to-word-online-latex-to-docx/"
       },
       {
+        "changePercent": -81.5,
+        "priorSessions": 27,
+        "sessions": 5,
+        "title": "Convert Handwriting to Text Online - Free Converter",
+        "url": "https://blog.aspose.com/ocr/convert-handwriting-to-text-online/"
+      },
+      {
         "changePercent": -58.3,
         "priorSessions": 36,
         "sessions": 15,
@@ -9065,8 +9065,8 @@
         "changePercent": -78.3,
         "priorSessions": 23,
         "sessions": 5,
-        "title": "Add or Remove Annotations in PDF Files using C#",
-        "url": "https://blog.aspose.com/pdf/add-or-remove-annotations-in-pdf-using-csharp/"
+        "title": "Create OMR Sheet in PDF - Free & Online",
+        "url": "https://blog.aspose.com/omr/omr-sheet-in-pdf/"
       },
       {
         "changePercent": -78.3,
@@ -9107,8 +9107,8 @@
         "changePercent": -63.0,
         "priorSessions": 27,
         "sessions": 10,
-        "title": "Convert Handwriting to Text Online - Free Converter",
-        "url": "https://blog.aspose.com/ocr/convert-handwriting-to-text-online/"
+        "title": "Convert PDF to Base64 in Python — Step-by-Step Guide with Aspose.PDF",
+        "url": "https://blog.aspose.com/pdf/convert-pdf-to-base64-in-python/"
       }
     ],
     "gscRawClicks": 51550,
@@ -9116,8 +9116,8 @@
     "gscRawPriorClicks": 73207,
     "gscRawPriorImpressions": 4058477,
     "organicPriorSessions": 58449,
-    "organicSessions": 45803,
-    "refreshedAt": "2026-12-23T08:03:48.920150+00:00",
+    "organicSessions": 45983,
+    "refreshedAt": "2026-12-23T12:01:26.773439+00:00",
     "risingQueries": [
       {
         "growthPercent": 37028.6,
@@ -10148,7 +10148,7 @@
     "gscRawPriorImpressions": 316,
     "organicPriorSessions": 3,
     "organicSessions": 7,
-    "refreshedAt": "2026-12-23T08:03:54.958041+00:00",
+    "refreshedAt": "2026-12-23T12:01:35.323312+00:00",
     "risingQueries": [],
     "socialTraffic": {
       "campaign": "blogcaster",
@@ -10165,7 +10165,7 @@
         "ga4": {
           "postCount": 219,
           "priorSessions": 753,
-          "sessions": 984
+          "sessions": 988
         },
         "gscOpportunities": [
           {
@@ -10527,7 +10527,7 @@
         "ga4": {
           "postCount": 106,
           "priorSessions": 1519,
-          "sessions": 1532
+          "sessions": 1534
         },
         "gscOpportunities": [
           {
@@ -11428,15 +11428,15 @@
       },
       "Direct": {
         "priorSessions": 764,
-        "sessions": 682
+        "sessions": 693
       },
       "Display": {
         "priorSessions": 1,
-        "sessions": 16
+        "sessions": 18
       },
       "Organic Search": {
         "priorSessions": 490,
-        "sessions": 208
+        "sessions": 217
       },
       "Organic Social": {
         "priorSessions": 5,
@@ -11448,7 +11448,7 @@
       },
       "Unassigned": {
         "priorSessions": 33,
-        "sessions": 23
+        "sessions": 24
       }
     },
     "ctrAnomalies": [
@@ -12160,13 +12160,6 @@
         "changePercent": -80.0,
         "priorSessions": 5,
         "sessions": 1,
-        "title": "Convert Word to Image in C#",
-        "url": "https://blog.conholdate.com/total/convert-word-to-image-csharp/"
-      },
-      {
-        "changePercent": -80.0,
-        "priorSessions": 5,
-        "sessions": 1,
         "title": "Download Website using C#",
         "url": "https://blog.conholdate.com/total/download-website-or-images-csharp/"
       },
@@ -12253,6 +12246,13 @@
         "sessions": 3,
         "title": "Insert or Delete Rows and Columns in Excel using C#",
         "url": "https://blog.conholdate.com/total/insert-or-delete-rows-and-columns-in-excel-using-csharp/"
+      },
+      {
+        "changePercent": -60.0,
+        "priorSessions": 5,
+        "sessions": 2,
+        "title": "Add Page Number to PDF in Java",
+        "url": "https://blog.conholdate.com/total/add-page-number-pdf-java/"
       }
     ],
     "gscRawClicks": 8584,
@@ -12260,8 +12260,8 @@
     "gscRawPriorClicks": 6047,
     "gscRawPriorImpressions": 366554,
     "organicPriorSessions": 7734,
-    "organicSessions": 6560,
-    "refreshedAt": "2026-12-23T08:04:06.203950+00:00",
+    "organicSessions": 6569,
+    "refreshedAt": "2026-12-23T12:01:47.474492+00:00",
     "risingQueries": [
       {
         "growthPercent": 4900.0,
@@ -13820,7 +13820,7 @@
         "ga4": {
           "postCount": 10,
           "priorSessions": 42,
-          "sessions": 131
+          "sessions": 133
         },
         "gscOpportunities": [
           {
@@ -13902,7 +13902,7 @@
         "ga4": {
           "postCount": 19,
           "priorSessions": 55,
-          "sessions": 97
+          "sessions": 98
         },
         "gscOpportunities": [
           {
@@ -13935,7 +13935,7 @@
         "ga4": {
           "postCount": 27,
           "priorSessions": 68,
-          "sessions": 123
+          "sessions": 125
         },
         "gscOpportunities": [
           {
@@ -14065,7 +14065,7 @@
         "ga4": {
           "postCount": 22,
           "priorSessions": 58,
-          "sessions": 114
+          "sessions": 116
         },
         "gscOpportunities": [
           {
@@ -14171,7 +14171,7 @@
         "ga4": {
           "postCount": 12,
           "priorSessions": 64,
-          "sessions": 86
+          "sessions": 87
         },
         "gscOpportunities": [
           {
@@ -14211,9 +14211,9 @@
       },
       "groupdocs.cloud|GroupDocs.Signature|.NET": {
         "ga4": {
-          "postCount": 2,
-          "priorSessions": 3,
-          "sessions": 9
+          "postCount": 3,
+          "priorSessions": 4,
+          "sessions": 10
         },
         "gscOpportunities": []
       },
@@ -14355,11 +14355,11 @@
       },
       "Direct": {
         "priorSessions": 5752,
-        "sessions": 2975
+        "sessions": 3057
       },
       "Organic Search": {
         "priorSessions": 116,
-        "sessions": 63
+        "sessions": 65
       },
       "Organic Social": {
         "priorSessions": 13,
@@ -14371,7 +14371,7 @@
       },
       "Unassigned": {
         "priorSessions": 85,
-        "sessions": 121
+        "sessions": 126
       }
     },
     "ctrAnomalies": [
@@ -15084,8 +15084,8 @@
     "gscRawPriorClicks": 1990,
     "gscRawPriorImpressions": 262572,
     "organicPriorSessions": 1399,
-    "organicSessions": 1568,
-    "refreshedAt": "2026-12-23T08:03:10.439269+00:00",
+    "organicSessions": 1570,
+    "refreshedAt": "2026-12-23T12:00:40.222990+00:00",
     "risingQueries": [
       {
         "growthPercent": 5400.0,
