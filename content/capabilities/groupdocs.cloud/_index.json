@@ -112,8 +112,8 @@
    "source": "https://api.groupdocs.cloud/v1.0/assembly/swagger/spec",
    "referenceUrl": "https://reference.groupdocs.cloud/assembly/",
    "version": "v1.0",
-   "hash": "f0832562ab40d22c",
-   "featureCount": 2,
+   "hash": "67a5309ae7bbe1b9",
+   "featureCount": 3,
    "formats": [
     "doc",
     "docx",
@@ -124,7 +124,7 @@
     "xlsx",
     "xml"
    ],
-   "updatedAt": "2026-11-12"
+   "updatedAt": "2026-12-26"
   },
   "comparison": {
    "displayName": "GroupDocs.Comparison Cloud SDK",
