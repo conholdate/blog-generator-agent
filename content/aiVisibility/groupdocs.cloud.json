@@ -538,5 +538,84 @@
       "bio.mq.edu.au",
       "stackoverflow.com"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "checkedAt": "2026-12-26T15:30:09.129326+00:00",
+    "query": "zip to jpg",
+    "page": "https://blog.groupdocs.cloud/conversion/zip-to-jpg-online/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-26",
+    "checkedAt": "2026-12-26T15:30:09.129326+00:00",
+    "query": "rar to pdf",
+    "page": "https://blog.groupdocs.cloud/conversion/convert-zip-or-rar-to-pdf-using-a-file-converter/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-26",
+    "checkedAt": "2026-12-26T15:30:09.129326+00:00",
+    "query": "split documents",
+    "page": "https://blog.groupdocs.cloud/merger/split-pdf-documents-using-rest-api-in-node-js/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-26",
+    "checkedAt": "2026-12-26T15:30:09.129326+00:00",
+    "query": "xml to pdf conversion sdk",
+    "page": "https://blog.groupdocs.cloud/conversion/convert-xml-to-pdf-file-in-java-using-rest-api/",
+    "hasOverview": true,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": [
+      "apryse.com",
+      "www.youtube.com",
+      "www.nutrient.io",
+      "www.pdf-tools.com",
+      "stackoverflow.com",
+      "www.verydoc.com"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "checkedAt": "2026-12-26T15:30:09.129326+00:00",
+    "query": "pptx merger",
+    "page": "https://blog.groupdocs.cloud/merger/merge-powerpoint-pptpptx-files-online-using-rest-api-in-csharp/",
+    "hasOverview": false,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": []
+  },
+  {
+    "date": "2026-12-26",
+    "checkedAt": "2026-12-26T15:30:09.129326+00:00",
+    "query": "pdf annotation in php",
+    "page": "https://blog.groupdocs.cloud/annotation/annotate-pdf-documents-using-rest-api-in-php/",
+    "hasOverview": true,
+    "cited": false,
+    "citedUrl": null,
+    "position": null,
+    "otherDomains": [
+      "stackoverflow.com",
+      "tcpdf.org",
+      "demos.setasign.com",
+      "www.pdflib.com",
+      "www.nutrient.io"
+    ]
   }
 ]

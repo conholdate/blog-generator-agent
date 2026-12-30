@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-25T12:00:32+00:00",
+  "generatedAt": "2026-12-30T12:37:46+00:00",
   "posts": {
     "https://blog.aspose.cloud/3d/glb-to-fbx-in-java/": {
       "brand": "aspose.cloud",
       "kind": "refresh",
       "since": "2026-10-23",
       "title": "Glb to fbx in java",
-      "updatedAt": "2026-12-25T11:59:57+00:00",
+      "updatedAt": "2026-12-30T12:37:25+00:00",
       "url": "https://blog.aspose.cloud/3d/glb-to-fbx-in-java/",
       "windows": {
         "before28": {
@@ -135,22 +135,22 @@
         "d90": {
           "clicks": 7,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 487,
-          "position": 15.4,
+          "end": "2026-12-27",
+          "impressions": 537,
+          "position": 15.6,
           "sessions": 11,
           "start": "2026-10-23",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 146,
-              "position": 19.8,
+              "impressions": 158,
+              "position": 21.2,
               "query": "glb to fbx"
             },
             {
               "clicks": 1,
-              "impressions": 56,
-              "position": 7.5,
+              "impressions": 73,
+              "position": 7.9,
               "query": "aspose glb to fbx"
             },
             {
@@ -180,7 +180,7 @@
       "kind": "refresh",
       "since": "2026-12-17",
       "title": "How to install glb to fbx python library in your project",
-      "updatedAt": "2026-12-25T12:00:13+00:00",
+      "updatedAt": "2026-12-30T12:37:11+00:00",
       "url": "https://blog.aspose.cloud/3d/how-to-install-glb-to-fbx-python-library-in-your-project/",
       "windows": {
         "before28": {
@@ -224,10 +224,33 @@
             }
           ]
         },
-        "d7": {
+        "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
+          "end": "2026-12-27",
+          "impressions": 9,
+          "position": 9.9,
+          "sessions": 5,
+          "start": "2026-12-17",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8,
+              "query": "anyconv glb to fbx"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9,
+              "query": "aspose glb to fbx"
+            }
+          ]
+        },
+        "d7": {
+          "clicks": 0,
+          "complete": true,
+          "end": "2026-12-23",
           "impressions": 6,
           "position": 10.5,
           "sessions": 5,
@@ -254,7 +277,7 @@
       "kind": "refresh",
       "since": "2026-12-21",
       "title": "Unprotect excel using csharp",
-      "updatedAt": "2026-12-25T12:00:14+00:00",
+      "updatedAt": "2026-12-30T12:37:01+00:00",
       "url": "https://blog.aspose.cloud/ar/cells/unprotect-excel-using-csharp/",
       "windows": {
         "before28": {
@@ -298,15 +321,39 @@
             }
           ]
         },
-        "d7": {
-          "clicks": 0,
+        "d30": {
+          "clicks": 2,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 2,
-          "position": 20.5,
-          "sessions": 2,
+          "end": "2026-12-27",
+          "impressions": 8,
+          "position": 23.0,
+          "sessions": 3,
           "start": "2026-12-21",
-          "topQueries": []
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 20,
+              "query": "الغاء حماية ملف اكسل"
+            }
+          ]
+        },
+        "d7": {
+          "clicks": 2,
+          "complete": true,
+          "end": "2026-12-27",
+          "impressions": 8,
+          "position": 23.0,
+          "sessions": 3,
+          "start": "2026-12-21",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 20,
+              "query": "الغاء حماية ملف اكسل"
+            }
+          ]
         }
       }
     },
@@ -315,7 +362,7 @@
       "kind": "post",
       "since": "2026-11-21",
       "title": "Decode Barcodes from PDF Documents with Aspose.BarCode Cloud SDK in Python",
-      "updatedAt": "2026-12-25T11:59:58+00:00",
+      "updatedAt": "2026-12-30T12:37:44+00:00",
       "url": "https://blog.aspose.cloud/barcode/decode-barcodes-from-pdf-documents-with-asposebarcode-cloud-sdk-in-python/",
       "windows": {
         "d30": {
@@ -341,10 +388,10 @@
         "d90": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
+          "end": "2026-12-27",
           "impressions": 5,
           "position": 8.6,
-          "sessions": 8,
+          "sessions": 11,
           "start": "2026-11-21",
           "topQueries": []
         }
@@ -355,7 +402,7 @@
       "kind": "post",
       "since": "2026-11-19",
       "title": "Generate Custom QR Codes with Aspose.BarCode Cloud SDK in Python",
-      "updatedAt": "2026-12-25T11:59:59+00:00",
+      "updatedAt": "2026-12-30T12:37:45+00:00",
       "url": "https://blog.aspose.cloud/barcode/generate-custom-qr-codes-with-asposebarcode-cloud-sdk-in-python/",
       "windows": {
         "d30": {
@@ -381,7 +428,7 @@
         "d90": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
+          "end": "2026-12-27",
           "impressions": 2,
           "position": 33.5,
           "sessions": 4,
@@ -395,7 +442,7 @@
       "kind": "refresh",
       "since": "2026-12-22",
       "title": "Convert excel to txt in nodejs",
-      "updatedAt": "2026-12-25T11:59:46+00:00",
+      "updatedAt": "2026-12-30T12:37:07+00:00",
       "url": "https://blog.aspose.cloud/cells/convert-excel-to-txt-in-nodejs/",
       "windows": {
         "before28": {
@@ -442,10 +489,10 @@
         "d7": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 1,
-          "position": 2.0,
-          "sessions": 2,
+          "end": "2026-12-27",
+          "impressions": 2,
+          "position": 5.0,
+          "sessions": 3,
           "start": "2026-12-22",
           "topQueries": []
         }
@@ -456,13 +503,13 @@
       "kind": "post",
       "since": "2026-11-25",
       "title": "Export Excel Data to Word Documents Using Aspose.Cells Cloud SDK for .NET",
-      "updatedAt": "2026-12-25T12:00:18+00:00",
+      "updatedAt": "2026-12-30T12:37:12+00:00",
       "url": "https://blog.aspose.cloud/cells/export-excel-data-to-word-documents-using-asposecells-cloud-sdk-for-dotnet/",
       "windows": {
         "d30": {
           "clicks": 0,
-          "complete": false,
-          "end": "2026-12-22",
+          "complete": true,
+          "end": "2026-12-24",
           "impressions": 5,
           "position": 25.6,
           "sessions": 3,
@@ -498,6 +545,29 @@
               "query": ".net excel to word"
             }
           ]
+        },
+        "d90": {
+          "clicks": 0,
+          "complete": false,
+          "end": "2026-12-27",
+          "impressions": 5,
+          "position": 25.6,
+          "sessions": 5,
+          "start": "2026-11-25",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 16,
+              "query": ".net excel to word"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 12,
+              "query": "aspose export to excel c#"
+            }
+          ]
         }
       }
     },
@@ -506,7 +576,7 @@
       "kind": "post",
       "since": "2026-11-17",
       "title": "How to Unlock (Unprotect) Protected Excel Worksheets Using Aspose.Cells Cloud SDK for .NET",
-      "updatedAt": "2026-12-25T12:00:19+00:00",
+      "updatedAt": "2026-12-30T12:37:46+00:00",
       "url": "https://blog.aspose.cloud/cells/how-to-unlock-unprotect-protected-excel-worksheets-using-asposecells-cloud-sdk-for-dotnet/",
       "windows": {
         "d30": {
@@ -570,10 +640,10 @@
         "d90": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
+          "end": "2026-12-27",
           "impressions": 8,
           "position": 7.5,
-          "sessions": 4,
+          "sessions": 5,
           "start": "2026-11-17",
           "topQueries": [
             {
@@ -609,7 +679,7 @@
       "kind": "refresh",
       "since": "2026-12-22",
       "title": "Unprotect excel using csharp",
-      "updatedAt": "2026-12-25T12:00:14+00:00",
+      "updatedAt": "2026-12-30T12:37:33+00:00",
       "url": "https://blog.aspose.cloud/cells/unprotect-excel-using-csharp/",
       "windows": {
         "before28": {
@@ -656,10 +726,10 @@
         "d7": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
+          "end": "2026-12-27",
           "impressions": 2,
           "position": 9.0,
-          "sessions": 1,
+          "sessions": 2,
           "start": "2026-12-22",
           "topQueries": [
             {
@@ -677,7 +747,7 @@
       "kind": "refresh",
       "since": "2026-12-18",
       "title": "Unprotect excel using csharp",
-      "updatedAt": "2026-12-25T12:00:28+00:00",
+      "updatedAt": "2026-12-30T12:37:26+00:00",
       "url": "https://blog.aspose.cloud/da/cells/unprotect-excel-using-csharp/",
       "windows": {
         "before28": {
@@ -721,12 +791,35 @@
             }
           ]
         },
-        "d7": {
+        "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 24,
-          "position": 8.7,
+          "end": "2026-12-27",
+          "impressions": 35,
+          "position": 8.9,
+          "sessions": 4,
+          "start": "2026-12-18",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 5,
+              "position": 8.8,
+              "query": "hvordan fjerner man beskyttelse af excel ark"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 6.7,
+              "query": "fjern beskyttelse af excel ark"
+            }
+          ]
+        },
+        "d7": {
+          "clicks": 0,
+          "complete": true,
+          "end": "2026-12-24",
+          "impressions": 29,
+          "position": 8.8,
           "sessions": 4,
           "start": "2026-12-18",
           "topQueries": [
@@ -751,7 +844,7 @@
       "kind": "refresh",
       "since": "2026-12-10",
       "title": "Find font from image in csharp",
-      "updatedAt": "2026-12-25T12:00:05+00:00",
+      "updatedAt": "2026-12-30T12:37:34+00:00",
       "url": "https://blog.aspose.cloud/el/ocr/find-font-from-image-in-csharp/",
       "windows": {
         "before28": {
@@ -780,9 +873,9 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 5,
-          "position": 9.2,
+          "end": "2026-12-27",
+          "impressions": 8,
+          "position": 8.6,
           "sessions": 3,
           "start": "2026-12-10",
           "topQueries": []
@@ -804,7 +897,7 @@
       "kind": "refresh",
       "since": "2026-12-23",
       "title": "Convert psd to jpg in java",
-      "updatedAt": "2026-12-25T11:59:59+00:00",
+      "updatedAt": "2026-12-30T12:37:17+00:00",
       "url": "https://blog.aspose.cloud/es/imaging/convert-psd-to-jpg-in-java/",
       "windows": {
         "before28": {
@@ -847,6 +940,35 @@
               "query": "da psd a jpg"
             }
           ]
+        },
+        "d7": {
+          "clicks": 0,
+          "complete": false,
+          "end": "2026-12-27",
+          "impressions": 5,
+          "position": 20.2,
+          "sessions": 2,
+          "start": "2026-12-23",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 2,
+              "position": 20,
+              "query": "psd a jpg"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 30,
+              "query": "convertir psd a jpg"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 8,
+              "query": "jav photoshop"
+            }
+          ]
         }
       }
     },
@@ -855,7 +977,7 @@
       "kind": "refresh",
       "since": "2026-12-07",
       "title": "Compress excel in csharp",
-      "updatedAt": "2026-12-25T12:00:00+00:00",
+      "updatedAt": "2026-12-30T12:37:23+00:00",
       "url": "https://blog.aspose.cloud/fa/cells/compress-excel-in-csharp/",
       "windows": {
         "before28": {
@@ -884,9 +1006,9 @@
         "d30": {
           "clicks": 1,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 13,
-          "position": 10.2,
+          "end": "2026-12-27",
+          "impressions": 15,
+          "position": 11.1,
           "sessions": 5,
           "start": "2026-12-07",
           "topQueries": [
@@ -895,6 +1017,12 @@
               "impressions": 1,
               "position": 26,
               "query": "کم کردن حجم اکسل"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 25,
+              "query": "کم کردن حجم فایل اکسل"
             }
           ]
         },
@@ -922,7 +1050,7 @@
       "kind": "refresh",
       "since": "2026-12-05",
       "title": "Convert excel to txt in csharp",
-      "updatedAt": "2026-12-25T12:00:20+00:00",
+      "updatedAt": "2026-12-30T12:37:42+00:00",
       "url": "https://blog.aspose.cloud/fa/cells/convert-excel-to-txt-in-csharp/",
       "windows": {
         "before28": {
@@ -967,14 +1095,20 @@
           ]
         },
         "d30": {
-          "clicks": 29,
+          "clicks": 33,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 184,
+          "end": "2026-12-27",
+          "impressions": 207,
           "position": 4.6,
-          "sessions": 29,
+          "sessions": 33,
           "start": "2026-12-05",
           "topQueries": [
+            {
+              "clicks": 4,
+              "impressions": 21,
+              "position": 3.9,
+              "query": "تبدیل اکسل به نوت پد"
+            },
             {
               "clicks": 3,
               "impressions": 19,
@@ -982,14 +1116,8 @@
               "query": "تبدیل اکسل به تکست"
             },
             {
-              "clicks": 4,
-              "impressions": 17,
-              "position": 4.1,
-              "query": "تبدیل اکسل به نوت پد"
-            },
-            {
               "clicks": 6,
-              "impressions": 15,
+              "impressions": 17,
               "position": 4.1,
               "query": "تبدیل فایل اکسل به تکست"
             },
@@ -1043,7 +1171,7 @@
       "kind": "refresh",
       "since": "2026-12-09",
       "title": "Excel to csv using csharp",
-      "updatedAt": "2026-12-25T12:00:02+00:00",
+      "updatedAt": "2026-12-30T12:36:50+00:00",
       "url": "https://blog.aspose.cloud/fa/cells/excel-to-csv-using-csharp/",
       "windows": {
         "before28": {
@@ -1088,19 +1216,31 @@
           ]
         },
         "d30": {
-          "clicks": 5,
+          "clicks": 7,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 48,
-          "position": 6.1,
-          "sessions": 6,
+          "end": "2026-12-27",
+          "impressions": 62,
+          "position": 6.0,
+          "sessions": 7,
           "start": "2026-12-09",
           "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 5,
+              "position": 3,
+              "query": "تبدیل فایل اکسل به تکست با کاما"
+            },
             {
               "clicks": 0,
               "impressions": 2,
               "position": 9.5,
               "query": "تبدیل اکسل به csv"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10,
+              "query": "تبدیل اکسل به سی اس وی"
             }
           ]
         },
@@ -1128,7 +1268,7 @@
       "kind": "refresh",
       "since": "2026-12-15",
       "title": "Convert dcm to jpg in csharp",
-      "updatedAt": "2026-12-25T12:00:29+00:00",
+      "updatedAt": "2026-12-30T12:37:35+00:00",
       "url": "https://blog.aspose.cloud/fa/imaging/convert-dcm-to-jpg-in-csharp/",
       "windows": {
         "before28": {
@@ -1173,25 +1313,25 @@
           ]
         },
         "d30": {
-          "clicks": 1,
+          "clicks": 2,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 30,
+          "end": "2026-12-27",
+          "impressions": 46,
           "position": 8.3,
-          "sessions": 3,
+          "sessions": 5,
           "start": "2026-12-15",
           "topQueries": [
             {
-              "clicks": 0,
-              "impressions": 9,
-              "position": 7.9,
-              "query": "تبدیل dcm به jpg"
+              "clicks": 1,
+              "impressions": 14,
+              "position": 8.4,
+              "query": "تبدیل فایل dcm به jpg"
             },
             {
-              "clicks": 1,
-              "impressions": 8,
-              "position": 8.2,
-              "query": "تبدیل فایل dcm به jpg"
+              "clicks": 0,
+              "impressions": 14,
+              "position": 7.9,
+              "query": "تبدیل dcm به jpg"
             },
             {
               "clicks": 0,
@@ -1201,15 +1341,15 @@
             },
             {
               "clicks": 0,
-              "impressions": 1,
-              "position": 6,
-              "query": "de dcm a jpg"
+              "impressions": 2,
+              "position": 9,
+              "query": "تبدیل پسوند dcm به jpg"
             },
             {
               "clicks": 0,
               "impressions": 1,
-              "position": 8,
-              "query": "تبدیل پسوند dcm به jpg"
+              "position": 6,
+              "query": "de dcm a jpg"
             }
           ]
         },
@@ -1261,7 +1401,7 @@
       "kind": "refresh",
       "since": "2026-12-23",
       "title": "Convert dcm to jpg in java",
-      "updatedAt": "2026-12-25T12:00:14+00:00",
+      "updatedAt": "2026-12-30T12:37:27+00:00",
       "url": "https://blog.aspose.cloud/fa/imaging/convert-dcm-to-jpg-in-java/",
       "windows": {
         "before28": {
@@ -1280,6 +1420,16 @@
               "query": "تبدیل فایل dcm به jpg"
             }
           ]
+        },
+        "d7": {
+          "clicks": 0,
+          "complete": false,
+          "end": "2026-12-27",
+          "impressions": 2,
+          "position": 14.0,
+          "sessions": 2,
+          "start": "2026-12-23",
+          "topQueries": []
         }
       }
     },
@@ -1288,7 +1438,7 @@
       "kind": "refresh",
       "since": "2026-11-18",
       "title": "Grayscale image in java",
-      "updatedAt": "2026-12-25T12:00:03+00:00",
+      "updatedAt": "2026-12-30T12:37:28+00:00",
       "url": "https://blog.aspose.cloud/fa/imaging/grayscale-image-in-java/",
       "windows": {
         "before28": {
@@ -1373,23 +1523,23 @@
           ]
         },
         "d90": {
-          "clicks": 2,
+          "clicks": 3,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 403,
+          "end": "2026-12-27",
+          "impressions": 459,
           "position": 1.1,
           "sessions": 4,
           "start": "2026-11-18",
           "topQueries": [
             {
-              "clicks": 1,
-              "impressions": 272,
+              "clicks": 2,
+              "impressions": 315,
               "position": 1.0,
               "query": "عکس خاکستری"
             },
             {
               "clicks": 0,
-              "impressions": 75,
+              "impressions": 82,
               "position": 1,
               "query": "تصویر خاکستری"
             },
@@ -1409,7 +1559,7 @@
       "movedTo": "https://blog.aspose.cloud/fa/pdf/merge-jpeg-images-online-free-api-to-merge-images-in-csharp/",
       "since": "2026-12-16",
       "title": "Merge jpeg images online free api to merge images in csharp",
-      "updatedAt": "2026-12-25T11:59:39+00:00",
+      "updatedAt": "2026-12-30T12:37:37+00:00",
       "url": "https://blog.aspose.cloud/fa/imaging/merge-jpeg-images-online-free-api-to-merge-images-in-csharp/",
       "windows": {
         "before28": {
@@ -1432,15 +1582,15 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 2,
+          "end": "2026-12-27",
+          "impressions": 4,
           "position": 9.0,
           "sessions": 8,
           "start": "2026-12-16",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 2,
+              "impressions": 4,
               "position": 9.0,
               "query": "ادغام jpg"
             }
@@ -1470,7 +1620,7 @@
       "kind": "refresh",
       "since": "2026-12-09",
       "title": "Svg to png in java",
-      "updatedAt": "2026-12-25T12:00:07+00:00",
+      "updatedAt": "2026-12-30T12:36:52+00:00",
       "url": "https://blog.aspose.cloud/fa/imaging/svg-to-png-in-java/",
       "windows": {
         "before28": {
@@ -1511,29 +1661,29 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 91,
-          "position": 9.7,
+          "end": "2026-12-27",
+          "impressions": 122,
+          "position": 9.8,
           "sessions": 2,
           "start": "2026-12-09",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 73,
-              "position": 9.6,
+              "impressions": 97,
+              "position": 9.7,
               "query": "تبدیل svg به png"
+            },
+            {
+              "clicks": 0,
+              "impressions": 2,
+              "position": 10,
+              "query": "تبدیل کد svg به عکس"
             },
             {
               "clicks": 0,
               "impressions": 1,
               "position": 10,
               "query": "تبدیل svg به عکس"
-            },
-            {
-              "clicks": 0,
-              "impressions": 1,
-              "position": 10,
-              "query": "تبدیل کد svg به عکس"
             }
           ]
         },
@@ -1567,7 +1717,7 @@
       "kind": "refresh",
       "since": "2026-12-15",
       "title": "Annotate pdf documents in csharp",
-      "updatedAt": "2026-12-25T12:00:07+00:00",
+      "updatedAt": "2026-12-30T12:37:02+00:00",
       "url": "https://blog.aspose.cloud/fa/pdf/annotate-pdf-documents-in-csharp/",
       "windows": {
         "before28": {
@@ -1590,9 +1740,9 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 2,
-          "position": 8.5,
+          "end": "2026-12-27",
+          "impressions": 3,
+          "position": 8.3,
           "sessions": 2,
           "start": "2026-12-15",
           "topQueries": []
@@ -1614,7 +1764,7 @@
       "kind": "refresh",
       "since": "2026-12-11",
       "title": "Set excel watermark csharp",
-      "updatedAt": "2026-12-25T12:00:15+00:00",
+      "updatedAt": "2026-12-30T12:36:46+00:00",
       "url": "https://blog.aspose.cloud/fr/cells/set-excel-watermark-csharp/",
       "windows": {
         "before28": {
@@ -1661,23 +1811,29 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 25,
-          "position": 13.6,
+          "end": "2026-12-27",
+          "impressions": 29,
+          "position": 18.8,
           "sessions": 4,
           "start": "2026-12-11",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 2,
-              "position": 40,
+              "impressions": 3,
+              "position": 42.3,
               "query": "filigrane dans excel"
             },
             {
               "clicks": 0,
-              "impressions": 1,
-              "position": 49,
+              "impressions": 3,
+              "position": 49.3,
               "query": "filigrane sur excel"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 57,
+              "query": "filigrane excel"
             }
           ]
         },
@@ -1705,7 +1861,7 @@
       "kind": "refresh",
       "since": "2026-12-10",
       "title": "Find font from image in csharp",
-      "updatedAt": "2026-12-25T12:00:04+00:00",
+      "updatedAt": "2026-12-30T12:37:18+00:00",
       "url": "https://blog.aspose.cloud/he/ocr/find-font-from-image-in-csharp/",
       "windows": {
         "before28": {
@@ -1752,12 +1908,30 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 5,
-          "position": 20.2,
+          "end": "2026-12-27",
+          "impressions": 10,
+          "position": 16.9,
           "sessions": 3,
           "start": "2026-12-10",
           "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 15,
+              "query": "איזה גופן זה"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 16,
+              "query": "איזה פונט זה"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9,
+              "query": "זיהוי גופן"
+            },
             {
               "clicks": 0,
               "impressions": 1,
@@ -1802,7 +1976,7 @@
       "kind": "refresh",
       "since": "2026-10-26",
       "title": "Convert html to word using csharp",
-      "updatedAt": "2026-12-25T12:00:31+00:00",
+      "updatedAt": "2026-12-30T12:36:53+00:00",
       "url": "https://blog.aspose.cloud/html/convert-html-to-word-using-csharp/",
       "windows": {
         "before28": {
@@ -1858,7 +2032,7 @@
         "d90": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
+          "end": "2026-12-27",
           "impressions": 9,
           "position": 29.4,
           "sessions": 9,
@@ -1879,13 +2053,13 @@
       "kind": "post",
       "since": "2026-11-26",
       "title": "Add Text and Image Watermarks to Photos in Java with Aspose.Imaging Cloud SDK",
-      "updatedAt": "2026-12-25T12:00:32+00:00",
+      "updatedAt": "2026-12-30T12:37:08+00:00",
       "url": "https://blog.aspose.cloud/imaging/add-text-and-image-watermarks-to-photos-in-java-with-asposeimaging-cloud-sdk/",
       "windows": {
         "d30": {
           "clicks": 0,
-          "complete": false,
-          "end": "2026-12-22",
+          "complete": true,
+          "end": "2026-12-25",
           "impressions": 9,
           "position": 19.3,
           "sessions": 6,
@@ -1901,6 +2075,16 @@
           "sessions": 4,
           "start": "2026-11-26",
           "topQueries": []
+        },
+        "d90": {
+          "clicks": 0,
+          "complete": false,
+          "end": "2026-12-27",
+          "impressions": 9,
+          "position": 19.3,
+          "sessions": 7,
+          "start": "2026-11-26",
+          "topQueries": []
         }
       }
     },
@@ -1909,7 +2093,7 @@
       "kind": "post",
       "since": "2026-11-14",
       "title": "Batch Resize Images in Java with Aspose.Imaging Cloud SDK - High‑Performance Bulk Processing",
-      "updatedAt": "2026-12-25T11:59:48+00:00",
+      "updatedAt": "2026-12-30T12:36:55+00:00",
       "url": "https://blog.aspose.cloud/imaging/batch-resize-images-in-java-with-asposeimaging-cloud-sdk-highperformance-bulk-processing/",
       "windows": {
         "d30": {
@@ -1960,7 +2144,7 @@
         "d90": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
+          "end": "2026-12-27",
           "impressions": 43,
           "position": 19.0,
           "sessions": 8,
@@ -2005,7 +2189,7 @@
       "kind": "refresh",
       "since": "2026-12-23",
       "title": "Convert jpg to webp in java",
-      "updatedAt": "2026-12-25T12:00:20+00:00",
+      "updatedAt": "2026-12-30T12:37:03+00:00",
       "url": "https://blog.aspose.cloud/imaging/convert-jpg-to-webp-in-java/",
       "windows": {
         "before28": {
@@ -2042,6 +2226,23 @@
               "query": "java webp"
             }
           ]
+        },
+        "d7": {
+          "clicks": 0,
+          "complete": false,
+          "end": "2026-12-27",
+          "impressions": 4,
+          "position": 16.0,
+          "sessions": 2,
+          "start": "2026-12-23",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 2,
+              "position": 24.5,
+              "query": "java webp support"
+            }
+          ]
         }
       }
     },
@@ -2050,7 +2251,7 @@
       "kind": "refresh",
       "since": "2026-11-21",
       "title": "crop image java",
-      "updatedAt": "2026-12-25T12:00:23+00:00",
+      "updatedAt": "2026-12-30T12:37:29+00:00",
       "url": "https://blog.aspose.cloud/imaging/crop-image-in-java/",
       "windows": {
         "before28": {
@@ -2125,22 +2326,22 @@
         "d90": {
           "clicks": 2,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 165,
-          "position": 9.5,
+          "end": "2026-12-27",
+          "impressions": 186,
+          "position": 9.6,
           "sessions": 10,
           "start": "2026-11-21",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 60,
-              "position": 8.0,
+              "impressions": 69,
+              "position": 8.2,
               "query": "crop image java"
             },
             {
               "clicks": 0,
-              "impressions": 6,
-              "position": 10.3,
+              "impressions": 8,
+              "position": 10.2,
               "query": "java crop"
             }
           ]
@@ -2152,7 +2353,7 @@
       "kind": "refresh",
       "since": "2026-11-14",
       "title": "Grayscale image in java",
-      "updatedAt": "2026-12-25T12:00:24+00:00",
+      "updatedAt": "2026-12-30T12:37:19+00:00",
       "url": "https://blog.aspose.cloud/imaging/grayscale-image-in-java/",
       "windows": {
         "before28": {
@@ -2281,16 +2482,16 @@
         "d90": {
           "clicks": 8,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 5552,
-          "position": 5.8,
-          "sessions": 24,
+          "end": "2026-12-27",
+          "impressions": 5600,
+          "position": 5.9,
+          "sessions": 25,
           "start": "2026-11-14",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 2861,
-              "position": 5.6,
+              "impressions": 2868,
+              "position": 5.7,
               "query": "grayscale image"
             },
             {
@@ -2301,14 +2502,14 @@
             },
             {
               "clicks": 1,
-              "impressions": 340,
-              "position": 3.1,
+              "impressions": 346,
+              "position": 3.5,
               "query": "grayscale images"
             },
             {
               "clicks": 0,
-              "impressions": 229,
-              "position": 4.8,
+              "impressions": 231,
+              "position": 4.9,
               "query": "image grayscale"
             },
             {
@@ -2326,7 +2527,7 @@
       "kind": "refresh",
       "since": "2026-11-13",
       "title": "java resize image",
-      "updatedAt": "2026-12-25T11:59:49+00:00",
+      "updatedAt": "2026-12-30T12:37:38+00:00",
       "url": "https://blog.aspose.cloud/imaging/resize-image-in-java/",
       "windows": {
         "before28": {
@@ -2449,28 +2650,28 @@
         "d90": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 546,
-          "position": 15.6,
+          "end": "2026-12-27",
+          "impressions": 602,
+          "position": 16.2,
           "sessions": 3,
           "start": "2026-11-13",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 152,
-              "position": 16.8,
+              "impressions": 165,
+              "position": 17.0,
               "query": "java resize image"
             },
             {
               "clicks": 0,
-              "impressions": 82,
-              "position": 14.7,
+              "impressions": 89,
+              "position": 15.7,
               "query": "resize image java"
             },
             {
               "clicks": 0,
-              "impressions": 49,
-              "position": 9.4,
+              "impressions": 56,
+              "position": 11.4,
               "query": "resize image in java"
             },
             {
@@ -2494,7 +2695,7 @@
       "kind": "refresh",
       "since": "2026-12-09",
       "title": "Glb to fbx in java",
-      "updatedAt": "2026-12-25T11:59:50+00:00",
+      "updatedAt": "2026-12-30T12:37:39+00:00",
       "url": "https://blog.aspose.cloud/ja/3d/glb-to-fbx-in-java/",
       "windows": {
         "before28": {
@@ -2541,16 +2742,16 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 55,
-          "position": 7.7,
+          "end": "2026-12-27",
+          "impressions": 61,
+          "position": 7.8,
           "sessions": 0,
           "start": "2026-12-09",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 21,
-              "position": 9.7,
+              "impressions": 24,
+              "position": 9.6,
               "query": "glb fbx 変換"
             },
             {
@@ -2591,7 +2792,7 @@
       "kind": "refresh",
       "since": "2026-12-14",
       "title": "Insert webpage into powerpoint using java",
-      "updatedAt": "2026-12-25T12:00:25+00:00",
+      "updatedAt": "2026-12-30T12:37:20+00:00",
       "url": "https://blog.aspose.cloud/ja/slides/insert-webpage-into-powerpoint-using-java/",
       "windows": {
         "before28": {
@@ -2638,22 +2839,22 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 22,
-          "position": 14.5,
+          "end": "2026-12-27",
+          "impressions": 30,
+          "position": 15.2,
           "sessions": 3,
           "start": "2026-12-14",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 3,
-              "position": 13.7,
+              "impressions": 6,
+              "position": 15.8,
               "query": "パワーポイント webページ 埋め込み"
             },
             {
               "clicks": 0,
-              "impressions": 1,
-              "position": 20,
+              "impressions": 3,
+              "position": 17.3,
               "query": "パワポ html 埋め込み"
             },
             {
@@ -2667,6 +2868,12 @@
               "impressions": 1,
               "position": 16,
               "query": "パワーポイント web ページ 埋め込み"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 14,
+              "query": "パワーポイントにhtmlを埋め込む"
             }
           ]
         },
@@ -2712,7 +2919,7 @@
       "kind": "refresh",
       "since": "2026-12-10",
       "title": "Insert webpage into powerpoint using java",
-      "updatedAt": "2026-12-25T12:00:17+00:00",
+      "updatedAt": "2026-12-30T12:37:04+00:00",
       "url": "https://blog.aspose.cloud/ko/slides/insert-webpage-into-powerpoint-using-java/",
       "windows": {
         "before28": {
@@ -2759,16 +2966,16 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 41,
-          "position": 7.5,
+          "end": "2026-12-27",
+          "impressions": 44,
+          "position": 7.8,
           "sessions": 5,
           "start": "2026-12-10",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 20,
-              "position": 6.8,
+              "impressions": 21,
+              "position": 7.1,
               "query": "ppt html 넣기"
             },
             {
@@ -2779,8 +2986,8 @@
             },
             {
               "clicks": 0,
-              "impressions": 3,
-              "position": 6,
+              "impressions": 4,
+              "position": 8.2,
               "query": "ppt에 html 넣기"
             }
           ]
@@ -2821,7 +3028,7 @@
       "kind": "refresh",
       "since": "2026-11-25",
       "title": "convert pdf to pdf/a in python rest",
-      "updatedAt": "2026-12-25T11:59:41+00:00",
+      "updatedAt": "2026-12-30T12:36:47+00:00",
       "url": "https://blog.aspose.cloud/pdf/convert-pdf-to-pdf-a-using-python/",
       "windows": {
         "before28": {
@@ -2849,16 +3056,16 @@
         },
         "d30": {
           "clicks": 0,
-          "complete": false,
-          "end": "2026-12-22",
-          "impressions": 105,
-          "position": 7.6,
+          "complete": true,
+          "end": "2026-12-24",
+          "impressions": 111,
+          "position": 7.4,
           "sessions": 4,
           "start": "2026-11-25",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 81,
+              "impressions": 87,
               "position": 5.0,
               "query": "convert pdf to pdf/a in python rest"
             },
@@ -2898,6 +3105,35 @@
               "query": "python pdf to pdfa"
             }
           ]
+        },
+        "d90": {
+          "clicks": 0,
+          "complete": false,
+          "end": "2026-12-27",
+          "impressions": 130,
+          "position": 7.2,
+          "sessions": 4,
+          "start": "2026-11-25",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 105,
+              "position": 5,
+              "query": "convert pdf to pdf/a in python rest"
+            },
+            {
+              "clicks": 0,
+              "impressions": 12,
+              "position": 13,
+              "query": "python pdf to pdfa"
+            },
+            {
+              "clicks": 0,
+              "impressions": 9,
+              "position": 20.2,
+              "query": "convert pdf to pdf/a using python"
+            }
+          ]
         }
       }
     },
@@ -2906,7 +3142,7 @@
       "kind": "refresh",
       "since": "2026-12-08",
       "title": "Compress excel in csharp",
-      "updatedAt": "2026-12-25T11:59:51+00:00",
+      "updatedAt": "2026-12-30T12:36:48+00:00",
       "url": "https://blog.aspose.cloud/pt/cells/compress-excel-in-csharp/",
       "windows": {
         "before28": {
@@ -2953,9 +3189,9 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 10,
-          "position": 34.7,
+          "end": "2026-12-27",
+          "impressions": 11,
+          "position": 32.3,
           "sessions": 3,
           "start": "2026-12-08",
           "topQueries": [
@@ -3027,7 +3263,7 @@
       "kind": "refresh",
       "since": "2026-12-22",
       "title": "Unprotect excel using csharp",
-      "updatedAt": "2026-12-25T11:59:34+00:00",
+      "updatedAt": "2026-12-30T12:37:09+00:00",
       "url": "https://blog.aspose.cloud/pt/cells/unprotect-excel-using-csharp/",
       "windows": {
         "before28": {
@@ -3074,10 +3310,10 @@
         "d7": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 3,
-          "position": 7.3,
-          "sessions": 1,
+          "end": "2026-12-27",
+          "impressions": 15,
+          "position": 5.1,
+          "sessions": 2,
           "start": "2026-12-22",
           "topQueries": [
             {
@@ -3085,6 +3321,18 @@
               "impressions": 1,
               "position": 11,
               "query": "como tirar senha da planilha do excel"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9,
+              "query": "desbloquear excel protegido"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 10,
+              "query": "remover senha planilha excel"
             }
           ]
         }
@@ -3095,7 +3343,7 @@
       "kind": "refresh",
       "since": "2026-12-17",
       "title": "Set excel watermark csharp",
-      "updatedAt": "2026-12-25T12:00:27+00:00",
+      "updatedAt": "2026-12-30T12:37:40+00:00",
       "url": "https://blog.aspose.cloud/ru/cells/set-excel-watermark-csharp/",
       "windows": {
         "before28": {
@@ -3108,18 +3356,35 @@
           "start": "2026-11-19",
           "topQueries": []
         },
-        "d7": {
-          "clicks": 0,
+        "d30": {
+          "clicks": 1,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 21,
-          "position": 10.0,
+          "end": "2026-12-27",
+          "impressions": 44,
+          "position": 9.1,
           "sessions": 3,
           "start": "2026-12-17",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 2,
+              "impressions": 4,
+              "position": 10,
+              "query": "как убрать водяной знак в экселе"
+            }
+          ]
+        },
+        "d7": {
+          "clicks": 0,
+          "complete": true,
+          "end": "2026-12-23",
+          "impressions": 26,
+          "position": 9.7,
+          "sessions": 3,
+          "start": "2026-12-17",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 3,
               "position": 10,
               "query": "как убрать водяной знак в экселе"
             }
@@ -3132,7 +3397,7 @@
       "kind": "refresh",
       "since": "2026-12-23",
       "title": "Convert dcm to jpg in java",
-      "updatedAt": "2026-12-25T11:59:34+00:00",
+      "updatedAt": "2026-12-30T12:36:49+00:00",
       "url": "https://blog.aspose.cloud/ru/imaging/convert-dcm-to-jpg-in-java/",
       "windows": {
         "before28": {
@@ -3169,6 +3434,23 @@
               "query": "dcm file to jpg"
             }
           ]
+        },
+        "d7": {
+          "clicks": 0,
+          "complete": false,
+          "end": "2026-12-27",
+          "impressions": 3,
+          "position": 8.7,
+          "sessions": 1,
+          "start": "2026-12-23",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 9,
+              "query": "dcm в jpg"
+            }
+          ]
         }
       }
     },
@@ -3177,7 +3459,7 @@
       "kind": "refresh",
       "since": "2026-11-13",
       "title": ".net power point to pdf conversion sdk",
-      "updatedAt": "2026-12-25T11:59:44+00:00",
+      "updatedAt": "2026-12-30T12:37:13+00:00",
       "url": "https://blog.aspose.cloud/slides/convert-powerpoint-to-pdf-document-with-aspose-slides-cloud-sdk-for-net/",
       "windows": {
         "before28": {
@@ -3264,22 +3546,22 @@
         "d90": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 170,
-          "position": 10.8,
+          "end": "2026-12-27",
+          "impressions": 187,
+          "position": 10.9,
           "sessions": 7,
           "start": "2026-11-13",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 95,
+              "impressions": 107,
               "position": 10.1,
               "query": ".net power point to pdf conversion sdk"
             },
             {
               "clicks": 0,
-              "impressions": 47,
-              "position": 14.4,
+              "impressions": 52,
+              "position": 14.5,
               "query": "powerpoint to pdf sdk"
             },
             {
@@ -3297,7 +3579,7 @@
       "kind": "refresh",
       "since": "2026-12-21",
       "title": "Convert ppt to mp4 in csharp",
-      "updatedAt": "2026-12-25T12:00:08+00:00",
+      "updatedAt": "2026-12-30T12:37:31+00:00",
       "url": "https://blog.aspose.cloud/slides/convert-ppt-to-mp4-in-csharp/",
       "windows": {
         "before28": {
@@ -3341,32 +3623,85 @@
             }
           ]
         },
-        "d7": {
-          "clicks": 1,
+        "d30": {
+          "clicks": 2,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 9,
-          "position": 7.7,
-          "sessions": 4,
+          "end": "2026-12-27",
+          "impressions": 39,
+          "position": 11.9,
+          "sessions": 6,
           "start": "2026-12-21",
           "topQueries": [
             {
-              "clicks": 1,
-              "impressions": 1,
-              "position": 1,
-              "query": "конвертер pptx в mp4"
+              "clicks": 0,
+              "impressions": 4,
+              "position": 26.8,
+              "query": "convert pptx to mp4"
             },
             {
               "clicks": 0,
-              "impressions": 1,
-              "position": 6,
-              "query": "how to convert powerpoint to mp4"
+              "impressions": 3,
+              "position": 14,
+              "query": "ppt to mp4 converter"
             },
             {
               "clicks": 0,
-              "impressions": 1,
-              "position": 24,
+              "impressions": 3,
+              "position": 21.3,
               "query": "pptx to mp4"
+            },
+            {
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8,
+              "query": "how to change powerpoint to mp4"
+            },
+            {
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7,
+              "query": "ppsx to mp4"
+            }
+          ]
+        },
+        "d7": {
+          "clicks": 2,
+          "complete": true,
+          "end": "2026-12-27",
+          "impressions": 39,
+          "position": 11.9,
+          "sessions": 6,
+          "start": "2026-12-21",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 4,
+              "position": 26.8,
+              "query": "convert pptx to mp4"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 14,
+              "query": "ppt to mp4 converter"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 21.3,
+              "query": "pptx to mp4"
+            },
+            {
+              "clicks": 0,
+              "impressions": 2,
+              "position": 8,
+              "query": "how to change powerpoint to mp4"
+            },
+            {
+              "clicks": 0,
+              "impressions": 2,
+              "position": 7,
+              "query": "ppsx to mp4"
             }
           ]
         }
@@ -3377,7 +3712,7 @@
       "kind": "refresh",
       "since": "2026-12-22",
       "title": "Develop powerpoint viewer using dotnet cloud sdk",
-      "updatedAt": "2026-12-25T11:59:45+00:00",
+      "updatedAt": "2026-12-30T12:37:41+00:00",
       "url": "https://blog.aspose.cloud/slides/develop-powerpoint-viewer-using-dotnet-cloud-sdk/",
       "windows": {
         "before28": {
@@ -3424,23 +3759,41 @@
         "d7": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 14,
-          "position": 11.7,
-          "sessions": 2,
+          "end": "2026-12-27",
+          "impressions": 53,
+          "position": 15.5,
+          "sessions": 3,
           "start": "2026-12-22",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 8,
-              "position": 16.5,
+              "impressions": 29,
+              "position": 15.9,
               "query": "web pptx sdk"
             },
             {
               "clicks": 0,
-              "impressions": 5,
-              "position": 5.4,
+              "impressions": 7,
+              "position": 7.3,
               "query": "c# powerpoint viewer"
+            },
+            {
+              "clicks": 0,
+              "impressions": 6,
+              "position": 19.3,
+              "query": "desktop pptx sdk"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 23.3,
+              "query": "server pptx sdk"
+            },
+            {
+              "clicks": 0,
+              "impressions": 2,
+              "position": 22,
+              "query": "net pptx api"
             }
           ]
         }
@@ -3451,7 +3804,7 @@
       "kind": "refresh",
       "since": "2026-12-16",
       "title": "Add watermark in excel csharp",
-      "updatedAt": "2026-12-25T12:00:10+00:00",
+      "updatedAt": "2026-12-30T12:37:21+00:00",
       "url": "https://blog.aspose.cloud/th/cells/add-watermark-in-excel-csharp/",
       "windows": {
         "before28": {
@@ -3498,9 +3851,9 @@
         "d30": {
           "clicks": 1,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 86,
-          "position": 8.0,
+          "end": "2026-12-27",
+          "impressions": 138,
+          "position": 7.3,
           "sessions": 4,
           "start": "2026-12-16",
           "topQueries": [
@@ -3512,8 +3865,8 @@
             },
             {
               "clicks": 0,
-              "impressions": 3,
-              "position": 7.3,
+              "impressions": 4,
+              "position": 5.8,
               "query": "ใส่ลายน้ําใน excel"
             },
             {
@@ -3525,14 +3878,14 @@
             {
               "clicks": 0,
               "impressions": 2,
-              "position": 11,
-              "query": "ลายน้ําใน excel"
+              "position": 8.5,
+              "query": "ลายน้ำ excel"
             },
             {
               "clicks": 0,
               "impressions": 2,
-              "position": 10,
-              "query": "สร้างลายน้ําใน excel"
+              "position": 11,
+              "query": "ลายน้ําใน excel"
             }
           ]
         },
@@ -3584,7 +3937,7 @@
       "kind": "refresh",
       "since": "2026-12-21",
       "title": "Set excel watermark csharp",
-      "updatedAt": "2026-12-25T11:59:42+00:00",
+      "updatedAt": "2026-12-30T12:36:56+00:00",
       "url": "https://blog.aspose.cloud/th/cells/set-excel-watermark-csharp/",
       "windows": {
         "before28": {
@@ -3616,13 +3969,23 @@
             }
           ]
         },
-        "d7": {
+        "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 0,
-          "position": null,
-          "sessions": 2,
+          "end": "2026-12-27",
+          "impressions": 1,
+          "position": 7.0,
+          "sessions": 3,
+          "start": "2026-12-21",
+          "topQueries": []
+        },
+        "d7": {
+          "clicks": 0,
+          "complete": true,
+          "end": "2026-12-27",
+          "impressions": 1,
+          "position": 7.0,
+          "sessions": 3,
           "start": "2026-12-21",
           "topQueries": []
         }
@@ -3633,7 +3996,7 @@
       "kind": "refresh",
       "since": "2026-12-14",
       "title": "Convert html to ppt in csharp",
-      "updatedAt": "2026-12-25T11:59:43+00:00",
+      "updatedAt": "2026-12-30T12:36:57+00:00",
       "url": "https://blog.aspose.cloud/th/slides/convert-html-to-ppt-in-csharp/",
       "windows": {
         "before28": {
@@ -3649,7 +4012,7 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
+          "end": "2026-12-27",
           "impressions": 4,
           "position": 9.5,
           "sessions": 2,
@@ -3687,7 +4050,7 @@
       "kind": "refresh",
       "since": "2026-11-13",
       "title": "decrypt pdf",
-      "updatedAt": "2026-12-25T11:59:52+00:00",
+      "updatedAt": "2026-12-30T12:37:05+00:00",
       "url": "https://blog.aspose.cloud/total/encrypt-and-decrypt-pdf-files-with-curl/",
       "windows": {
         "before28": {
@@ -3723,10 +4086,10 @@
         "d90": {
           "clicks": 1,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 10,
-          "position": 28.2,
-          "sessions": 4,
+          "end": "2026-12-27",
+          "impressions": 12,
+          "position": 25.5,
+          "sessions": 5,
           "start": "2026-11-13",
           "topQueries": []
         }
@@ -3737,7 +4100,7 @@
       "kind": "refresh",
       "since": "2026-12-16",
       "title": "Compress excel using csharp",
-      "updatedAt": "2026-12-25T11:59:36+00:00",
+      "updatedAt": "2026-12-30T12:37:06+00:00",
       "url": "https://blog.aspose.cloud/tr/cells/compress-excel-using-csharp/",
       "windows": {
         "before28": {
@@ -3782,43 +4145,43 @@
           ]
         },
         "d30": {
-          "clicks": 0,
+          "clicks": 1,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 10,
-          "position": 13.7,
-          "sessions": 3,
+          "end": "2026-12-27",
+          "impressions": 27,
+          "position": 14.9,
+          "sessions": 4,
           "start": "2026-12-16",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 1,
-              "position": 20,
+              "impressions": 6,
+              "position": 9.8,
+              "query": "excel sıkıştırma"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 17.3,
               "query": "excel boyut küçültme"
+            },
+            {
+              "clicks": 0,
+              "impressions": 2,
+              "position": 14,
+              "query": "excel dosyası boyut küçültme"
+            },
+            {
+              "clicks": 1,
+              "impressions": 1,
+              "position": 33,
+              "query": "dosya boyutu küçültme excel"
             },
             {
               "clicks": 0,
               "impressions": 1,
               "position": 18,
               "query": "excel boyutu küçültme"
-            },
-            {
-              "clicks": 0,
-              "impressions": 1,
-              "position": 9,
-              "query": "excel dosya boyutu küçültme"
-            },
-            {
-              "clicks": 0,
-              "impressions": 1,
-              "position": 11,
-              "query": "excel dosyası boyut küçültme"
-            },
-            {
-              "clicks": 0,
-              "impressions": 1,
-              "position": 9,
-              "query": "excel sıkıştırma"
             }
           ]
         },
@@ -3870,7 +4233,7 @@
       "kind": "refresh",
       "since": "2026-12-14",
       "title": "Convert word to markdown in csharp",
-      "updatedAt": "2026-12-25T11:59:53+00:00",
+      "updatedAt": "2026-12-30T12:37:14+00:00",
       "url": "https://blog.aspose.cloud/vi/words/convert-word-to-markdown-in-csharp/",
       "windows": {
         "before28": {
@@ -3905,7 +4268,7 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
+          "end": "2026-12-27",
           "impressions": 2,
           "position": 9.5,
           "sessions": 3,
@@ -3929,7 +4292,7 @@
       "kind": "refresh",
       "since": "2026-12-08",
       "title": "Export wordpress posts to msword documents",
-      "updatedAt": "2026-12-25T11:59:46+00:00",
+      "updatedAt": "2026-12-30T12:37:22+00:00",
       "url": "https://blog.aspose.cloud/words/export-wordpress-posts-to-msword-documents/",
       "windows": {
         "before28": {
@@ -3976,16 +4339,16 @@
         "d30": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 86,
-          "position": 9.1,
-          "sessions": 8,
+          "end": "2026-12-27",
+          "impressions": 106,
+          "position": 10.3,
+          "sessions": 11,
           "start": "2026-12-08",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 9,
-              "position": 14.8,
+              "impressions": 13,
+              "position": 16,
               "query": "export wordpress posts to word"
             },
             {
@@ -4026,7 +4389,7 @@
       "kind": "refresh",
       "since": "2026-12-23",
       "title": "Perform mail merge in a word document",
-      "updatedAt": "2026-12-25T12:00:10+00:00",
+      "updatedAt": "2026-12-30T12:37:10+00:00",
       "url": "https://blog.aspose.cloud/words/perform-mail-merge-in-a-word-document/",
       "windows": {
         "before28": {
@@ -4038,6 +4401,16 @@
           "sessions": 2,
           "start": "2026-11-25",
           "topQueries": []
+        },
+        "d7": {
+          "clicks": 0,
+          "complete": false,
+          "end": "2026-12-27",
+          "impressions": 4,
+          "position": 21.0,
+          "sessions": 3,
+          "start": "2026-12-23",
+          "topQueries": []
         }
       }
     },
@@ -4046,7 +4419,7 @@
       "kind": "refresh",
       "since": "2026-11-22",
       "title": "Convert html to word using csharp",
-      "updatedAt": "2026-12-25T12:00:12+00:00",
+      "updatedAt": "2026-12-30T12:36:58+00:00",
       "url": "https://blog.aspose.cloud/zh-tw/html/convert-html-to-word-using-csharp/",
       "windows": {
         "before28": {
@@ -4157,21 +4530,21 @@
         "d90": {
           "clicks": 0,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 144,
-          "position": 6.8,
+          "end": "2026-12-27",
+          "impressions": 153,
+          "position": 6.9,
           "sessions": 5,
           "start": "2026-11-22",
           "topQueries": [
             {
               "clicks": 0,
-              "impressions": 73,
-              "position": 6.4,
+              "impressions": 79,
+              "position": 6.6,
               "query": "html轉word"
             },
             {
               "clicks": 0,
-              "impressions": 17,
+              "impressions": 18,
               "position": 6.3,
               "query": "html 轉 word"
             },
@@ -4202,7 +4575,7 @@
       "kind": "refresh",
       "since": "2026-11-23",
       "title": "Zip to jpg online",
-      "updatedAt": "2026-12-25T11:59:55+00:00",
+      "updatedAt": "2026-12-30T12:37:32+00:00",
       "url": "https://blog.groupdocs.cloud/conversion/zip-to-jpg-online/",
       "windows": {
         "before28": {
@@ -4331,16 +4704,16 @@
         "d90": {
           "clicks": 11,
           "complete": false,
-          "end": "2026-12-22",
-          "impressions": 792,
-          "position": 12.6,
-          "sessions": 16,
+          "end": "2026-12-27",
+          "impressions": 805,
+          "position": 13.1,
+          "sessions": 19,
           "start": "2026-11-23",
           "topQueries": [
             {
               "clicks": 7,
-              "impressions": 431,
-              "position": 8.6,
+              "impressions": 434,
+              "position": 8.8,
               "query": "zip to jpg"
             },
             {
@@ -4351,8 +4724,8 @@
             },
             {
               "clicks": 0,
-              "impressions": 16,
-              "position": 23.2,
+              "impressions": 17,
+              "position": 23.1,
               "query": "zip file to jpg"
             },
             {
@@ -4363,9 +4736,121 @@
             },
             {
               "clicks": 0,
-              "impressions": 13,
-              "position": 12.3,
+              "impressions": 14,
+              "position": 13.6,
               "query": "zip to image"
+            }
+          ]
+        }
+      }
+    },
+    "https://blog.groupdocs.cloud/fa/conversion/free-online-html-to-pdf-converter-convert-html-file-to-pdf/": {
+      "brand": "groupdocs.cloud",
+      "kind": "refresh",
+      "since": "2026-12-27",
+      "title": "Free online html to pdf converter convert html file to pdf",
+      "updatedAt": "2026-12-30T12:37:00+00:00",
+      "url": "https://blog.groupdocs.cloud/fa/conversion/free-online-html-to-pdf-converter-convert-html-file-to-pdf/",
+      "windows": {
+        "before28": {
+          "clicks": 4,
+          "complete": true,
+          "end": "2026-12-26",
+          "impressions": 59,
+          "position": 11.6,
+          "sessions": 6,
+          "start": "2026-11-29",
+          "topQueries": [
+            {
+              "clicks": 1,
+              "impressions": 5,
+              "position": 11.2,
+              "query": "تبدیل فایل html به pdf آنلاین"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 13.7,
+              "query": "تبدیل کد html به pdf"
+            },
+            {
+              "clicks": 0,
+              "impressions": 2,
+              "position": 33.5,
+              "query": "تبدیل html به pdf"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 22,
+              "query": "تبدیل html به فایل"
+            },
+            {
+              "clicks": 0,
+              "impressions": 1,
+              "position": 30,
+              "query": "تبدیل اچ تی ام ال به پی دی اف"
+            }
+          ]
+        },
+        "d7": {
+          "clicks": 0,
+          "complete": false,
+          "end": "2026-12-27",
+          "impressions": 1,
+          "position": 6.0,
+          "sessions": 2,
+          "start": "2026-12-27",
+          "topQueries": []
+        }
+      }
+    },
+    "https://blog.groupdocs.cloud/th/merger/online-bank-statement-password-remover/": {
+      "brand": "groupdocs.cloud",
+      "kind": "refresh",
+      "since": "2026-12-29",
+      "title": "Online bank statement password remover",
+      "updatedAt": "2026-12-30T12:37:16+00:00",
+      "url": "https://blog.groupdocs.cloud/th/merger/online-bank-statement-password-remover/",
+      "windows": {
+        "before28": {
+          "clicks": 15,
+          "complete": true,
+          "end": "2026-12-28",
+          "impressions": 738,
+          "position": 7.6,
+          "sessions": 18,
+          "start": "2026-12-01",
+          "topQueries": [
+            {
+              "clicks": 0,
+              "impressions": 9,
+              "position": 9.4,
+              "query": "รหัสผ่านดูสเตทเม้น"
+            },
+            {
+              "clicks": 0,
+              "impressions": 9,
+              "position": 9.2,
+              "query": "รหัสผ่านเข้าดูสเตทเม้น"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 10.3,
+              "query": "ปลดล็อคสเตทเม้น"
+            },
+            {
+              "clicks": 0,
+              "impressions": 3,
+              "position": 10,
+              "query": "รหัสเปิดไฟล์ statement"
+            },
+            {
+              "clicks": 0,
+              "impressions": 2,
+              "position": 11,
+              "query": "รหัสผ่าน statement"
             }
           ]
         }
