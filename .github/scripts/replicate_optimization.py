@@ -7,15 +7,19 @@ dispatches this workflow. We:
 
   1. read the source commit's before/after of the source language file and
      the target language file's current version from the blog repo,
-  2. split all three into sections by their "## " headings (anchors such as
-     {#Reduce-Excel-File-Size-using-cURL-Commands} are the same in every
-     language, so sections line up),
+  2. split all three into sections by their "## " headings and line them up
+     (by anchor such as {#Reduce-Excel-File-Size-using-cURL-Commands}, then
+     by heading text within the source, then by position),
   3. for every section the source commit changed, ask the LLM to make the
      same change to the target's section, in the target language - code is
      copied exactly (only comments translated), untouched sections are never
-     sent to the LLM,
+     sent to the LLM. Sections the source added are translated whole and
+     inserted at the same place; sections it removed are removed; a moved
+     section moves; an anchor added to or dropped from a heading is copied,
   4. apply tag changes directly (tags are the same English list in every
-     language file), and title/description only when asked,
+     language file), and title/description only when asked; other front-matter
+     fields the source added, changed or removed (cover, showtoc, steps, faqs)
+     are copied, their text translated,
   5. check the result (code identical to the source, headings kept, no text
      left in the source language, links that exist), then open a PR on the
      blog repo for review. Nothing is merged.
@@ -151,34 +155,64 @@ def sections(body: str) -> list[dict]:
     return out
 
 
-def align(src: list[dict], tgt: list[dict]) -> dict[str, int]:
-    """source section key -> index in target. By anchor first, then by position
-    for sections without anchors (translations keep the same order)."""
-    by_key = {s["key"]: i for i, s in enumerate(tgt)}
-    out = {}
-    for i, s in enumerate(src):
-        if s["key"] in by_key:
-            out[s["key"]] = by_key[s["key"]]
-        elif len(src) == len(tgt):
-            out[s["key"]] = i
+def anchor_key(s: dict) -> str | None:
+    return None if s["key"].startswith("_") else s["key"]
+
+
+def heading_key(s: dict) -> str | None:
+    return ANCHOR_RE.sub("", s["heading"][3:]).strip().lower() or None
+
+
+def pair(src: list[dict], dst: list[dict], keys) -> dict[int, int]:
+    """src section index -> dst section index. The intros always pair. Then for each
+    key function in turn, sections whose key is unique on both sides pair up. Last,
+    unpaired sections lying between the same two paired neighbours pair by position
+    when both sides have the same number of them (a renamed heading, a translated
+    file whose anchor differs)."""
+    out = {0: 0}
+    for key in keys:
+        idx: dict[str, list[int]] = {}
+        for i, s in enumerate(dst):
+            k = key(s)
+            if k and i not in out.values():
+                idx.setdefault(k, []).append(i)
+        seen: dict[str, int] = {}
+        for j, s in enumerate(src):
+            k = key(s)
+            if k:
+                seen[k] = seen.get(k, 0) + 1
+        for j, s in enumerate(src):
+            k = key(s)
+            if j in out or not k or seen[k] != 1 or len(idx.get(k, [])) != 1:
+                continue
+            out[j] = idx[k][0]
+    paired = sorted(out)
+    used = set(out.values())
+    for j0, j1 in zip(paired, paired[1:] + [len(src)]):
+        i0, i1 = out[j0], out[j1] if j1 in out else len(dst)
+        if i1 <= i0:
+            continue
+        gap_src = [j for j in range(j0 + 1, j1) if j not in out]
+        gap_dst = [i for i in range(i0 + 1, i1) if i not in used]
+        if gap_src and len(gap_src) == len(gap_dst):
+            out.update(zip(gap_src, gap_dst))
+            used.update(gap_dst)
     return out
 
 
-def reorder_sections(texts: list[str], src_after: list[dict], where: dict[str, int]) -> tuple[list[str], bool]:
-    """Put the target sections that match a source section into the source's new
-    order. They swap among the slots they already occupy; unmatched target sections
-    stay where they are. Each slot keeps its own surrounding blank lines, so a section
-    moved off the end of the file still gets separated from the next one."""
-    slots = sorted(where[s["key"]] for s in src_after if s["key"] in where)
-    order = [where[s["key"]] for s in src_after if s["key"] in where]
-    if order == slots:
-        return texts, False
-    out = list(texts)
-    for slot, i in zip(slots, order):
-        lead = re.match(r"^\n*", texts[slot]).group(0)
-        trail = re.search(r"\n*$", texts[slot]).group(0)
-        out[slot] = lead + texts[i].strip("\n") + trail
-    return out, True
+def carry_anchor(tgt_heading: str, before: str, after: str) -> str:
+    """The target's heading with the source's anchor change ({#...} added or removed) applied."""
+    ab, aa = ANCHOR_RE.search(before), ANCHOR_RE.search(after)
+    if (ab.group(1) if ab else None) == (aa.group(1) if aa else None) or not tgt_heading:
+        return tgt_heading
+    base = ANCHOR_RE.sub("", tgt_heading).rstrip()
+    return base + ("{#" + aa.group(1) + "}" if aa else "")
+
+
+def body_of(text: str) -> str:
+    """A section without its heading line."""
+    lines = text.split("\n")
+    return norm("\n".join(lines[1:] if lines and HEADING_RE.match(lines[0]) else lines))
 
 
 def norm(t: str) -> str:
@@ -304,6 +338,80 @@ def meta_value(fm: str, key: str) -> str | None:
     return m.group(1).strip() if m else None
 
 
+# Other front-matter fields an optimization adds or changes (cover, showtoc, steps,
+# faqs, ...). Never copied: fields that differ by language on purpose or are
+# handled above.
+FM_SKIP = {"url", "aliases", "author", "date", "lastmod", "draft", "tags", "translationKey", *META_KEYS}
+FM_KEY_RE = re.compile(r"^([A-Za-z_][\w-]*):")
+
+
+def fm_blocks(fm: str) -> list[tuple[str, str]]:
+    """Top-level front-matter fields in order: (key, text incl. continuation lines)."""
+    inner = re.sub(r"^---\n|---\n?$", "", fm)
+    out: list[list] = []
+    for line in inner.split("\n"):
+        m = FM_KEY_RE.match(line)
+        if m:
+            out.append([m.group(1), [line]])
+        elif out:
+            out[-1][1].append(line)
+    return [(k, "\n".join(lines).rstrip("\n")) for k, lines in out]
+
+
+def needs_translation(block: str) -> bool:
+    """False when the value is only booleans/numbers/paths - copied as is."""
+    try:
+        import yaml
+        value = yaml.safe_load(block)
+    except Exception:
+        return True
+    def texty(v) -> bool:
+        if isinstance(v, dict):
+            return any(texty(x) for k, x in v.items() if k not in ("image", "src", "url", "link", "relative", "hidden"))
+        if isinstance(v, list):
+            return any(texty(x) for x in v)
+        return isinstance(v, str) and bool(re.search(r"\s", v.strip())) and not re.match(r"^\S+\.(png|jpe?g|gif|svg|webp)$", v.strip())
+    return texty(value)
+
+
+def apply_fm_blocks(fm_b: str, fm_a: str, fm_t: str, translate) -> tuple[str, list[str]]:
+    """Copy fields the source added, changed or removed into the target front matter.
+    translate(key, before_block, after_block, current_block) -> new block text."""
+    b, a, t = dict(fm_blocks(fm_b)), fm_blocks(fm_a), fm_blocks(fm_t)
+    a_keys = [k for k, _ in a]
+    a_map = dict(a)
+    tgt = [[k, v] for k, v in t]
+    done = []
+    for key in [k for k in a_keys if k not in FM_SKIP] + [k for k in b if k not in a_map and k not in FM_SKIP]:
+        before, after = b.get(key), a_map.get(key)
+        if before is not None and after is not None and norm(before) == norm(after):
+            continue
+        cur = next((x for x in tgt if x[0] == key), None)
+        if after is None:
+            if cur:
+                tgt.remove(cur)
+                done.append(f"{key} (removed)")
+            continue
+        if cur and norm(cur[1]) == norm(after):
+            continue
+        new = translate(key, before or "", after, cur[1] if cur else "") if needs_translation(after) else after
+        if cur:
+            cur[1] = new
+        else:
+            # after the nearest field that precedes it in the source and exists in the target
+            pos = len(tgt)
+            for prev in reversed(a_keys[:a_keys.index(key)]):
+                hit = next((n for n, x in enumerate(tgt) if x[0] == prev), None)
+                if hit is not None:
+                    pos = hit + 1
+                    break
+            tgt.insert(pos, [key, new])
+        done.append(key)
+    if not done:
+        return fm_t, []
+    return "---\n" + "\n".join(v for _, v in tgt) + "\n---\n", done
+
+
 # ------------------------------------------------------------------ llm
 
 SYSTEM = """You update one section of a translated technical blog post (Hugo markdown) so it gets the same edits that were made to another language version of the same post.
@@ -426,6 +534,39 @@ def replicate_section(client, model, ctx: dict, src_b: str, src_a: str, tgt: str
     raise RuntimeError(f"Section \"{heading or 'intro'}\": {problem}")
 
 
+NEW_SYSTEM = """You translate one new section of a technical blog post (Hugo markdown) from {source_name} into {target_name}. The section was just added to the {source_name} version and must be added to the {target_name} version.
+
+Rules:
+1. Translate all prose, including the "## " heading line, into natural, fluent {target_name}. Never leave text in {source_name}. Keep a heading anchor such as {{#...}} exactly as it is.
+2. Code blocks: copy the code exactly - same lines, identifiers, strings, URLs, flags, indentation. Only translate the text of code comments. Copy the ``` fence lines exactly.
+3. Links to blog.{brand}: where the section links to /{source_prefix}..., link to the same page under /{target_prefix}... instead. Translate the link text. Other links and reference-style links ([text][n]): keep as they are.
+4. Images and figure shortcodes: keep src, width and height; translate alt and caption text.
+5. Keep the markdown structure (lists, numbering, bold, inline code, shortcodes) exactly.
+
+Return only the translated section between the lines <<<SECTION and SECTION>>>, nothing else."""
+
+
+def translate_new_section(client, model, ctx: dict, src: str) -> str:
+    user = f"[SECTION]\n{src}\n[/SECTION]"
+    system = NEW_SYSTEM.format(**ctx)
+    problem = None
+    for _ in range(2):
+        raw = ask(client, model, system, user if not problem else
+                  user + f"\n\nYour previous answer was rejected: {problem}. Fix that and answer again.")
+        out = extract(raw)
+        if out is None:
+            problem = "the answer was not between <<<SECTION and SECTION>>>"
+            continue
+        if src.startswith("## ") and not out.startswith("## "):
+            problem = "the section must start with its translated \"## \" heading line"
+            continue
+        problem = check_section(out, src, "", ctx["source_lang"], ctx["target_lang"], "")
+        if not problem:
+            return out
+        print(f"   check failed: {problem}")
+    raise RuntimeError(f"New section \"{ANCHOR_RE.sub('', src.split(chr(10), 1)[0][3:]).strip()}\": {problem}")
+
+
 def translate_meta(client, model, ctx: dict, key: str, before: str, after: str, current: str) -> str:
     raw = ask(client, model,
               f"You translate one front-matter field of a blog post into {ctx['target_name']}. Return only the new value between <<<SECTION and SECTION>>>, keeping the same quoting style as CURRENT.",
@@ -435,6 +576,45 @@ def translate_meta(client, model, ctx: dict, key: str, before: str, after: str, 
     if not out or "\n" in out.strip():
         raise RuntimeError(f"Couldn't translate {key}")
     return out.strip()
+
+
+def translate_fm_block(client, model, ctx: dict, key: str, before: str, after: str, current: str) -> str:
+    """A front-matter field (YAML, may span lines) in the target language."""
+    import yaml
+    user = (f"Field: {key}\nSource ({ctx['source_name']}) before:\n{before or '(not present)'}\n\n"
+            f"Source after:\n{after}\n\nCURRENT ({ctx['target_name']}):\n{current or '(not present)'}\n\n"
+            "Produce the field for the target file: same YAML structure, keys, indentation, quoting style and "
+            "list layout as Source after; image paths, booleans, numbers, URLs and code (`...`) copied exactly; "
+            f"all human-readable text in natural {ctx['target_name']} (reuse CURRENT's wording where the source "
+            "text didn't change).")
+    system = (f"You translate one YAML front-matter field of a Hugo blog post into {ctx['target_name']}. "
+              "Return only the field, starting with its key line, between <<<SECTION and SECTION>>>.")
+    problem = None
+    for _ in range(2):
+        out = extract(ask(client, model, system, user if not problem else user + f"\n\nRejected: {problem}. Fix it."))
+        if out is None:
+            problem = "not between <<<SECTION and SECTION>>>"
+            continue
+        out = out.strip("\n")
+        if not out.startswith(f"{key}:"):
+            problem = f"must start with '{key}:'"
+            continue
+        try:
+            got, want = yaml.safe_load(out), yaml.safe_load(after)
+        except Exception as e:
+            problem = f"not valid YAML ({e})"
+            continue
+        if type(got.get(key)) is not type(want.get(key)) or (
+                isinstance(want.get(key), list) and len(got[key]) != len(want[key])):
+            problem = "structure differs from the source (type or number of items)"
+            continue
+        for pattern, langs in SCRIPTS.values():
+            if ctx["source_lang"] in langs and ctx["target_lang"] not in langs and len(re.findall(pattern, out)) > 15:
+                problem = f"text still in {ctx['source_name']}"
+                break
+        else:
+            return out
+    raise RuntimeError(f"Front matter \"{key}\": {problem}")
 
 
 # ------------------------------------------------------------------ links
@@ -487,14 +667,12 @@ def run(job: dict, repo: Repo, dry_out: str | None = None) -> dict:
     sb, sa, st = sections(body_b), sections(body_a), sections(body_t)
     warnings: list[str] = []
 
-    keys_b, keys_a = [s["key"] for s in sb], [s["key"] for s in sa]
-    reordered = keys_b != keys_a
-    # A pure reorder (same sections, new order) is replicated by moving the target's
-    # sections; matched by anchor, so it works across languages. Sections without an
-    # anchor get positional keys, so moving one shows up as add/remove and is refused.
-    if reordered and (sorted(keys_b) != sorted(keys_a) or len(set(keys_a)) != len(keys_a)):
-        raise RuntimeError("The source commit added or removed sections - replicate that by hand.")
-    where = align(sa, st)
+    # Source before -> after (same language): by anchor, then heading text, then by
+    # position. Source before -> target: by anchor, then by position. Composed, that
+    # gives each source-after section its target section; the rest are new sections.
+    a_to_b = pair(sa, sb, (anchor_key, heading_key))
+    b_to_t = pair(sb, st, (anchor_key,))
+    where = {j: b_to_t[i] for j, i in a_to_b.items() if i in b_to_t}
     ctx = {"source_lang": job["sourceLang"], "target_lang": job["targetLang"],
            "source_name": LANG_NAMES.get(job["sourceLang"], job["sourceLang"]),
            "target_name": LANG_NAMES.get(job["targetLang"], job["targetLang"]),
@@ -502,44 +680,114 @@ def run(job: dict, repo: Repo, dry_out: str | None = None) -> dict:
            "source_prefix": "" if job["sourceLang"] == "en" else job["sourceLang"] + "/",
            "target_prefix": "" if job["targetLang"] == "en" else job["targetLang"] + "/"}
 
-    by_key_b = {s["key"]: s for s in sb}
-    changed = [(by_key_b[a["key"]], a) for a in sa if norm(by_key_b[a["key"]]["text"]) != norm(a["text"])]
-    todo, skipped = [], []
-    for b, a in changed:
+    def label_of(heading: str) -> str:
+        return ANCHOR_RE.sub("", heading[3:]).strip() or "Intro"
+
+    todo, heading_only, skipped = [], [], []
+    for j, a in enumerate(sa):
+        if j not in a_to_b:
+            continue
+        b = sb[a_to_b[j]]
+        if norm(b["text"]) == norm(a["text"]):
+            continue
+        i = where.get(j)
+        label = label_of(st[i]["heading"] if i is not None else a["heading"])
+        if i is None:
+            warnings.append(f"Section \"{label}\" has no matching section in the target - skipped.")
+            continue
+        new_heading = carry_anchor(st[i]["heading"], b["heading"], a["heading"])
+        if body_of(b["text"]) == body_of(a["text"]):
+            if new_heading != st[i]["heading"]:
+                heading_only.append((i, new_heading, label))
+            continue
         kind = section_kind(b["text"], a["text"])
-        heading = st[where[a["key"]]]["heading"] if a["key"] in where else a["heading"]
-        label = heading[3:].split("{#")[0].strip() or "Intro"
         if not want[kind]:
             skipped.append(f"{label} ({kind}, option off)")
             continue
-        if a["key"] not in where:
-            warnings.append(f"Section \"{label}\" has no matching section in the target - skipped.")
+        todo.append((b, a, i, new_heading, label, kind))
+
+    # Sections the source added: translated whole, inserted after the target section
+    # that matches the one before it in the source.
+    added, removed = [], []
+    for j, a in enumerate(sa):
+        if j in a_to_b:
             continue
-        todo.append((b, a, where[a["key"]], label, kind))
+        label = label_of(a["heading"])
+        if not want["content"]:
+            skipped.append(f"New section {label} (content, option off)")
+            continue
+        k = j - 1
+        while k > 0 and k not in a_to_b:
+            k -= 1
+        if k not in where:
+            warnings.append(f"New section \"{label}\": couldn't tell where it goes in the target - skipped, add it by hand.")
+            continue
+        added.append((j, where[k], label))
+    for i, b in enumerate(sb):
+        if i in a_to_b.values():
+            continue
+        label = label_of(b["heading"])
+        if not want["content"]:
+            skipped.append(f"Removed section {label} (content, option off)")
+        elif i in b_to_t:
+            removed.append((b_to_t[i], label))
+        else:
+            warnings.append(f"Removed section \"{label}\" has no matching section in the target - nothing removed.")
 
     client = model = None
-    if todo or (want["meta"] and any(meta_value(fm_b, k) != meta_value(fm_a, k) for k in META_KEYS)):
+    if todo or added or (want["meta"] and any(meta_value(fm_b, k) != meta_value(fm_a, k) for k in META_KEYS)):
         client, model = llm_client()
 
     new_sections = [s["text"] for s in st]
     done = []
-    for b, a, i, label, kind in todo:
+    for i, new_heading, label in heading_only:
+        new_sections[i] = new_sections[i].replace(st[i]["heading"], new_heading, 1)
+        done.append(f"{label} (heading anchor)")
+    for b, a, i, new_heading, label, kind in todo:
         print(f"→ {label} ({kind})")
         sys.stdout.flush()
-        out = replicate_section(client, model, ctx,
-                                b["text"].strip("\n"), a["text"].strip("\n"), st[i]["text"].strip("\n"), st[i]["heading"])
+        tgt = st[i]["text"].strip("\n")
+        if new_heading != st[i]["heading"]:
+            tgt = tgt.replace(st[i]["heading"], new_heading, 1)
+        out = replicate_section(client, model, ctx, b["text"].strip("\n"), a["text"].strip("\n"), tgt, new_heading)
         # keep the blank lines around the section as they were
         lead = re.match(r"^\n*", st[i]["text"]).group(0)
         trail = re.search(r"\n*$", st[i]["text"]).group(0)
         new_sections[i] = lead + out + trail
         done.append(label)
 
-    if reordered:
-        new_sections, moved = reorder_sections(new_sections, sa, where)
-        if moved:
-            done.append("Section order")
-        elif sum(s["key"] in where for s in sa if not s["key"].startswith("_")) < 2:
-            warnings.append("The source reordered sections but the target's sections could not be matched - order left as is.")
+    new_texts: dict[int, list[str]] = {}  # target index -> new sections that go after it
+    for j, after, label in added:
+        print(f"→ new section {label}")
+        sys.stdout.flush()
+        out = translate_new_section(client, model, ctx, sa[j]["text"].strip("\n"))
+        new_texts.setdefault(after, []).append(out + re.search(r"\n*$", sa[j]["text"]).group(0))
+        done.append(f"New section: {label}")
+    for i, label in removed:
+        done.append(f"Removed section: {label}")
+
+    # Matched sections take the source's order, among the slots they occupy.
+    order = [where[j] for j in range(len(sa)) if j in where]
+    slots = sorted(order)
+    content_at = dict(zip(slots, order))
+    if order != slots:
+        done.append("Section order")
+    gone = {i for i, _ in removed}
+    out_list = []
+    for slot in range(len(st)):
+        i = content_at.get(slot, slot)
+        if i not in gone:
+            if slot in content_at and i != slot:
+                lead = re.match(r"^\n*", new_sections[slot]).group(0)
+                trail = re.search(r"\n*$", new_sections[slot]).group(0)
+                out_list.append(lead + new_sections[i].strip("\n") + trail)
+            else:
+                out_list.append(new_sections[i])
+        for text in new_texts.get(i, []):
+            if out_list and not out_list[-1].endswith("\n"):
+                out_list[-1] += "\n"
+            out_list.append(text)
+    new_sections = out_list
 
     new_fm = fm_t
     if want["tags"]:
@@ -548,6 +796,16 @@ def run(job: dict, repo: Repo, dry_out: str | None = None) -> dict:
             warnings.append(w)
         elif new_fm != fm_t:
             done.append("Tags")
+    fm_changes = [k for k, v in fm_blocks(fm_a) if k not in FM_SKIP and dict(fm_blocks(fm_b)).get(k) != v] + \
+        [k for k, _ in fm_blocks(fm_b) if k not in FM_SKIP and k not in dict(fm_blocks(fm_a))]
+    if want["content"] and fm_changes:
+        if client is None:
+            client, model = llm_client()
+        new_fm, fields = apply_fm_blocks(fm_b, fm_a, new_fm,
+                                         lambda k, b_, a_, c_: translate_fm_block(client, model, ctx, k, b_, a_, c_))
+        done += [f"Front matter: {f}" for f in fields]
+    elif fm_changes:
+        skipped.append(f"Front matter {', '.join(fm_changes)} (content, option off)")
     if want["meta"]:
         for k in META_KEYS:
             vb, va, vt = meta_value(fm_b, k), meta_value(fm_a, k), meta_value(new_fm, k)
