@@ -254,10 +254,10 @@
     "urlPrefix": "drawing",
     "product": "Aspose.Drawing for .NET",
     "platform": ".NET",
-    "repository": null,
+    "repository": "aspose-drawing/agentic-net-examples",
     "branch": "main",
-    "status": "not_found",
-    "last_verified": "2026-08-28"
+    "status": "verified",
+    "last_verified": "2027-01-02"
   },
   {
     "brand": "aspose.com",
